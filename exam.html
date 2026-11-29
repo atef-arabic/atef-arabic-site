@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الامتحان | منصة عاطف</title>
+<meta name="description" content="امتحان نحو سريع بعشرة أسئلة ومؤقت عشر دقايق وتصحيح فوري.">
+<meta name="theme-color" content="#0a0c12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="exam">
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html">عاطف<span>.</span></a>
+    <button class="nav-toggle" aria-label="القائمة">☰</button>
+    <nav class="nav-links">
+      <a href="index.html">الرئيسية</a>
+      <a href="courses.html">الكورسات</a>
+      <a href="bank.html">بنك الأسئلة</a>
+      <a href="exam.html" aria-current="page">الامتحان</a>
+      <a href="index.html#contact">تواصل</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" style="padding-bottom:16px">
+    <div class="wrap">
+      <p class="eyebrow">امتحان سريع</p>
+      <h1>امتحن نفسك</h1>
+      <p class="lead">١٠ أسئلة في ١٠ دقايق. المؤقت بيبدأ مع أول سؤال، ودرجتك ونسبتك بتظهر في الآخر مع الإجابات الصح.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="panel">
+        <div class="controls">
+          <label>الصف:
+            <select id="egrade">
+              <option value="all">كل الصفوف</option>
+              <option value="1">أولى إعدادي</option>
+              <option value="2">تانية إعدادي</option>
+              <option value="3">تالتة إعدادي</option>
+            </select>
+          </label>
+          <button class="btn btn-red" id="estart" type="button">ابدأ الامتحان</button>
+          <div style="margin-inline-start:auto; text-align:center">
+            <div class="timer" id="etimer">10:00</div>
+            <div class="muted" style="font-size:13px">الوقت المتبقي</div>
+          </div>
+        </div>
+        <div class="progress"><i id="ebar"></i></div>
+        <div id="eresult" class="score" style="font-size:22px"></div>
+      </div>
+      <div id="elist" style="margin-top:22px"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>منصة عاطف — اللغة العربية لكل المراحل. إعداد أ. محمد عاطف.</div>
+    <div><a href="courses.html">الكورسات</a> · <a href="bank.html">بنك الأسئلة</a> · <a href="exam.html">الامتحان</a></div>
+  </div>
+</footer>
+
+<script src="assets/questions.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
