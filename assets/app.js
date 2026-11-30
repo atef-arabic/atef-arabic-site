@@ -253,9 +253,8 @@ function initLibrary() {
   var list = (typeof PDFS !== 'undefined' && PDFS) ? PDFS : [];
 
   if (!list.length) {
-    box.innerHTML = '<div class="empty"><b>لسه مفيش ملازم مرفوعة</b>' +
-      '<p>أول ما تبعت الملزمة على واتساب بتظهر هنا ومعاها لينك التحميل.</p>' +
-      '<a class="btn btn-ink btn-sm" href="https://wa.me/201008807384">ابعت الملزمة</a></div>';
+    box.innerHTML = '<div class="empty"><b>المذكرات لسه بتترفع</b>' +
+      '<p>المذكرات بتنزل هنا أول ما تُضاف، وكل مذكرة بيبقى معاها لينك تحميل مباشر.</p></div>';
     return;
   }
 

@@ -81,12 +81,10 @@ COURSES = [
   ]}
 ]
 
-# مذكرات PDF: تُملأ هنا بعد رفع أي ملف إلى مجلد pdf/
-PDFS = [
- {"title":"مذكرة النحو — أولى إعدادي","stage":"أولى إعدادي","lesson":"","file":"pdf/memo-1.pdf","pages":8,"paid":False,"date":"٢٠٢٦-١١-٣٠"},
- {"title":"مذكرة النحو — تانية إعدادي","stage":"تانية إعدادي","lesson":"","file":"pdf/memo-2.pdf","pages":5,"paid":False,"date":"٢٠٢٦-١١-٣٠"},
- {"title":"مذكرة النحو — تالتة إعدادي","stage":"تالتة إعدادي","lesson":"","file":"pdf/memo-3.pdf","pages":7,"paid":False,"date":"٢٠٢٦-١١-٣٠"},
-]
+# مذكرات PDF: مفيش مذكرات جاهزة — الأستاذ هو اللي بيرفعها.
+# لإضافة مذكرة: حطّ الملف في مجلد pdf/ وزوّد سطر هنا بالشكل:
+#  {"title":"اسم المذكرة","stage":"أولى إعدادي","lesson":"","file":"pdf/اسم-الملف.pdf","pages":8,"paid":False,"date":"٢٠٢٦-١٢-٠١"},
+PDFS = []
 
 # أكواد الاشتراك: تُكتب هنا نصًا، والبناء بيحوّلها لـ SHA-256 قبل النشر
 CODES = [
@@ -146,7 +144,7 @@ def page(title, desc, active, body, scripts=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800&family=Reem+Kufi:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=4">
+<link rel="stylesheet" href="assets/style.css?v=5">
 </head>
 <body data-page="{active}">
 {header(active)}
@@ -154,8 +152,8 @@ def page(title, desc, active, body, scripts=""):
 {footer()}
 <script src="assets/questions.js?v=3"></script>
 <script src="assets/codes.js?v=3"></script>
-<script src="assets/library.js?v=3"></script>
-<script src="assets/app.js?v=3"></script>
+<script src="assets/library.js?v=5"></script>
+<script src="assets/app.js?v=5"></script>
 {scripts}
 </body>
 </html>
