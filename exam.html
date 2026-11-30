@@ -4,72 +4,76 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الامتحان | منصة عاطف</title>
-<meta name="description" content="امتحان نحو سريع بعشرة أسئلة ومؤقت عشر دقايق وتصحيح فوري.">
-<meta name="theme-color" content="#0a0c12">
+<meta name="description" content="امتحان نحو إلكتروني بوقت محدد وتصحيح فوري.">
+<meta name="theme-color" content="#0b0b0b">
+<meta property="og:title" content="الامتحان | منصة عاطف">
+<meta property="og:description" content="امتحان نحو إلكتروني بوقت محدد وتصحيح فوري.">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800&family=Reem+Kufi:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body data-page="exam">
-
 <header class="site-header">
   <div class="wrap nav">
-    <a class="brand" href="index.html">عاطف<span>.</span></a>
-    <button class="nav-toggle" aria-label="القائمة">☰</button>
-    <nav class="nav-links">
-      <a href="index.html">الرئيسية</a>
-      <a href="courses.html">الكورسات</a>
-      <a href="bank.html">بنك الأسئلة</a>
-      <a href="exam.html" aria-current="page">الامتحان</a>
-      <a href="index.html#contact">تواصل</a>
-    </nav>
+    <a class="brand" href="index.html">منصة عاطف<i></i></a>
+    <button class="nav-toggle" aria-label="القائمة" aria-expanded="false">☰</button>
+    <nav class="nav-links"><a href="index.html">الرئيسية</a><a href="courses.html">الكورسات</a><a href="exam.html" aria-current="page">الامتحانات</a><a href="bank.html">بنك الأسئلة</a><a href="library.html">المذكرات</a><a href="access.html">الاشتراك</a></nav>
+    <a class="nav-cta" href="access.html">فعّل كودك</a>
   </div>
 </header>
 
 <main>
-  <section class="hero" style="padding-bottom:16px">
+  <section class="sec tight" style="background:var(--ink);color:#fff;padding:46px 0">
     <div class="wrap">
-      <p class="eyebrow">امتحان سريع</p>
-      <h1>امتحن نفسك</h1>
-      <p class="lead">١٠ أسئلة في ١٠ دقايق. المؤقت بيبدأ مع أول سؤال، ودرجتك ونسبتك بتظهر في الآخر مع الإجابات الصح.</p>
+      <p class="kicker"><i></i>امتحان إلكتروني</p>
+      <h1 style="font-size:clamp(30px,5vw,54px);letter-spacing:-.02em">امتحن نفسك</h1>
+      <p style="color:rgba(255,255,255,.72);max-width:60ch;margin-top:12px">١٠ أسئلة، ١٠ دقايق، والتصحيح فوري. في الآخر بتشوف درجتك والإجابة الصح لكل سؤال.</p>
     </div>
   </section>
-
-  <section style="padding-top:0">
+  <section class="sec">
     <div class="wrap">
-      <div class="panel">
-        <div class="controls">
-          <label>الصف:
-            <select id="egrade">
-              <option value="all">كل الصفوف</option>
-              <option value="1">أولى إعدادي</option>
-              <option value="2">تانية إعدادي</option>
-              <option value="3">تالتة إعدادي</option>
-            </select>
-          </label>
-          <button class="btn btn-red" id="estart" type="button">ابدأ الامتحان</button>
-          <div style="margin-inline-start:auto; text-align:center">
-            <div class="timer" id="etimer">10:00</div>
-            <div class="muted" style="font-size:13px">الوقت المتبقي</div>
-          </div>
-        </div>
-        <div class="progress"><i id="ebar"></i></div>
-        <div id="eresult" class="score" style="font-size:22px"></div>
+      <div class="form-row" style="max-width:640px">
+        <select id="grade" class="field">
+          <option value="1">أولى إعدادي</option>
+          <option value="2">تانية إعدادي</option>
+          <option value="3">تالتة إعدادي</option>
+          <option value="all">منهج كامل (مختلط)</option>
+        </select>
+        <button id="start" class="btn btn-crimson" style="flex:0 0 auto">ابدأ الامتحان</button>
       </div>
-      <div id="elist" style="margin-top:22px"></div>
+      <div id="bar" style="display:none;margin-top:20px" class="strip">
+        <span>الوقت الباقي: <span id="timer" class="timer">١٠:٠٠</span></span>
+        <span style="margin-inline-start:auto" id="progress"></span>
+      </div>
+      <div id="list" style="margin-top:22px"></div>
+      <div id="submit-wrap" style="display:none;margin-top:20px">
+        <button id="submit" class="btn btn-ink">سلّم الامتحان</button>
+      </div>
+      <div id="result" style="margin-top:24px"></div>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap foot-grid">
-    <div>منصة عاطف — اللغة العربية لكل المراحل. إعداد أ. محمد عاطف.</div>
-    <div><a href="courses.html">الكورسات</a> · <a href="bank.html">بنك الأسئلة</a> · <a href="exam.html">الامتحان</a></div>
+<footer class="foot">
+  <div class="wrap grid">
+    <div>
+      <div class="brand" style="color:#fff">منصة عاطف<i style="display:inline-block;width:6px;height:6px;background:#b3121f;margin-inline-start:5px"></i></div>
+      <div>اللغة العربية لكل المراحل — إعداد أ. محمد عاطف.</div>
+      <div style="margin-top:8px"><a href="https://wa.me/201008807384">واتساب 01008807384</a></div>
+    </div>
+    <div class="links">
+      <a href="courses.html">الكورسات</a><a href="exam.html">الامتحانات</a>
+      <a href="bank.html">بنك الأسئلة</a><a href="library.html">المذكرات</a><a href="access.html">الاشتراك</a>
+    </div>
   </div>
 </footer>
-
 <script src="assets/questions.js"></script>
+<script src="assets/codes.js"></script>
+<script src="assets/library.js"></script>
 <script src="assets/app.js"></script>
+
 </body>
 </html>

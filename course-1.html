@@ -5,47 +5,51 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>أولى إعدادي | منصة عاطف</title>
 <meta name="description" content="أساس النحو: الجملة الاسمية والنواسخ، أنواع الفعل، والفعل المضارع. من هنا تبدأ القاعدة اللي هتتبني عليها كل اللي بعدها.">
-<meta name="theme-color" content="#0a0c12">
+<meta name="theme-color" content="#0b0b0b">
+<meta property="og:title" content="أولى إعدادي | منصة عاطف">
+<meta property="og:description" content="أساس النحو: الجملة الاسمية والنواسخ، أنواع الفعل، والفعل المضارع. من هنا تبدأ القاعدة اللي هتتبني عليها كل اللي بعدها.">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800&family=Reem+Kufi:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body data-page="course">
-
+<body data-page="courses">
 <header class="site-header">
   <div class="wrap nav">
-    <a class="brand" href="index.html">عاطف<span>.</span></a>
-    <button class="nav-toggle" aria-label="القائمة">☰</button>
-    <nav class="nav-links">
-      <a href="index.html">الرئيسية</a>
-      <a href="courses.html" aria-current="page">الكورسات</a>
-      <a href="bank.html">بنك الأسئلة</a>
-      <a href="exam.html">الامتحان</a>
-      <a href="index.html#contact">تواصل</a>
-    </nav>
+    <a class="brand" href="index.html">منصة عاطف<i></i></a>
+    <button class="nav-toggle" aria-label="القائمة" aria-expanded="false">☰</button>
+    <nav class="nav-links"><a href="index.html">الرئيسية</a><a href="courses.html" aria-current="page">الكورسات</a><a href="exam.html">الامتحانات</a><a href="bank.html">بنك الأسئلة</a><a href="library.html">المذكرات</a><a href="access.html">الاشتراك</a></nav>
+    <a class="nav-cta" href="access.html">فعّل كودك</a>
   </div>
 </header>
 
 <main>
-  <section class="hero" style="padding-bottom:20px">
+  <section class="sec tight" style="background:var(--ink);color:#fff;padding:46px 0">
     <div class="wrap">
-      <p class="eyebrow">الكورس الأول</p>
-      <h1>أولى إعدادي</h1>
-      <p class="lead">أساس النحو: الجملة الاسمية والنواسخ، أنواع الفعل، والفعل المضارع. من هنا تبدأ القاعدة اللي هتتبني عليها كل اللي بعدها.</p>
-      <div class="hero-actions">
-        <a class="btn btn-ghost btn-sm" href="courses.html">كل الكورسات</a>
-        <a class="btn btn-gold btn-sm" href="bank.html">بنك أسئلة أولى إعدادي</a>
+      <p class="kicker"><i></i>الكورس الأول</p>
+      <h1 style="font-size:clamp(30px,5vw,54px);letter-spacing:-.02em">أولى إعدادي</h1>
+      <p style="color:rgba(255,255,255,.72);max-width:62ch;margin-top:12px">أساس النحو: الجملة الاسمية والنواسخ، أنواع الفعل، والفعل المضارع. من هنا تبدأ القاعدة اللي هتتبني عليها كل اللي بعدها.</p>
+      <div class="hero-actions" style="margin-top:20px">
+        <a class="btn btn-light btn-sm" href="courses.html">كل الكورسات</a>
+        <a class="btn btn-crimson btn-sm" href="exam.html">امتحان على الكورس</a>
+        <a class="btn btn-light btn-sm" href="library.html">المذكرات</a>
       </div>
     </div>
   </section>
-  <section style="padding-top:10px">
+  <section class="sec">
     <div class="wrap">
-      <div class="section-head"><div><p class="eyebrow">الدروس</p><h2>٨ دروس</h2>
-      <p>افتح الدرس تقرا القاعدة والمثال، وفي الآخر سؤال بيتصحح لوحده.</p></div></div>
+      <div class="sec-head">
+        <div>
+          <div class="label"><i></i>الدروس</div>
+          <h2>٨ دروس</h2>
+          <p>افتح الدرس تقرا القاعدة والمثال، وفي الآخر سؤال بيتصحح لوحده.</p>
+        </div>
+      </div>
       
-      <details class="lesson">
-        <summary>المبتدأ والخبر<span class="ln">درس ١</span></summary>
+      <details class="lesson" id="lesson-1">
+        <summary><span class="plus">+</span>المبتدأ والخبر<span class="ln">درس ١</span></summary>
         <div class="body">
           <h5>القاعدة</h5>
           <ul><li>الجملة الاسمية تبدأ باسم، وتتكوّن من مبتدأ وخبر، وكلاهما مرفوع.</li><li>المبتدأ: الاسم اللي بنتكلم عنه. الخبر: اللي بنخبر بيه عنه.</li><li>الخبر ممكن يكون مفردًا (الطالبُ مجتهدٌ)، أو جملة (الطالبُ يذاكر)، أو شبه جملة (الطالبُ في الفصل).</li></ul>
@@ -56,10 +60,11 @@
             <div class="opts"><button type="button" class="opt">خبر مرفوع</button><button type="button" class="opt">مبتدأ مرفوع</button><button type="button" class="opt">فاعل مرفوع</button></div>
             <div class="fb"></div>
           </div>
+          
         </div>
       </details>
-      <details class="lesson">
-        <summary>كان وأخواتها<span class="ln">درس ٢</span></summary>
+      <details class="lesson" id="lesson-2">
+        <summary><span class="plus">+</span>كان وأخواتها<span class="ln">درس ٢</span></summary>
         <div class="body">
           <h5>القاعدة</h5>
           <ul><li>كان وأخواتها أفعال ناسخة ترفع المبتدأ (ويبقى اسمًا لها) وتنصب الخبر (ويبقى خبرًا لها).</li><li>من أخواتها: أصبح، أضحى، أمسى، بات، صار، ليس، ما زال، ما دام.</li><li>معناها: اقتران الخبر بالمبتدأ بزمن معين (الماضي، الصباح، المساء...).</li></ul>
@@ -70,10 +75,11 @@
             <div class="opts"><button type="button" class="opt">خبر أصبح منصوب</button><button type="button" class="opt">اسم أصبح مرفوع</button><button type="button" class="opt">حال منصوب</button></div>
             <div class="fb"></div>
           </div>
+          
         </div>
       </details>
-      <details class="lesson">
-        <summary>إنّ وأخواتها<span class="ln">درس ٣</span></summary>
+      <details class="lesson" id="lesson-3">
+        <summary><span class="plus">+</span>إنّ وأخواتها<span class="ln">درس ٣</span></summary>
         <div class="body">
           <h5>القاعدة</h5>
           <ul><li>حروف ناسخة تدخل على الجملة الاسمية فتنصب المبتدأ (اسمها) وترفع الخبر (خبرها).</li><li>من أخواتها: إنّ، أنّ، كأنّ، لكنّ، ليت، لعلّ.</li><li>المعنى: إنّ وأنّ للتوكيد، كأنّ للتشبيه، لكنّ للاستدراك، ليت للتمني، لعلّ للترجي.</li></ul>
@@ -84,10 +90,11 @@
             <div class="opts"><button type="button" class="opt">اسم إنّ منصوب</button><button type="button" class="opt">خبر إنّ مرفوع</button><button type="button" class="opt">مبتدأ مرفوع</button></div>
             <div class="fb"></div>
           </div>
+          
         </div>
       </details>
-      <details class="lesson">
-        <summary>ظن وأخواتها<span class="ln">درس ٤</span></summary>
+      <details class="lesson" id="lesson-4">
+        <summary><span class="plus">+</span>ظن وأخواتها<span class="ln">درس ٤</span></summary>
         <div class="body">
           <h5>القاعدة</h5>
           <ul><li>أفعال تنصب المبتدأ والخبر مفعولين لها، لأنها داخلة على جملة اسمية.</li><li>من أخواتها: ظنّ، حسِب، خال، زعم، رأى (بمعنى اعتقد)، علم، وجد.</li><li>المفعول الأول هو المبتدأ في الأصل، والمفعول الثاني هو الخبر.</li></ul>
@@ -98,10 +105,11 @@
             <div class="opts"><button type="button" class="opt">مفعول به ثانٍ منصوب</button><button type="button" class="opt">خبر مرفوع</button><button type="button" class="opt">حال منصوب</button></div>
             <div class="fb"></div>
           </div>
+          
         </div>
       </details>
-      <details class="lesson">
-        <summary>اللازم والمتعدي<span class="ln">درس ٥</span></summary>
+      <details class="lesson" id="lesson-5">
+        <summary><span class="plus">+</span>اللازم والمتعدي<span class="ln">درس ٥</span></summary>
         <div class="body">
           <h5>القاعدة</h5>
           <ul><li>الفعل اللازم يكتفي بفاعله ولا ينصب مفعولًا به: نام، جلس، ذهب، سافر.</li><li>الفعل المتعدي ينصب مفعولًا به: كتب، قرأ، شرب، ساعد.</li><li>الفعل اللازم لازم دايمًا والمتعدي متعدٍ دايمًا، والمتعدي ممكن يُحذف مفعوله اختصارًا: «كتب الطالبُ».</li><li>بعض الأفعال توصل للمفعول بحرف جر: مرّ بـ، ذهب إلى.</li></ul>
@@ -112,10 +120,11 @@
             <div class="opts"><button type="button" class="opt">نام</button><button type="button" class="opt">كتب</button><button type="button" class="opt">قرأ</button></div>
             <div class="fb"></div>
           </div>
+          
         </div>
       </details>
-      <details class="lesson">
-        <summary>المجرد والمزيد<span class="ln">درس ٦</span></summary>
+      <details class="lesson" id="lesson-6">
+        <summary><span class="plus">+</span>المجرد والمزيد<span class="ln">درس ٦</span></summary>
         <div class="body">
           <h5>القاعدة</h5>
           <ul><li>الفعل المجرد: كل حروفه أصلية، زي: كتب، خرج، لعب.</li><li>الفعل المزيد: زيد على أصله حرف أو أكتر: أخرج (حرف)، انطلق (حرفان)، استخرج (ثلاثة أحرف).</li><li>المجرد الثلاثي ثلاثة أحرف، والرباعي أربعة أحرف.</li></ul>
@@ -126,10 +135,11 @@
             <div class="opts"><button type="button" class="opt">مزيد بحرفين</button><button type="button" class="opt">مزيد بثلاثة أحرف</button><button type="button" class="opt">مجرد</button></div>
             <div class="fb"></div>
           </div>
+          
         </div>
       </details>
-      <details class="lesson">
-        <summary>الصحيح والمعتل<span class="ln">درس ٧</span></summary>
+      <details class="lesson" id="lesson-7">
+        <summary><span class="plus">+</span>الصحيح والمعتل<span class="ln">درس ٧</span></summary>
         <div class="body">
           <h5>القاعدة</h5>
           <ul><li>الصحيح: خلت حروفه من حروف العلة (ا، و، ي): كتب، شرب، فهم.</li><li>المعتل: فيه حرف علة. أنواعه: مثال (وعد: اعتلت الفاء)، أجوف (قال: اعتلت العين)، ناقص (دعا: اعتلت اللام)، لفيف.</li><li>الصحيح أنواعه: سالم، مهموز، مضعّف.</li></ul>
@@ -140,10 +150,11 @@
             <div class="opts"><button type="button" class="opt">أجوف</button><button type="button" class="opt">ناقص</button><button type="button" class="opt">مثال</button></div>
             <div class="fb"></div>
           </div>
+          
         </div>
       </details>
-      <details class="lesson">
-        <summary>الفعل المضارع<span class="ln">درس ٨</span></summary>
+      <details class="lesson" id="lesson-8">
+        <summary><span class="plus">+</span>الفعل المضارع<span class="ln">درس ٨</span></summary>
         <div class="body">
           <h5>القاعدة</h5>
           <ul><li>الفعل المضارع مرفوع دايمًا ما لم يسبقه حرف نصب أو جزم.</li><li>النواصب: أن، لن، كي، حتى، لام التعليل. تنصب المضارع بالفتحة.</li><li>الجوازم: لم، لمّا، لا الناهية، لام الأمر، إن الشرطية. تجزم المضارع بالسكون.</li><li>الأفعال الخمسة تُنصب وتُجزم بحذف النون: يذهبون → لن يذهبوا.</li></ul>
@@ -154,19 +165,31 @@
             <div class="opts"><button type="button" class="opt">منصوب بلن</button><button type="button" class="opt">مرفوع</button><button type="button" class="opt">مجزوم بلم</button></div>
             <div class="fb"></div>
           </div>
+          
         </div>
       </details>
-      <div class="center" style="margin-top:28px"><a class="btn btn-gold" href="course-2.html">الكورس اللي بعده: تانية إعدادي ←</a></div>
+      <div class="center" style="margin-top:30px"><a class="btn btn-ink" href="course-2.html">الكورس اللي بعده: تانية إعدادي ←</a></div>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap foot-grid">
-    <div>منصة عاطف — اللغة العربية لكل المراحل. إعداد أ. محمد عاطف.</div>
-    <div><a href="courses.html">الكورسات</a> · <a href="bank.html">بنك الأسئلة</a> · <a href="exam.html">الامتحان</a></div>
+<footer class="foot">
+  <div class="wrap grid">
+    <div>
+      <div class="brand" style="color:#fff">منصة عاطف<i style="display:inline-block;width:6px;height:6px;background:#b3121f;margin-inline-start:5px"></i></div>
+      <div>اللغة العربية لكل المراحل — إعداد أ. محمد عاطف.</div>
+      <div style="margin-top:8px"><a href="https://wa.me/201008807384">واتساب 01008807384</a></div>
+    </div>
+    <div class="links">
+      <a href="courses.html">الكورسات</a><a href="exam.html">الامتحانات</a>
+      <a href="bank.html">بنك الأسئلة</a><a href="library.html">المذكرات</a><a href="access.html">الاشتراك</a>
+    </div>
   </div>
 </footer>
+<script src="assets/questions.js"></script>
+<script src="assets/codes.js"></script>
+<script src="assets/library.js"></script>
 <script src="assets/app.js"></script>
+
 </body>
 </html>

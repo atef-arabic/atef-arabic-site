@@ -4,75 +4,74 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>بنك الأسئلة | منصة عاطف</title>
-<meta name="description" content="بنك أسئلة النحو للمرحلة الإعدادية بتصحيح فوري وشرح الإجابة.">
-<meta name="theme-color" content="#0a0c12">
+<meta name="description" content="بنك أسئلة النحو للمرحلة الإعدادية بتصحيح فوري وشرح لكل إجابة.">
+<meta name="theme-color" content="#0b0b0b">
+<meta property="og:title" content="بنك الأسئلة | منصة عاطف">
+<meta property="og:description" content="بنك أسئلة النحو للمرحلة الإعدادية بتصحيح فوري وشرح لكل إجابة.">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800&family=Reem+Kufi:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body data-page="bank">
-
 <header class="site-header">
   <div class="wrap nav">
-    <a class="brand" href="index.html">عاطف<span>.</span></a>
-    <button class="nav-toggle" aria-label="القائمة">☰</button>
-    <nav class="nav-links">
-      <a href="index.html">الرئيسية</a>
-      <a href="courses.html">الكورسات</a>
-      <a href="bank.html" aria-current="page">بنك الأسئلة</a>
-      <a href="exam.html">الامتحان</a>
-      <a href="index.html#contact">تواصل</a>
-    </nav>
+    <a class="brand" href="index.html">منصة عاطف<i></i></a>
+    <button class="nav-toggle" aria-label="القائمة" aria-expanded="false">☰</button>
+    <nav class="nav-links"><a href="index.html">الرئيسية</a><a href="courses.html">الكورسات</a><a href="exam.html">الامتحانات</a><a href="bank.html" aria-current="page">بنك الأسئلة</a><a href="library.html">المذكرات</a><a href="access.html">الاشتراك</a></nav>
+    <a class="nav-cta" href="access.html">فعّل كودك</a>
   </div>
 </header>
 
 <main>
-  <section class="hero" style="padding-bottom:16px">
+  <section class="sec tight" style="background:var(--ink);color:#fff;padding:46px 0">
     <div class="wrap">
-      <p class="eyebrow">تدريب حر</p>
-      <h1>بنك الأسئلة</h1>
-      <p class="lead">اختار الصف وعدد الأسئلة، وحل براحتك. كل سؤال بيتصحح بمجرد ما تختار، وبيوريك الإجابة الصح وسببها.</p>
+      <p class="kicker"><i></i>بنك الأسئلة</p>
+      <h1 style="font-size:clamp(30px,5vw,54px);letter-spacing:-.02em">اتدرّب سؤال سؤال</h1>
+      <p style="color:rgba(255,255,255,.72);max-width:60ch;margin-top:12px">اختار الصف وعدد الأسئلة، وكل إجابة بتتصحح فورًا مع سبب الإجابة الصح.</p>
     </div>
   </section>
-
-  <section style="padding-top:0">
+  <section class="sec">
     <div class="wrap">
-      <div class="panel">
-        <div class="controls">
-          <label>الصف:
-            <select id="grade">
-              <option value="all">كل الصفوف</option>
-              <option value="1">أولى إعدادي</option>
-              <option value="2">تانية إعدادي</option>
-              <option value="3">تالتة إعدادي</option>
-            </select>
-          </label>
-          <label>عدد الأسئلة:
-            <select id="count">
-              <option value="5">٥</option>
-              <option value="10" selected>١٠</option>
-              <option value="15">١٥</option>
-              <option value="20">٢٠</option>
-            </select>
-          </label>
-          <button class="btn btn-gold" id="start" type="button">ابدأ التدريب</button>
-        </div>
-        <div id="summary" class="score" style="font-size:22px"></div>
+      <div class="form-row" style="max-width:720px">
+        <select id="grade" class="field">
+          <option value="all">كل الصفوف</option>
+          <option value="1">أولى إعدادي</option>
+          <option value="2">تانية إعدادي</option>
+          <option value="3">تالتة إعدادي</option>
+        </select>
+        <select id="count" class="field">
+          <option value="5">٥ أسئلة</option>
+          <option value="10" selected>١٠ أسئلة</option>
+          <option value="20">٢٠ سؤال</option>
+        </select>
+        <button id="start" class="btn btn-ink" style="flex:0 0 auto">ابدأ التدريب</button>
       </div>
+      <div id="summary" class="strip" style="margin-top:14px;display:none"></div>
       <div id="list" style="margin-top:22px"></div>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap foot-grid">
-    <div>منصة عاطف — اللغة العربية لكل المراحل. إعداد أ. محمد عاطف.</div>
-    <div><a href="courses.html">الكورسات</a> · <a href="bank.html">بنك الأسئلة</a> · <a href="exam.html">الامتحان</a></div>
+<footer class="foot">
+  <div class="wrap grid">
+    <div>
+      <div class="brand" style="color:#fff">منصة عاطف<i style="display:inline-block;width:6px;height:6px;background:#b3121f;margin-inline-start:5px"></i></div>
+      <div>اللغة العربية لكل المراحل — إعداد أ. محمد عاطف.</div>
+      <div style="margin-top:8px"><a href="https://wa.me/201008807384">واتساب 01008807384</a></div>
+    </div>
+    <div class="links">
+      <a href="courses.html">الكورسات</a><a href="exam.html">الامتحانات</a>
+      <a href="bank.html">بنك الأسئلة</a><a href="library.html">المذكرات</a><a href="access.html">الاشتراك</a>
+    </div>
   </div>
 </footer>
-
 <script src="assets/questions.js"></script>
+<script src="assets/codes.js"></script>
+<script src="assets/library.js"></script>
 <script src="assets/app.js"></script>
+
 </body>
 </html>
