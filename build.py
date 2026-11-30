@@ -109,7 +109,7 @@ def header(active):
     <a class="brand" href="index.html">منصة عاطف<i></i></a>
     <button class="nav-toggle" aria-label="القائمة" aria-expanded="false">☰</button>
     <nav class="nav-links">{links}</nav>
-    <a class="nav-cta" href="access.html">فعّل كودك</a>
+    <a class="nav-cta" href="courses.html">ابدأ المذاكرة</a>
   </div>
 </header>"""
 
@@ -144,16 +144,16 @@ def page(title, desc, active, body, scripts=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800&family=Reem+Kufi:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=5">
+<link rel="stylesheet" href="assets/style.css?v=6">
 </head>
 <body data-page="{active}">
 {header(active)}
 {body}
 {footer()}
-<script src="assets/questions.js?v=3"></script>
-<script src="assets/codes.js?v=3"></script>
-<script src="assets/library.js?v=5"></script>
-<script src="assets/app.js?v=5"></script>
+<script src="assets/questions.js?v=6"></script>
+<script src="assets/codes.js?v=6"></script>
+<script src="assets/library.js?v=6"></script>
+<script src="assets/app.js?v=6"></script>
 {scripts}
 </body>
 </html>
@@ -279,29 +279,17 @@ index_body = f"""
       <div class="sec-head">
         <div>
           <div class="label"><i></i>شهري أو سنوي</div>
-          <h2>تفاصيل الاشتراك والدفع</h2>
-          <p>اختار الكورس والمدة وقدّم طلب. السعر بيظهر في صفحة الكورس أو تتفق عليه على واتساب. مدة الاشتراك بتبدأ بعد تأكيد التحويل، والتجديد يدوي.</p>
+          <h2>الاشتراك قريبًا</h2>
+          <p>بنجهز خطة الاشتراك الشهري والسنوي: المحتوى اللي هيدخل فيها، والمدة، والسعر. أول ما تخلص هتلاقي التفاصيل هنا.</p>
         </div>
       </div>
-      <div class="grid g2">
-        <div class="panel">
-          <h3>أنا طالب</h3>
-          <p class="mute" style="font-size:14px">اختار كورسك، أو فعّل كودك لو إنت من طلاب الأستاذ عاطف.</p>
-          <div class="hero-actions" style="margin-top:14px">
-            <a class="btn btn-ink btn-sm" href="courses.html">اختار الكورس</a>
-            <a class="btn btn-line btn-sm" href="access.html">تفعيل كود الطلاب</a>
-          </div>
+      <div class="panel">
+        <h3>خطة الاشتراك لسه بتتظبط</h3>
+        <p class="mute" style="font-size:14px;max-width:64ch">الدروس والامتحان وبنك الأسئلة مفتوحين مجانًا دلوقتي، وهيفضلوا كده لحد ما الخطة تعلن. لو عندك سؤال عن الاشتراك، اسأل الأستاذ عاطف.</p>
+        <div class="hero-actions" style="margin-top:14px">
+          <a class="btn btn-ink btn-sm" href="courses.html">اختار كورسك</a>
+          <a class="btn btn-line btn-sm" href="exam.html">جرّب امتحان مجاني</a>
         </div>
-        <div class="panel">
-          <h3>أنا ولي أمر</h3>
-          <p class="mute" style="font-size:14px">لو محتاج تعرف الكورس المناسب لابنك أو بنتك أو تستفسر عن السعر، تواصل مع الأستاذ عاطف.</p>
-          <div class="hero-actions" style="margin-top:14px">
-            <a class="btn btn-line btn-sm" href="https://wa.me/{WA}?text=السلام%20عليكم%20يا%20أستاذ%20عاطف،%20أنا%20ولي%20أمر%20وعايز%20أعرف%20تفاصيل%20الاشتراك.">استفسار ولي الأمر</a>
-          </div>
-        </div>
-      </div>
-      <div class="strip" style="margin-top:14px">
-        <b>طرق الدفع:</b> إنستا باي · فودافون كاش على رقم <b>{PHONE}</b> — أكد المبلغ مع الأستاذ على واتساب قبل التحويل.
       </div>
     </div>
   </section>
@@ -340,7 +328,7 @@ courses_body = f"""
       <div class="grid g3">{cards}
       </div>
       <div class="strip" style="margin-top:26px">
-        <b>ملحوظة:</b> الدروس والامتحان وبنك الأسئلة مفتوحين مجانًا. الاشتراك بيفتح المذكرات الكاملة والدروس الجديدة أول ما تنزل.
+        <b>ملحوظة:</b> الدروس والامتحان وبنك الأسئلة مفتوحين مجانًا.
       </div>
     </div>
   </section>
@@ -496,9 +484,6 @@ lib_body = f"""
   <section class="sec">
     <div class="wrap">
       <div id="pdfs"></div>
-      <div class="strip" style="margin-top:26px">
-        <b>ملحوظة:</b> المذكرات المعلّمة بـ«للمشتركين» بتتفتح بكود الاشتراك. <a href="access.html" style="border-bottom:1px solid var(--ink)">فعّل كودك</a>
-      </div>
     </div>
   </section>
 </main>
@@ -512,32 +497,25 @@ access_body = f"""
   <section class="sec tight" style="background:var(--ink);color:#fff;padding:46px 0">
     <div class="wrap">
       <p class="kicker"><i></i>الاشتراك</p>
-      <h1 style="font-size:clamp(30px,5vw,54px);letter-spacing:-.02em">اشتراك شهري أو سنوي</h1>
-      <p style="color:rgba(255,255,255,.72);max-width:62ch;margin-top:12px">الاشتراك بيفتح المذكرات الكاملة والدروس الجديدة. الدفع تحويل على إنستا باي أو فودافون كاش، وبعد التأكيد بوصلك كود بيفتح المحتوى على جهازك.</p>
+      <h1 style="font-size:clamp(30px,5vw,54px);letter-spacing:-.02em">الاشتراك قريبًا</h1>
+      <p style="color:rgba(255,255,255,.72);max-width:62ch;margin-top:12px">بنجهز خطة الاشتراك الشهري والسنوي. أول ما تخلص، هتلاقي هنا التفاصيل الكاملة: المحتوى والمدة والسعر.</p>
     </div>
   </section>
   <section class="sec">
     <div class="wrap">
-      <div class="grid g2">
-        <div class="panel">
-          <div class="label" style="margin-bottom:8px"><i></i>الخطة</div>
-          <h3>شهري / سنوي</h3>
-          <p class="mute" style="font-size:14px">السعر بيتفق عليه مع الأستاذ عاطف على واتساب حسب الصف والمدة. مدة الاشتراك بتبدأ من يوم تأكيد التحويل.</p>
-          <a class="btn btn-ink btn-sm" href="https://wa.me/{WA}?text=السلام%20عليكم%20يا%20أستاذ%20عاطف،%20عايز%20أشترك%20في%20المنصة.">اتفق على الاشتراك</a>
-        </div>
-        <div class="panel bone">
-          <div class="label" style="margin-bottom:8px"><i></i>عندك كود؟</div>
-          <h3>فعّل كود الطلاب</h3>
-          <p class="mute" style="font-size:14px">اكتب الكود اللي وصلك بعد التحويل. الكود شغال على الجهاز اللي هتفتح منه، وبيتقفل في تاريخ الانتهاء.</p>
-          <div class="form-row" style="margin-top:6px">
-            <input id="code" class="field" placeholder="ATEF-XXXX-XXXX" autocomplete="off" spellcheck="false">
-            <button id="activate" class="btn btn-crimson" style="flex:0 0 auto">فعّل</button>
-          </div>
-          <div id="status" style="margin-top:12px;font-size:14px"></div>
-        </div>
+      <div class="panel" style="max-width:720px">
+        <div class="label" style="margin-bottom:8px"><i></i>قريبًا</div>
+        <h3>الخطة لسه بتتظبط</h3>
+        <p class="mute" style="font-size:14px">مفيش أسعار ولا تفاصيل اشتراك معلنة لحد الآن. الدروس والامتحان وبنك الأسئلة مفتوحين مجانًا، وهيفضلوا كده لحد ما الخطة تعلن هنا.</p>
       </div>
-      <div class="strip" style="margin-top:14px">
-        <b>طرق الدفع:</b> إنستا باي · فودافون كاش على رقم <b>{PHONE}</b> — أكد المبلغ مع الأستاذ على واتساب قبل التحويل.
+      <div class="panel bone" style="max-width:720px;margin-top:14px">
+        <h3 style="font-size:16px">تفعيل كود</h3>
+        <p class="mute" style="font-size:13.5px">لو وصلك كود من الأستاذ عاطف، اكتبه هنا.</p>
+        <div class="form-row" style="margin-top:6px">
+          <input id="code" class="field" placeholder="الكود" autocomplete="off" spellcheck="false">
+          <button id="activate" class="btn btn-line" style="flex:0 0 auto">تفعيل</button>
+        </div>
+        <div id="status" style="margin-top:12px;font-size:14px"></div>
       </div>
     </div>
   </section>
