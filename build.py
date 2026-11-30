@@ -146,16 +146,16 @@ def page(title, desc, active, body, scripts=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800&family=Reem+Kufi:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=3">
 </head>
 <body data-page="{active}">
 {header(active)}
 {body}
 {footer()}
-<script src="assets/questions.js"></script>
-<script src="assets/codes.js"></script>
-<script src="assets/library.js"></script>
-<script src="assets/app.js"></script>
+<script src="assets/questions.js?v=3"></script>
+<script src="assets/codes.js?v=3"></script>
+<script src="assets/library.js?v=3"></script>
+<script src="assets/app.js?v=3"></script>
 {scripts}
 </body>
 </html>
