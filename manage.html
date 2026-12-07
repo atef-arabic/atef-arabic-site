@@ -289,12 +289,12 @@
   });
 
   /* ---- questions ---- */
-  var BRANCH = {nahw:'نحو',nusus:'نصوص',imlaa:'إملاء',qiraa:'قراءة',tabeer:'تعبير',balagha:'بلاغة',listening:'استماع',speaking:'تحدث'};
+  var BRANCHES = {nahw:'نحو',nusus:'نصوص',imlaa:'إملاء',qiraa:'قراءة',tabeer:'تعبير',balagha:'بلاغة',listening:'استماع',speaking:'تحدث'};
   var GRADE = {'primary-1':'الأول الابتدائي','primary-2':'الثاني الابتدائي','primary-3':'الثالث الابتدائي','primary-4':'الرابع الابتدائي','primary-5':'الخامس الابتدائي','primary-6':'السادس الابتدائي','prep-1':'الأول الإعدادي','prep-2':'الثاني الإعدادي','prep-3':'الثالث الإعدادي'};
 
   function fillQuestionPickers() {
     $('#q-grade').innerHTML = Object.keys(GRADE).map(function (k) { return '<option value="' + k + '">' + GRADE[k] + '</option>'; }).join('');
-    $('#q-branch').innerHTML = Object.keys(BRANCH).map(function (k) { return '<option value="' + k + '">' + BRANCH[k] + '</option>'; }).join('');
+    $('#q-branch').innerHTML = Object.keys(BRANCHES).map(function (k) { return '<option value="' + k + '">' + BRANCHES[k] + '</option>'; }).join('');
     optRows(2);
   }
   function optRows(n) {
