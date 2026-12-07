@@ -4,7 +4,7 @@
   var wrap=document.getElementById('exam'), bar=document.getElementById('bar'),
       barTxt=document.getElementById('bar-txt'), result=document.getElementById('result');
   var answers={}, submitted=false;
-  function ar(x){return String(x).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});}
+  function ar(x){return String(x);}
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){
     return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function parts(t){ return String(t||'').split('\n---\n').map(function(s){return s.trim();}); }
