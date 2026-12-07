@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>لوحة التحكم | منصة العاطف</title>
+<meta name="theme-color" content="#0b0b0b">
+<link rel="icon" href="img/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=9">
+<style>
+  .tab{background:#fff;border:1px solid var(--line);padding:10px 18px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+  .tab[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  @media(max-width:700px){.row{grid-template-columns:1fr}}
+  .lbl{display:block;font-size:12px;color:var(--mute);margin-bottom:5px}
+  .ok{background:var(--ok-bg);color:var(--ok-ink);border:1px solid #cfe6d6;padding:12px 14px;font-size:13.5px}
+  .err{background:var(--heat-1);color:var(--crimson-deep);border:1px solid var(--heat-2);padding:12px 14px;font-size:13.5px;white-space:pre-line}
+  .list-item{display:flex;align-items:center;gap:10px;padding:12px 2px;border-top:1px solid var(--line);font-size:14px}
+  .list-item:last-child{border-bottom:1px solid var(--line)}
+  .list-item b{flex:1 1 auto;font-weight:600}
+  .hide{display:none}
+</style>
+</head>
+<body data-page="manage">
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html">منصة العاطف<i></i></a>
+    <nav class="nav-links"><a href="index.html">الموقع</a><a href="manage.html" aria-current="page">لوحة التحكم</a></nav>
+    <span id="conn" class="nav-cta" style="background:#6b6b6b">جارٍ التحقق…</span>
+  </div>
+</header>
+
+<main>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="kicker"><i></i>لوحة التحكم</p>
+      <h1>أضف درس أو سؤال من غير كود</h1>
+      <p class="lead-sm">أي حاجة تضيفها هنا بتتحفظ في حسابك على GitHub، والموقع بيتحدّث لوحده بعد دقيقة تقريبًا.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+
+      <!-- token setup -->
+      <div id="setup" class="panel hide">
+        <h3>الخطوة الأولى: مفتاح الدخول (مرة واحدة بس)</h3>
+        <p class="mute" style="font-size:14px">عشان اللوحة تقدر تحفظ في حسابك، محتاجة مفتاح من GitHub بتعمله انت بنفسك وبتلزقه هنا مرة واحدة. المفتاح بيتخزن في المتصفح بتاعك بس، ومش بيتحفظ في الموقع ولا في أي مكان تاني.</p>
+        <ol style="font-size:14px;line-height:2;padding-inline-start:20px">
+          <li>افتح الرابط ده: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" style="border-bottom:1px solid var(--ink)">github.com/settings/personal-access-tokens/new</a></li>
+          <li>اكتب أي اسم، وتحت <b>Repository access</b> اختار <b>Only select repositories</b> واختار <b>atef-arabic-site</b>.</li>
+          <li>في <b>Permissions → Repository permissions</b> دوّر على <b>Contents</b> واختاره <b>Read and write</b>.</li>
+          <li>تحت اضغط <b>Generate token</b>، وانسخ المفتاح اللي هيظهر (بيبدأ بـ <code>github_pat_</code>).</li>
+          <li>الصقه هنا واضغط حفظ.</li>
+        </ol>
+        <div class="form-row" style="margin-top:8px">
+          <input id="token" class="field" type="password" placeholder="github_pat_..." autocomplete="off" spellcheck="false">
+          <button id="save-token" class="btn btn-ink" style="flex:0 0 auto">حفظ المفتاح</button>
+        </div>
+        <p id="setup-msg" class="mute" style="font-size:12.5px;margin-top:10px">المفتاح بيتحفظ في المتصفح ده بس.</p>
+      </div>
+
+      <!-- app -->
+      <div id="app" class="hide">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px">
+          <button class="tab" data-tab="lessons" aria-selected="true">الدروس</button>
+          <button class="tab" data-tab="questions" aria-selected="false">الأسئلة</button>
+          <button class="tab" data-tab="images" aria-selected="false">الصور</button>
+          <button id="logout" class="tab" style="margin-inline-start:auto">خروج / حذف المفتاح</button>
+        </div>
+
+        <div id="msg"></div>
+
+        <!-- lessons -->
+        <div id="tab-lessons">
+          <div class="panel">
+            <h3>إضافة درس جديد</h3>
+            <div class="row" style="margin-top:12px">
+              <div><label class="lbl">الكورس</label><select id="l-course" class="field"></select></div>
+              <div><label class="lbl">الترم</label><select id="l-term" class="field"><option value="">بدون</option><option value="1">الترم الأول</option><option value="2">الترم الثاني</option></select></div>
+            </div>
+            <div style="margin-top:12px"><label class="lbl">عنوان الدرس</label><input id="l-title" class="field" placeholder="مثال: اسم الآلة شرح"></div>
+            <div class="row" style="margin-top:12px">
+              <div><label class="lbl">ملف المذكرة (PDF) — لحد 20 ميجا</label><input id="l-pdf" class="field" type="file" accept="application/pdf"></div>
+              <div><label class="lbl">فيديو (اختياري) — mp4 لحد 20 ميجا</label><input id="l-video" class="field" type="file" accept="video/mp4"></div>
+            </div>
+            <div style="margin-top:16px"><button id="l-save" class="btn btn-crimson">أضف الدرس</button></div>
+            <p class="mute" style="font-size:12.5px;margin-top:10px">لو الملف أكبر من 20 ميجا ابعته لأ. عاطف على واتساب وبيترفع من غير اللوحة.</p>
+          </div>
+          <div style="margin-top:22px"><h3 style="font-size:16px;margin-bottom:10px">الدروس الحالية</h3><div id="l-list"></div></div>
+        </div>
+
+        <!-- questions -->
+        <div id="tab-questions" class="hide">
+          <div class="panel">
+            <h3>إضافة سؤال لبنك الأسئلة</h3>
+            <div style="margin-top:12px"><label class="lbl">نص السؤال</label><textarea id="q-text" class="field" placeholder="اكتب السؤال هنا"></textarea></div>
+            <div class="row" style="margin-top:12px">
+              <div><label class="lbl">الصف</label><select id="q-grade" class="field"></select></div>
+              <div><label class="lbl">الفرع</label><select id="q-branch" class="field"></select></div>
+            </div>
+            <div style="margin-top:12px">
+              <label class="lbl">الاختيارات (من 2 لـ 4) — علّم على الإجابة الصح</label>
+              <div id="q-opts"></div>
+            </div>
+            <div style="margin-top:12px"><label class="lbl">سبب الإجابة (بيظهر للطالب بعد ما يجاوب)</label><input id="q-exp" class="field"></div>
+            <div class="row" style="margin-top:12px">
+              <div><label class="lbl">الترم</label><select id="q-term" class="field"><option value="">بدون</option><option value="1">الترم الأول</option><option value="2">الترم الثاني</option></select></div>
+              <div style="display:flex;align-items:flex-end"><button id="q-add-opt" class="btn btn-bone btn-sm">+ اختيار زيادة</button></div>
+            </div>
+            <div style="margin-top:16px"><button id="q-save" class="btn btn-crimson">أضف السؤال</button></div>
+          </div>
+        </div>
+
+        <!-- images -->
+        <div id="tab-images" class="hide">
+          <div class="panel">
+            <h3>رفع صورة</h3>
+            <p class="mute" style="font-size:13.5px">بتترفع في مجلد الصور، وتقدر تستخدمها كصورة غلاف لكورس أو صورة في صفحة.</p>
+            <div style="margin-top:12px"><label class="lbl">اختار الصورة</label><input id="i-file" class="field" type="file" accept="image/*"></div>
+            <div style="margin-top:16px"><button id="i-save" class="btn btn-crimson">ارفع الصورة</button></div>
+            <div id="i-out" style="margin-top:14px"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap grid">
+    <div><div class="brand" style="color:#fff">منصة العاطف</div><div>لوحة تحكم بسيطة — التعديلات بتتحفظ في حسابك على GitHub.</div></div>
+    <div class="links"><a href="index.html">الموقع</a><a href="courses.html">الكورسات</a></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var OWNER = 'atef-arabic', REPO = 'atef-arabic-site', BRANCH = 'main', PATH = 'data/site.json';
+  var KEY = 'atef_gh_token';
+  var $ = function (s) { return document.querySelector(s); };
+  var token = localStorage.getItem(KEY) || '';
+  var DATA = null, SHA = null;
+
+  function msg(html, cls) { $('#msg').innerHTML = html ? '<div class="' + (cls || 'ok') + '" style="margin-bottom:16px">' + html + '</div>' : ''; }
+  function b64(str) { return btoa(unescape(encodeURIComponent(str))); }
+  function unb64(str) { return decodeURIComponent(escape(atob(str.replace(/\s/g, '')))); }
+
+  function api(path, opts) {
+    opts = opts || {};
+    opts.headers = Object.assign({
+      'Authorization': 'Bearer ' + token,
+      'Accept': 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28'
+    }, opts.headers || {});
+    return fetch('https://api.github.com' + path, opts).then(function (r) {
+      return r.text().then(function (t) {
+        var body = t ? JSON.parse(t) : {};
+        if (!r.ok) throw new Error((body && body.message) || ('GitHub error ' + r.status));
+        return body;
+      });
+    });
+  }
+
+  function checkToken() {
+    if (!token) { $('#setup').classList.remove('hide'); $('#app').classList.add('hide'); $('#conn').textContent = 'مش متصل'; $('#conn').style.background = '#b3121f'; return Promise.resolve(false); }
+    return api('/repos/' + OWNER + '/' + REPO).then(function (repo) {
+      $('#setup').classList.add('hide'); $('#app').classList.remove('hide');
+      $('#conn').textContent = 'متصل بـ ' + repo.full_name; $('#conn').style.background = '#1f7a3f';
+      return loadData();
+    }).catch(function (e) {
+      localStorage.removeItem(KEY); token = '';
+      $('#setup').classList.remove('hide'); $('#app').classList.add('hide');
+      $('#conn').textContent = 'المفتاح مش شغال'; $('#conn').style.background = '#b3121f';
+      $('#setup-msg').innerHTML = '<span style="color:#b3121f">' + e.message + '</span>';
+      return false;
+    });
+  }
+
+  function loadData() {
+    return api('/repos/' + OWNER + '/' + REPO + '/contents/' + PATH + '?ref=' + BRANCH).then(function (f) {
+      SHA = f.sha; DATA = JSON.parse(unb64(f.content));
+      fillCourses(); fillLessons(); fillQuestionPickers();
+      return true;
+    });
+  }
+
+  function saveData(message) {
+    return api('/repos/' + OWNER + '/' + REPO + '/contents/' + PATH, {
+      method: 'PUT',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({message: message, content: b64(JSON.stringify(DATA, null, 1)), sha: SHA, branch: BRANCH})
+    }).then(function (r) { SHA = r.content.sha; });
+  }
+
+  function upload(path, file) {
+    return new Promise(function (res, rej) {
+      if (file.size > 20 * 1024 * 1024) return rej(new Error('الملف أكبر من 20 ميجا (' + Math.round(file.size / 1048576) + ' ميجا). ابعته على واتساب.'));
+      var fr = new FileReader();
+      fr.onload = function () {
+        var bytes = new Uint8Array(fr.result), bin = '', chunk = 0x8000;
+        for (var i = 0; i < bytes.length; i += chunk) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+        var content = btoa(bin);
+        var getSha = api('/repos/' + OWNER + '/' + REPO + '/contents/' + path + '?ref=' + BRANCH)
+          .then(function (f) { return f.sha; }).catch(function () { return undefined; });
+        getSha.then(function (sha) {
+          var body = {message: 'رفع ملف: ' + path, content: content, branch: BRANCH};
+          if (sha) body.sha = sha;
+          api('/repos/' + OWNER + '/' + REPO + '/contents/' + path, {
+            method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)
+          }).then(res).catch(rej);
+        }).catch(rej);
+      };
+      fr.onerror = function () { rej(new Error('تعذّر قراءة الملف')); };
+      fr.readAsArrayBuffer(file);
+    });
+  }
+
+  function slug(name) {
+    var m = /\.([a-z0-9]+)$/i.exec(name || '');
+    var ext = m ? m[1].toLowerCase() : 'bin';
+    return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7) + '.' + ext;
+  }
+
+  /* ---- lessons ---- */
+  function fillCourses() {
+    $('#l-course').innerHTML = (DATA.courses || []).map(function (c) {
+      return '<option value="' + c.id + '">' + c.title + '</option>';
+    }).join('');
+  }
+  function fillLessons() {
+    var rows = (DATA.lessons || []).slice().sort(function (a, b) { return (b.id || 0) - (a.id || 0); }).map(function (l) {
+      var c = (DATA.courses || []).filter(function (x) { return String(x.id) === String(l.courseId); })[0];
+      return '<div class="list-item"><span class="tag tag-bone">' + (c ? c.title : '') + '</span><b>' + l.title + '</b>' +
+        (l.pdf ? '<a class="btn btn-line btn-sm" href="' + l.pdf + '" target="_blank" rel="noopener">المذكرة</a>' : '<span class="mute" style="font-size:12px">بدون مذكرة</span>') +
+        '<button class="btn btn-bone btn-sm" data-del="' + l.id + '">حذف</button></div>';
+    }).join('');
+    $('#l-list').innerHTML = rows || '<p class="mute">مفيش دروس لسه.</p>';
+    Array.prototype.forEach.call($('#l-list').querySelectorAll('[data-del]'), function (b) {
+      b.addEventListener('click', function () {
+        var id = b.dataset.del;
+        var l = DATA.lessons.filter(function (x) { return String(x.id) === String(id); })[0];
+        if (!l || !confirm('تحذف درس «' + l.title + '»؟')) return;
+        DATA.lessons = DATA.lessons.filter(function (x) { return String(x.id) !== String(id); });
+        msg('بيتحذف…');
+        saveData('حذف درس: ' + l.title).then(function () {
+          fillLessons(); msg('اتحذف الدرس. الموقع بيتحدّث في خلال دقيقة.', 'ok');
+        }).catch(function (e) { msg(e.message, 'err'); loadData(); });
+      });
+    });
+  }
+
+  $('#l-save').addEventListener('click', function () {
+    var title = ($('#l-title').value || '').trim();
+    var courseId = $('#l-course').value;
+    var term = $('#l-term').value;
+    var pdf = $('#l-pdf').files[0], video = $('#l-video').files[0];
+    if (!title) return msg('اكتب عنوان الدرس.', 'err');
+    if (!pdf && !video) return msg('اختار ملف المذكرة أو فيديو على الأقل.', 'err');
+    var btn = this; btn.disabled = true; msg('بيترفع…');
+    var pdfPath = null, videoPath = null;
+    Promise.resolve()
+      .then(function () { if (!pdf) return; var p = 'media/pdfs/' + slug(pdf.name); return upload(p, pdf).then(function () { pdfPath = p; }); })
+      .then(function () { if (!video) return; var p = 'media/videos/' + slug(video.name); return upload(p, video).then(function () { videoPath = p; }); })
+      .then(function () {
+        var maxId = 0; (DATA.lessons || []).forEach(function (l) { maxId = Math.max(maxId, parseInt(l.id, 10) || 0); });
+        var sort = (DATA.lessons || []).filter(function (l) { return String(l.courseId) === String(courseId); }).length + 1;
+        DATA.lessons = DATA.lessons || [];
+        DATA.lessons.push({
+          id: maxId + 1, courseId: courseId, title: title,
+          term: term ? parseInt(term, 10) : null,
+          pdf: pdfPath, pdfName: pdf ? pdf.name : null,
+          video: videoPath, sort: sort
+        });
+        return saveData('إضافة درس: ' + title);
+      })
+      .then(function () {
+        $('#l-title').value = ''; $('#l-pdf').value = ''; $('#l-video').value = '';
+        fillLessons();
+        msg('تم. الدرس اتضاف والموقع بيتحدّث في خلال دقيقة: <a href="course.html?id=' + courseId + '" style="border-bottom:1px solid currentColor">افتح الكورس</a>', 'ok');
+      })
+      .catch(function (e) { msg(e.message, 'err'); })
+      .then(function () { btn.disabled = false; });
+  });
+
+  /* ---- questions ---- */
+  var BRANCH = {nahw:'نحو',nusus:'نصوص',imlaa:'إملاء',qiraa:'قراءة',tabeer:'تعبير',balagha:'بلاغة',listening:'استماع',speaking:'تحدث'};
+  var GRADE = {'primary-1':'الأول الابتدائي','primary-2':'الثاني الابتدائي','primary-3':'الثالث الابتدائي','primary-4':'الرابع الابتدائي','primary-5':'الخامس الابتدائي','primary-6':'السادس الابتدائي','prep-1':'الأول الإعدادي','prep-2':'الثاني الإعدادي','prep-3':'الثالث الإعدادي'};
+
+  function fillQuestionPickers() {
+    $('#q-grade').innerHTML = Object.keys(GRADE).map(function (k) { return '<option value="' + k + '">' + GRADE[k] + '</option>'; }).join('');
+    $('#q-branch').innerHTML = Object.keys(BRANCH).map(function (k) { return '<option value="' + k + '">' + BRANCH[k] + '</option>'; }).join('');
+    optRows(2);
+  }
+  function optRows(n) {
+    var wrap = $('#q-opts');
+    var cur = wrap.querySelectorAll('input[type=text]');
+    var vals = [];
+    Array.prototype.forEach.call(cur, function (i) { vals.push(i.value); });
+    var checked = -1;
+    Array.prototype.forEach.call(wrap.querySelectorAll('input[type=radio]'), function (r) { if (r.checked) checked = parseInt(r.value, 10); });
+    var html = '';
+    for (var i = 0; i < n; i++) {
+      html += '<div style="display:flex;gap:10px;align-items:center;margin-bottom:8px">' +
+        '<input type="radio" name="q-correct" value="' + i + '"' + ((checked === i || (checked < 0 && i === 0)) ? ' checked' : '') + ' title="الإجابة الصح">' +
+        '<input type="text" class="field" data-opt="' + i + '" placeholder="اختيار ' + (i + 1) + '" value="' + (vals[i] || '').replace(/"/g, '&quot;') + '">' +
+        '</div>';
+    }
+    wrap.innerHTML = html;
+    wrap.dataset.count = n;
+  }
+  $('#q-add-opt').addEventListener('click', function () {
+    var n = parseInt($('#q-opts').dataset.count || '2', 10);
+    if (n >= 4) return msg('الحد الأقصى 4 اختيارات.', 'err');
+    optRows(n + 1);
+  });
+
+  $('#q-save').addEventListener('click', function () {
+    var text = ($('#q-text').value || '').trim();
+    var opts = [];
+    Array.prototype.forEach.call($('#q-opts').querySelectorAll('[data-opt]'), function (i) { if ((i.value || '').trim()) opts.push(i.value.trim()); });
+    var correct = -1;
+    Array.prototype.forEach.call($('#q-opts').querySelectorAll('input[type=radio]'), function (r) { if (r.checked) correct = parseInt(r.value, 10); });
+    if (!text) return msg('اكتب نص السؤال.', 'err');
+    if (opts.length < 2) return msg('اكتب اختيارين على الأقل.', 'err');
+    if (correct < 0 || correct >= opts.length) return msg('علّم على الإجابة الصح.', 'err');
+    var gradeKey = $('#q-grade').value.split('-');
+    var btn = this; btn.disabled = true; msg('بيتحفظ…');
+    var maxId = 0; (DATA.bank || []).forEach(function (q) { maxId = Math.max(maxId, parseInt(q.id, 10) || 0); });
+    DATA.bank = DATA.bank || [];
+    DATA.bank.push({
+      id: maxId + 1, text: text, type: opts.length === 2 && opts[0] === 'صح' && opts[1] === 'خطأ' ? 'tf' : 'mcq',
+      options: opts, correct: correct, explanation: ($('#q-exp').value || '').trim(),
+      stage: gradeKey[0], grade: gradeKey[1], branch: $('#q-branch').value,
+      term: $('#q-term').value ? parseInt($('#q-term').value, 10) : null, topic: null
+    });
+    saveData('إضافة سؤال').then(function () {
+      $('#q-text').value = ''; $('#q-exp').value = ''; optRows(2);
+      msg('تم. السؤال اتضاف لبنك الأسئلة والموقع بيتحدّث في خلال دقيقة.', 'ok');
+    }).catch(function (e) { msg(e.message, 'err'); loadData(); })
+      .then(function () { btn.disabled = false; });
+  });
+
+  /* ---- images ---- */
+  $('#i-save').addEventListener('click', function () {
+    var f = $('#i-file').files[0];
+    if (!f) return msg('اختار صورة الأول.', 'err');
+    var btn = this; btn.disabled = true; msg('بيترفع…');
+    var path = 'media/images/' + slug(f.name);
+    upload(path, f).then(function () {
+      $('#i-out').innerHTML = '<div class="ok">اترفعت. مسارها: <code>' + path + '</code><br><img src="' + path + '" style="max-width:220px;margin-top:10px;border:1px solid var(--line)"></div>';
+      $('#i-file').value = '';
+      msg('تم رفع الصورة.', 'ok');
+    }).catch(function (e) { msg(e.message, 'err'); })
+      .then(function () { btn.disabled = false; });
+  });
+
+  /* ---- shell ---- */
+  $('#save-token').addEventListener('click', function () {
+    var v = ($('#token').value || '').trim();
+    if (!v) return;
+    token = v; localStorage.setItem(KEY, v);
+    $('#setup-msg').textContent = 'بيتحقق…';
+    checkToken().then(function (ok) { if (ok) $('#setup-msg').textContent = 'تم.'; });
+  });
+  $('#logout').addEventListener('click', function () {
+    localStorage.removeItem(KEY); token = ''; DATA = null; SHA = null;
+    $('#app').classList.add('hide'); $('#setup').classList.remove('hide');
+    $('#conn').textContent = 'مش متصل'; $('#conn').style.background = '#b3121f';
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.tab[data-tab]'), function (t) {
+    t.addEventListener('click', function () {
+      Array.prototype.forEach.call(document.querySelectorAll('.tab[data-tab]'), function (x) { x.setAttribute('aria-selected', 'false'); });
+      t.setAttribute('aria-selected', 'true');
+      ['lessons', 'questions', 'images'].forEach(function (k) {
+        $('#tab-' + k).classList.toggle('hide', k !== t.dataset.tab);
+      });
+    });
+  });
+
+  checkToken();
+})();
+</script>
+</body>
+</html>
