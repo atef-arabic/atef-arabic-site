@@ -1,0 +1,159 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Noto Kufi Arabic", system-ui, sans-serif;
+  --font-display: "Noto Kufi Arabic", sans-serif;
+  --font-ruqaa: "Reem Kufi", "Noto Kufi Arabic", sans-serif;
+  --color-ink: #0b0b0b;
+  --color-paper: #ffffff;
+  --color-bone: #f4f2ee;
+  --color-line: #e4e1db;
+  --color-mute: #6b6b6b;
+  --color-crimson: #b3121f;
+  --color-crimson-deep: #7a0c14;
+  --color-heat-1: #fbe9e5;
+  --color-heat-2: #f2b8ac;
+  --color-heat-3: #e0644f;
+  --color-heat-4: #b3121f;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0rem;
+  --background: #ffffff;
+  --foreground: #0b0b0b;
+  --card: #ffffff;
+  --card-foreground: #0b0b0b;
+  --popover: #ffffff;
+  --popover-foreground: #0b0b0b;
+  --primary: #0b0b0b;
+  --primary-foreground: #ffffff;
+  --secondary: #f4f2ee;
+  --secondary-foreground: #0b0b0b;
+  --muted: #f4f2ee;
+  --muted-foreground: #6b6b6b;
+  --accent: #f4f2ee;
+  --accent-foreground: #0b0b0b;
+  --destructive: #b3121f;
+  --border: #e4e1db;
+  --input: #d6d2ca;
+  --ring: #0b0b0b;
+  --chart-1: #b3121f;
+  --chart-2: #e0644f;
+  --chart-3: #f2b8ac;
+  --chart-4: #0b0b0b;
+  --chart-5: #6b6b6b;
+  --sidebar: #0b0b0b;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #b3121f;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1c1c1c;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #262626;
+  --sidebar-ring: #b3121f;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    direction: rtl;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    line-height: 1.8;
+  }
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  ::selection {
+    background: #b3121f;
+    color: #fff;
+  }
+}
+
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 text-[15px] font-semibold transition-colors disabled:pointer-events-none disabled:opacity-50 cursor-pointer;
+}
+@utility btn-ink { @apply btn bg-ink text-white hover:bg-crimson; }
+@utility btn-crimson { @apply btn bg-crimson text-white hover:bg-crimson-deep; }
+@utility btn-line { @apply btn border border-ink text-ink hover:bg-ink hover:text-white; }
+@utility btn-line-light { @apply btn border border-white/40 text-white hover:bg-white hover:text-ink; }
+@utility btn-ghost { @apply btn text-ink hover:bg-bone; }
+@utility btn-sm { @apply px-3! py-1.5! text-[13px]!; }
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1200px] px-5 md:px-8;
+  }
+  .label {
+    @apply text-[12px] font-semibold tracking-wide text-mute;
+  }
+  .field {
+    @apply w-full border border-input bg-white px-3 py-2.5 text-[15px] outline-none transition-colors focus:border-ink;
+  }
+  .link-u {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 100% 100%;
+    background-repeat: no-repeat;
+    transition: background-size .3s;
+  }
+  .link-u:hover { background-size: 100% 1px; }
+  .prose-ar { @apply text-[15.5px] leading-[1.9]; }
+  .prose-ar h1, .prose-ar h2, .prose-ar h3 { @apply font-bold mt-4 mb-2 text-[17px]; }
+  .prose-ar p { @apply my-2; }
+  .prose-ar ul { @apply list-disc pr-5 my-2; }
+  .prose-ar ol { @apply list-decimal pr-5 my-2; }
+  .prose-ar strong { @apply font-bold text-ink; }
+  .prose-ar code { @apply bg-bone px-1; }
+  .prose-ar blockquote { @apply border-r-2 border-crimson pr-3 text-mute my-2; }
+  .prose-ar table { @apply my-3 w-full border-collapse text-[14px]; }
+  .prose-ar th, .prose-ar td { @apply border border-line px-2 py-1 text-right; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

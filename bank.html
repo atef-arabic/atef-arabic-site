@@ -3,54 +3,54 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>بنك الأسئلة | منصة عاطف</title>
-<meta name="description" content="بنك أسئلة النحو للمرحلة الإعدادية بتصحيح فوري وشرح لكل إجابة.">
+<title>بنك الأسئلة | منصة العاطف</title>
+<meta name="description" content="بنك أسئلة اللغة العربية بتصحيح فوري وشرح لكل إجابة.">
 <meta name="theme-color" content="#0b0b0b">
-<meta property="og:title" content="بنك الأسئلة | منصة عاطف">
-<meta property="og:description" content="بنك أسئلة النحو للمرحلة الإعدادية بتصحيح فوري وشرح لكل إجابة.">
+<meta property="og:title" content="بنك الأسئلة | منصة العاطف">
+<meta property="og:description" content="بنك أسئلة اللغة العربية بتصحيح فوري وشرح لكل إجابة.">
 <meta property="og:type" content="website">
 <link rel="icon" href="img/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800&family=Reem+Kufi:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=6">
+<link rel="stylesheet" href="assets/style.css?v=8">
 </head>
 <body data-page="bank">
 <header class="site-header">
   <div class="wrap nav">
-    <a class="brand" href="index.html">منصة عاطف<i></i></a>
+    <a class="brand" href="index.html">منصة العاطف<i></i></a>
     <button class="nav-toggle" aria-label="القائمة" aria-expanded="false">☰</button>
-    <nav class="nav-links"><a href="index.html">الرئيسية</a><a href="courses.html">الكورسات</a><a href="exam.html">الامتحانات</a><a href="bank.html" aria-current="page">بنك الأسئلة</a><a href="library.html">المذكرات</a><a href="access.html">الاشتراك</a></nav>
+    <nav class="nav-links"><a href="index.html">الرئيسية</a><a href="courses.html">الكورسات</a><a href="bank.html" aria-current="page">بنك الأسئلة</a><a href="exams.html">الامتحانات</a><a href="library.html">المذكرات</a></nav>
     <a class="nav-cta" href="courses.html">ابدأ المذاكرة</a>
   </div>
 </header>
-
+<section class="page-head">
+  <div class="wrap">
+    <p class="kicker"><i></i>بنك الأسئلة</p>
+    <h1>بنك الأسئلة</h1>
+    <p class="lead-sm">١٥٥٠ سؤال في النحو والنصوص والقراءة والإملاء والبلاغة. اختار الصف والفرع وعدد الأسئلة، وكل إجابة بتتصحح فورًا مع سبب الإجابة الصح.</p>
+  </div>
+</section>
 <main>
-  <section class="sec tight" style="background:var(--ink);color:#fff;padding:46px 0">
+  <section class="sec tight">
     <div class="wrap">
-      <p class="kicker"><i></i>بنك الأسئلة</p>
-      <h1 style="font-size:clamp(30px,5vw,54px);letter-spacing:-.02em">اتدرّب سؤال سؤال</h1>
-      <p style="color:rgba(255,255,255,.72);max-width:60ch;margin-top:12px">اختار الصف وعدد الأسئلة، وكل إجابة بتتصحح فورًا مع سبب الإجابة الصح.</p>
-    </div>
-  </section>
-  <section class="sec">
-    <div class="wrap">
-      <div class="form-row" style="max-width:720px">
-        <select id="grade" class="field">
-          <option value="all">كل الصفوف</option>
-          <option value="1">أولى إعدادي</option>
-          <option value="2">تانية إعدادي</option>
-          <option value="3">تالتة إعدادي</option>
-        </select>
-        <select id="count" class="field">
-          <option value="5">٥ أسئلة</option>
-          <option value="10" selected>١٠ أسئلة</option>
-          <option value="20">٢٠ سؤال</option>
-        </select>
-        <button id="start" class="btn btn-ink" style="flex:0 0 auto">ابدأ التدريب</button>
+      <div class="filters">
+        <div><label for="f-grade">الصف</label><select id="f-grade" class="field"><option value="all">كل الصفوف</option><option value="primary-1">الأول الابتدائي</option><option value="primary-2">الثاني الابتدائي</option><option value="primary-3">الثالث الابتدائي</option><option value="primary-4">الرابع الابتدائي</option><option value="primary-5">الخامس الابتدائي</option><option value="primary-6">السادس الابتدائي</option><option value="prep-1">الأول الإعدادي</option><option value="prep-2">الثاني الإعدادي</option><option value="prep-3">الثالث الإعدادي</option></select></div>
+        <div><label for="f-branch">الفرع</label><select id="f-branch" class="field"><option value="all">كل الفروع</option><option value="balagha">بلاغة</option><option value="imlaa">إملاء</option><option value="listening">استماع</option><option value="nahw">نحو</option><option value="nusus">نصوص</option><option value="qiraa">قراءة</option><option value="speaking">تحدث</option><option value="tabeer">تعبير</option></select></div>
+        <div><label for="f-term">الترم</label><select id="f-term" class="field">
+          <option value="all">الترمين</option><option value="1">الترم الأول</option><option value="2">الترم الثاني</option></select></div>
+        <div><label for="f-count">عدد الأسئلة</label><select id="f-count" class="field">
+          <option value="10" selected>١٠ أسئلة</option><option value="20">٢٠ سؤال</option>
+          <option value="30">٣٠ سؤال</option><option value="50">٥٠ سؤال</option></select></div>
+        <div><button id="start" class="btn btn-ink" style="width:100%">ابدأ التدريب</button></div>
       </div>
-      <div id="summary" class="strip" style="margin-top:14px;display:none"></div>
+      <div id="pool" class="strip" style="margin-top:14px"></div>
       <div id="list" style="margin-top:22px"></div>
+      <div id="bar" class="bar" style="display:none">
+        <div class="grow" id="bar-txt"></div>
+        <button id="again" class="btn btn-bone btn-sm">أسئلة جديدة</button>
+        <button id="top" class="btn btn-line btn-sm">لأعلى</button>
+      </div>
     </div>
   </section>
 </main>
@@ -58,20 +58,14 @@
 <footer class="foot">
   <div class="wrap grid">
     <div>
-      <div class="brand" style="color:#fff">منصة عاطف<i style="display:inline-block;width:6px;height:6px;background:#b3121f;margin-inline-start:5px"></i></div>
+      <div class="brand" style="color:#fff">منصة العاطف<i style="display:inline-block;width:6px;height:6px;background:#b3121f;margin-inline-start:5px"></i></div>
       <div>اللغة العربية لكل المراحل — إعداد أ. محمد عاطف.</div>
       <div style="margin-top:8px"><a href="https://wa.me/201008807384">واتساب 01008807384</a></div>
     </div>
-    <div class="links">
-      <a href="courses.html">الكورسات</a><a href="exam.html">الامتحانات</a>
-      <a href="bank.html">بنك الأسئلة</a><a href="library.html">المذكرات</a><a href="access.html">الاشتراك</a>
-    </div>
+    <div class="links"><a href="index.html">الرئيسية</a><a href="courses.html">الكورسات</a><a href="bank.html">بنك الأسئلة</a><a href="exams.html">الامتحانات</a><a href="library.html">المذكرات</a></div>
   </div>
 </footer>
-<script src="assets/questions.js?v=6"></script>
-<script src="assets/codes.js?v=6"></script>
-<script src="assets/library.js?v=6"></script>
-<script src="assets/app.js?v=6"></script>
+<script src="assets/app.js?v=8"></script>
 
 </body>
 </html>
