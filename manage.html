@@ -160,7 +160,8 @@
     }, opts.headers || {});
     return fetch('https://api.github.com' + path, opts).then(function (r) {
       return r.text().then(function (t) {
-        var body = t ? JSON.parse(t) : {};
+        var body = {};
+        try { body = t ? JSON.parse(t) : {}; } catch (e) { body = {}; }
         if (!r.ok) throw new Error((body && body.message) || ('GitHub error ' + r.status));
         return body;
       });
@@ -174,19 +175,33 @@
       $('#conn').textContent = 'متصل بـ ' + repo.full_name; $('#conn').style.background = '#1f7a3f';
       return loadData();
     }).catch(function (e) {
-      localStorage.removeItem(KEY); token = '';
+      var bad = /bad credentials|401/i.test(e.message || '');
+      if (bad) { localStorage.removeItem(KEY); token = ''; }
       $('#setup').classList.remove('hide'); $('#app').classList.add('hide');
-      $('#conn').textContent = 'المفتاح مش شغال'; $('#conn').style.background = '#b3121f';
-      $('#setup-msg').innerHTML = '<span style="color:#b3121f">' + e.message + '</span>';
+      $('#conn').textContent = bad ? 'المفتاح مش شغال' : 'مشكلة مؤقتة في الاتصال';
+      $('#conn').style.background = '#b3121f';
+      $('#setup-msg').innerHTML = '<span style="color:#b3121f">' + e.message + (bad ? '' : ' — اضغط حفظ المفتاح تاني أو حدّث الصفحة.') + '</span>';
+      if (!bad && token) $('#token').value = token;
       return false;
+    });
+  }
+
+  function rawBlob(sha) {
+    return fetch('https://api.github.com/repos/' + OWNER + '/' + REPO + '/git/blobs/' + sha, {
+      headers: {'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github.raw'}
+    }).then(function (r) {
+      return r.text().then(function (t) { if (!r.ok) throw new Error(t || ('GitHub error ' + r.status)); return t; });
     });
   }
 
   function loadData() {
     return api('/repos/' + OWNER + '/' + REPO + '/contents/' + PATH + '?ref=' + BRANCH).then(function (f) {
-      SHA = f.sha; DATA = JSON.parse(unb64(f.content));
+      SHA = f.sha;
+      if (f.content && f.encoding === 'base64') { DATA = JSON.parse(unb64(f.content)); return true; }
+      return rawBlob(f.sha).then(function (txt) { DATA = JSON.parse(txt); return true; });
+    }).then(function (ok) {
       fillCourses(); fillLessons(); fillQuestionPickers();
-      return true;
+      return ok;
     });
   }
 
@@ -194,7 +209,7 @@
     return api('/repos/' + OWNER + '/' + REPO + '/contents/' + PATH, {
       method: 'PUT',
       headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({message: message, content: b64(JSON.stringify(DATA, null, 1)), sha: SHA, branch: BRANCH})
+      body: JSON.stringify({message: message, content: b64(JSON.stringify(DATA)), sha: SHA, branch: BRANCH})
     }).then(function (r) { SHA = r.content.sha; });
   }
 
