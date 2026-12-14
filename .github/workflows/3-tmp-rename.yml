@@ -15,6 +15,6 @@ jobs:
           set -e
           git config user.name "atef-arabic"
           git config user.email "atef-arabic@users.noreply.github.com"
-          git mv "media/videos/1-mushtaqqat-exams-1-q1-q8.mp4" "media/videos/mushtaqqat-exams-1-q1-q8.mp4"
+          git mv -f "media/videos/1-mushtaqqat-exams-1-q1-q8.mp4" "media/videos/mushtaqqat-exams-1-q1-q8.mp4"
           git commit -m "Use corrected part 1 video under the canonical filename"
           git push
