@@ -1,0 +1,21 @@
+name: tmp-rename
+on:
+  push:
+    paths:
+      - '.github/workflows/*tmp-rename.yml'
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: rename video to canonical name and drop this workflow
+        run: |
+          set -e
+          git config user.name "atef-arabic"
+          git config user.email "atef-arabic@users.noreply.github.com"
+          git rm -q .github/workflows/*tmp-rename.yml
+          git mv "media/videos/1-mushtaqqat-exams-1-q1-q8.mp4" "media/videos/mushtaqqat-exams-1-q1-q8.mp4"
+          git commit -m "Use corrected part 1 video under the canonical filename"
+          git push
