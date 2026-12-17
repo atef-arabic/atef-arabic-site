@@ -355,8 +355,8 @@ input[type=range]::-moz-range-track{background:#e8dfd0}
       <select id="fontSel" style="display:none"></select>
       <div class="speed">
         <span class="lab" style="font-size:12px;color:var(--muted);font-weight:800">السرعة</span>
-        <input type="range" id="speed" min="0.25" max="2" step="0.05" value="1">
-        <output id="speedLab" style="font-size:12px;font-weight:800;min-width:34px">1×</output>
+        <input type="range" id="speed" min="0.25" max="2" step="0.05" value="0.85">
+        <output id="speedLab" style="font-size:12px;font-weight:800;min-width:34px">0.85×</output>
       </div>
     </div>
 
@@ -773,7 +773,7 @@ const state = {
   total: 0,
   t: 0,
   playing: false,
-  speed: 1,
+  speed: 0.85,
   font: 'Noto Naskh Arabic',
   boardStyle: 'ruled',
   theme: 'classic',
@@ -2461,7 +2461,7 @@ function loop(ts){
   lastTs = ts;
   if(dt > 0.25) dt = 0.25;                 // لو التاب اتخفت
   if(state.playing){
-    state.t += dt * state.speed;
+    state.t += dt;
     if(state.t >= state.total){ state.t = state.total; pause(); }
     state.dirty = true;
     updateProgressUI();
@@ -2556,43 +2556,49 @@ function render(t, target){
   }
   state.hand.tipNow = tip || null;
   let rot = 0, off = null;
-  /* اليد مش بتخرج غير بعد آخر عنصر في المشهد — وقت الوقفة بين عنصرين بتستنى مكانها */
-  let moreToCome = false;
+  /* اليد بتبان وقت الكتابة بس: أول ما المقطع يخلص بتطلع بره الكادر،
+     وطول أي وقفة كلام من غير كتابة مفيش يد خالص، وبترجع أول ما مقطع كتابة جديد يبدأ. */
+  const HAND_IN = 0.10, HAND_OUT = 0.16;
+  let winS = null, winE = null, lastEnd = null;
   if(seg && seg.kind === 'scene'){
     const scs = state.scenes[seg.scene];
     const st = t - seg.start;
     if(scs && scs.elements){
       for(let i = 0; i < scs.elements.length; i++){
-        if((scs.elements[i].start || 0) > st + 0.001){ moreToCome = true; break; }
+        const el = scs.elements[i];
+        const es = el.start || 0;
+        const ed = es + Math.max(0.08, el.duration != null ? el.duration : 1.5);
+        if(es <= st + 0.001 && (lastEnd == null || ed > lastEnd)) lastEnd = ed;
+        if(st > es && st < ed){ winS = es; winE = ed; }
       }
     }
   }
-  if(tip){
-    state.hand.lastT = t;
-    state.hand.alpha = 1;
-    if(state.hand.px != null){
-      const dxm = tip.x - state.hand.px, dym = tip.y - state.hand.py;
-      const tgt = clamp((dym / Math.max(8, Math.abs(dxm))) * 0.6, -0.30, 0.30);
-      state.hand.rot = (state.hand.rot || 0) * 0.55 + tgt * 0.45;
+  let hAlpha = 0;
+  if(tip && winE != null){
+    const aIn = clamp((t - seg.start - winS) / HAND_IN, 0, 1);
+    const aOut = clamp((winE - (t - seg.start)) / HAND_IN, 0, 1);
+    hAlpha = Math.min(aIn, aOut);
+    if(hAlpha > 0.01){
+      state.hand.lastT = t;
+      if(state.hand.px != null){
+        const dxm = tip.x - state.hand.px, dym = tip.y - state.hand.py;
+        const tgt = clamp((dym / Math.max(8, Math.abs(dxm))) * 0.6, -0.30, 0.30);
+        state.hand.rot = (state.hand.rot || 0) * 0.55 + tgt * 0.45;
+      }
+      state.hand.px = tip.x; state.hand.py = tip.y;
+      state.hand.lift = (state.hand.lift || 0) * 0.6;
     }
-    state.hand.px = tip.x; state.hand.py = tip.y;
-    state.hand.lift = (state.hand.lift || 0) * 0.6;
-  } else if(moreToCome && state.hand.lx != null){
-    state.hand.lastT = t;
-    state.hand.alpha = 1;
-    state.hand.px = null;
-    state.hand.rot = (state.hand.rot || 0) * 0.85;
-    state.hand.lift = (state.hand.lift || 0) * 0.6 + 15 * 0.4;   // القلم بيترفع شوية وهو مستني
   } else {
-    const dt = state.hand.lastT == null ? 9 : (t - state.hand.lastT);
-    state.hand.alpha = dt < 0 ? 0 : clamp(1 - dt / 0.34, 0, 1);
+    const dt = lastEnd == null ? 9 : ((t - seg.start) - lastEnd);
+    hAlpha = dt < 0 ? 0 : clamp(1 - dt / HAND_OUT, 0, 1);
     state.hand.px = null;
     state.hand.rot = (state.hand.rot || 0) * 0.7;
-    if(state.hand.alpha > 0.01){
-      const e2 = 1 - state.hand.alpha;
-      off = { x: 150 * e2 * e2, y: 300 * e2 * e2 };   // اليد بتخرج من تحت-يمين الكادر
+    if(hAlpha > 0.01){
+      const e2 = 1 - hAlpha;
+      off = { x: 240 * e2 * e2, y: 460 * e2 * e2 };   // اليد بتطلع بره الكادر من تحت-يمين
     }
   }
+  state.hand.alpha = hAlpha;
   rot = state.hand.rot || 0;
   if(state.hand.alpha > 0.01){
     const p0 = tip || { x: state.hand.lx || 0, y: (state.hand.ly || 0) - (state.hand.lift || 0) };
@@ -2966,7 +2972,7 @@ function setJsonStatus(kind, msg){
   el.jsonStatus.appendChild(s);
 }
 
-function applyJSON(showOk){
+function applyJSON(showOk, defaultRhythm){
   let raw;
   try { raw = JSON.parse(el.json.value); }
   catch(err){
@@ -2977,6 +2983,7 @@ function applyJSON(showOk){
     const next = normalizeScenes(raw);
     if(!next.length){ setJsonStatus('err', 'السيناريو فاضي — لازم فيه مشهد واحد على الأقل'); return false; }
     state.scenes = next;
+    if(defaultRhythm) autoTimingAll(true);      // المثال المدمج يمشي بالإيقاع الجديد
     attachAudio();
     buildTimeline();
     state.dirty = true;
@@ -3158,6 +3165,8 @@ el.seek.addEventListener('input', function(){
 });
 el.speed.addEventListener('input', function(){
   state.speed = +el.speed.value;
+  autoTimingAll(false);
+  buildTimeline();
   el.speedLab.textContent = state.speed.toFixed(2).replace(/0$/,'') + '×';
   if(state.playing){ stopAudio(); startAudio(state.t, null); }
 });
@@ -3914,9 +3923,11 @@ function init(){
   el.json.value = JSON.stringify(DEFAULT_SCENES, null, 2);
   setHandImage(HAND_DEFAULT);
   buildHandPresets();
-  if(HANDS && HANDS.length){ HANDS.forEach(function(hd){ hd.scale = 0.35; hd.dy = 96; }); state.hand.id = HANDS[0].id; state.hand.tip = {x:HANDS[0].tip.x, y:HANDS[0].tip.y};
+  if(HANDS && HANDS.length){ HANDS.forEach(function(hd){ hd.scale = 0.70; hd.dy = 96; }); state.hand.id = HANDS[0].id; state.hand.tip = {x:HANDS[0].tip.x, y:HANDS[0].tip.y};
     state.hand.scale = HANDS[0].scale; state.hand.dx = HANDS[0].dx; state.hand.dy = HANDS[0].dy;
-    setHandImage(HANDS[0].src, false); markActiveHand(); }
+    setHandImage(HANDS[0].src, false); markActiveHand();
+    const hs = document.getElementById('handScale');
+    if(hs){ hs.value = String(state.hand.scale); const lb = document.getElementById('handScaleLab'); if(lb) lb.textContent = (+state.hand.scale).toFixed(2); } }
   buildFontPicker();
   if(window.SABOURA_STICKERS && window.SABOURA_STICKERS.setColorResolver) window.SABOURA_STICKERS.setColorResolver(colorOf);
   buildStickerPanel();
@@ -3926,11 +3937,11 @@ function init(){
   bindLesson();
   bindBoardAndSpeeds();
   state.font = el.fontSel.value || 'Cairo';
-  applyJSON();
+  applyJSON(undefined, true);
   renderAudioList();
   requestAnimationFrame(loop);
   loadFonts(state.font).then(function(){
-    applyJSON();
+    applyJSON(undefined, true);
     state.dirty = true;
   });
   window.addEventListener('resize', function(){ state.dirty = true; });
@@ -4403,6 +4414,58 @@ function buildScene(lines, allowTitle){
   return els;
 }
 
+/* ---------- الإيقاع الافتراضي: كتابة أهدى + وقفة قراءة بعد كل عنصر ---------- */
+const PEN_BASE_PX_S = 430;        // سرعة القلم المرجعية (بكسل/ثانية)
+const RHYTHM_SPEED_DEF = 0.85;    // أقل من ١ = كتابة أهدى من الأول
+function rhythmSpeed(){
+  const v = +state.speed;
+  return clamp(isFinite(v) && v > 0 ? v : RHYTHM_SPEED_DEF, 0.25, 2);
+}
+function elChars(e){
+  return String(e && e.content == null ? '' : e.content).replace(/\s+/g, ' ').trim().length;
+}
+function elWritePx(e){
+  try{
+    if(e.type === 'underline' || e.type === 'line' || e.type === 'arrow') return Math.max(120, e.w || 500);
+    if(e.type === 'table' || e.type === 'rulebox') return Math.max(200, (e.w || 900) * 0.55);
+    if(e.type === 'text'){
+      const m = measure(e);
+      const w = (m.widths || []).reduce(function(a,b){ return a+b; }, 0);
+      return Math.max(140, w || 420);
+    }
+  }catch(_){}
+  return 420;
+}
+/* مدة الكتابة = طول المشوار / (سرعة القلم × سرعة الكتابة)، وبحد أدنى يكفي للقراءة */
+function elWriteDur(e){
+  const w = elWritePx(e) / (PEN_BASE_PX_S * rhythmSpeed());
+  const readFloor = clamp(1.0 + elChars(e) * 0.05, 1.4, 5.5);
+  return Math.round(Math.max(w, readFloor) * 10) / 10;
+}
+/* وقفة حقيقية بعد كل عنصر — بتحسب لكل عنصر لوحده */
+function elPauseAfter(e){
+  if(e && e.gapAfter != null && isFinite(+e.gapAfter)) return clamp(+e.gapAfter, 0, 10);
+  return Math.round(clamp(0.7 + elChars(e) * 0.025, 1.0, 2.4) * 10) / 10;
+}
+/* يعيد توقيت المشهد؛ العنصر اللي محمد ظبطه بإيده (__man) بيفضل زي ما هو */
+function autoTiming(sc, force){
+  let t = 0;
+  (sc.elements || []).forEach(function(e){
+    const dur = Math.max(0.2, +(e.duration != null ? e.duration : 1.5));
+    if(!force && e.__man){
+      t = Math.max(t, (+e.start || 0) + dur + elPauseAfter(e));
+      return;
+    }
+    e.start = Math.round(t * 10) / 10;
+    e.duration = elWriteDur(e);
+    t = e.start + e.duration + elPauseAfter(e);
+  });
+  return t;
+}
+function autoTimingAll(force){
+  (state.scenes || []).forEach(function(sc){ autoTiming(sc, force); });
+}
+
 function parseLesson(text){
   const lines = lessonLines(text);
   if(!lines.length) return null;
@@ -4417,17 +4480,9 @@ function parseLesson(text){
   if(cur.length) scenes.push(cur);
   return scenes.map(function(group, i){
     const els = buildScene(group, i === 0);
-    let t = 0;
-    const PEN_PX_PER_SEC = 430;
-    els.forEach(function(el){
-      let wpx = 420;
-      if(el.type === 'underline') wpx = el.w || 500;
-      else if(el.type === 'text') wpx = measure(el).widths.reduce(function(a,b){ return a+b; }, 0) || 420;
-      el.start = Math.round(t*100)/100;
-      el.duration = Math.max(0.7, Math.round((wpx / PEN_PX_PER_SEC) * 10) / 10);
-      t += el.duration;
-    });
-    return { narration: group[0].text.slice(0, 40), audio: '', elements: els };
+    const sc = { narration: group[0].text.slice(0, 40), audio: '', elements: els };
+    autoTiming(sc, true);           // كتابة أهدى + وقفة بعد كل عنصر
+    return sc;
   });
 }
 
