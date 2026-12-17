@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>الأداة | استوديو العاطف</title>
 <meta name="description" content="أداة فيديو الشرح بسبورة بيضاء: اكتب الدرس، اضغط اعمل الفيديو، وصدّر فيديو جاهز.">
-<link rel="stylesheet" href="assets/fonts.css">
 <link rel="icon" href="img/favicon.ico">
+<link rel="stylesheet" href="assets/fonts.css">
 <style>
 :root{
   --bg:#eef1f6; --panel:#ffffff; --ink:#16202e; --muted:#6b7a8f; --line:#dbe2ec;
@@ -273,6 +273,16 @@ input[type=range]::-moz-range-track{background:#e8dfd0}
   .sitenav .btn{padding:6px 9px;font-size:11.5px}
 }
 
+/* ---------- فوتر الموقع تحت الأداة ---------- */
+.sitefoot{margin-top:16px;border-top:1px solid var(--line);background:rgba(253,250,243,.8);padding:14px 18px 16px}
+.sitefoot .fw{display:flex;gap:14px;flex-wrap:wrap;align-items:baseline;justify-content:space-between;
+  max-width:1100px;margin-inline:auto;font-family:"IBM Plex Sans Arabic",sans-serif;font-size:13.5px;color:#3b342b;line-height:1.9}
+.sitefoot b{font-family:"Aref Ruqaa",serif;font-size:17px;color:var(--ink);font-weight:700}
+.sitefoot a{color:#7b6e5c;text-decoration:none}
+.sitefoot a:hover{color:var(--brand)}
+.sitefoot .lnk a{margin-inline-start:14px}
+@media (max-width:760px){.sitefoot{padding:12px 14px 14px}.sitefoot .fw{font-size:12.5px;gap:6px}}
+
 </style>
 </head>
 <body>
@@ -430,6 +440,13 @@ input[type=range]::-moz-range-track{background:#e8dfd0}
       </div>
     </aside>
   </main>
+  <footer class="sitefoot">
+    <div class="fw">
+      <span><b>استوديو العاطف</b> · إعداد أ. محمد عاطف · <a href="https://wa.me/201008807384">واتساب 01008807384</a></span>
+      <span class="lnk"><a href="index.html">الرئيسية</a><a href="examples.html">أمثلة</a></span>
+    </div>
+  </footer>
+
 </div>
 
 <div class="modal" id="modal">
@@ -458,6 +475,7 @@ input[type=range]::-moz-range-track{background:#e8dfd0}
   </div>
 </div>
 
+<script src="mp4-muxer.min.js"></script>
 <script>
 /* ============================================================
    سبورة عربية — أداة فيديو سبورة بيضاء بكتابة يدوية عربية
@@ -521,6 +539,7 @@ const state = {
   playing: false,
   speed: 1,
   font: 'Noto Naskh Arabic',
+  boardStyle: 'ruled',
   hand: { img: null, src: HAND_DEFAULT, scale: 1, dx: 0, dy: 0, alpha: 0 },
   audioMode: 'none',
   sceneBuffers: [],
@@ -544,7 +563,7 @@ function colorOf(c){
   if(ar[k]) return ar[k];
   return String(c);
 }
-function fontStr(size, weight){ return (weight||'700') + ' ' + size + 'px "' + state.font + '"'; }
+function fontStr(size, weight, family){ return (weight||'700') + ' ' + size + 'px "' + (family || state.font) + '"'; }
 
 function seeded(seed){
   let s = (seed*2654435761) % 4294967296;
@@ -580,7 +599,7 @@ function arcPoints(cx,cy,r,a0,a1,steps){
 function measure(el){
   const size = el.size || 48;
   ctx.save();
-  ctx.font = fontStr(size, el.weight);
+  ctx.font = fontStr(size, el.weight, el.font);
   ctx.direction = 'rtl';
   const lines = String(el.content==null?'':el.content).split('\n');
   const widths = lines.map(l => ctx.measureText(l).width);
@@ -627,7 +646,7 @@ function textCache(el){
   g.direction = 'rtl';
   g.textAlign = 'right';
   g.textBaseline = 'middle';
-  g.font = fontStr(size, el.weight);
+  g.font = fontStr(size, el.weight, el.font);
   g.fillStyle = colorOf(el.color);
   m.lines.forEach(function(ln, i){
     g.fillText(ln, cw - pad, pad + i*m.lineH + m.lineH/2);
@@ -656,63 +675,27 @@ function drawText(ctx, el, p){
   const widths = tc.widths;
   const total = widths.reduce(function(a,b){return a+b;},0) || 1;
   const lastLine = widths.length-1;
+  const endTip = { x: x - widths[lastLine], y: y + lastLine*tc.lineH + tc.lineH*0.6 };
 
   if(p >= 1){
     ctx.drawImage(tc.canvas, dx, dy);
-    return { tip: { x: x - widths[lastLine], y: y + lastLine*tc.lineH + tc.lineH*0.6 } };
+    return { tip: endTip };
   }
 
   let budget = total * p;
-  const rects = [];
-  let active = -1, activeW = 0, tip = null;
-
+  let tip = { x: x, y: y + tc.lineH*0.6 };
   for(let i=0;i<widths.length;i++){
     const lw = widths[i];
-    if(budget >= lw){
-      rects.push([x - lw, y + i*tc.lineH, lw, tc.lineH]);
-      budget -= lw;
-      tip = { x: x - lw, y: y + i*tc.lineH + tc.lineH*0.6 };
-      continue;
-    }
-    if(budget > 0){
-      // كلمة كلمة: نقرّب لعرض أقرب كلمة مكتملة
-      let w = 0;
-      const ws = tc.words[i] || [];
-      for(let k=0;k<ws.length;k++){ if(ws[k].w <= budget) w = ws[k].w; else break; }
-      if(w > 0){
-        rects.push([x - w, y + i*tc.lineH, w, tc.lineH]);
-        active = i; activeW = w;
-        tip = { x: x - w, y: y + i*tc.lineH + tc.lineH*0.6 };
-      }
-    }
-    break;
-  }
-
-  if(rects.length){
+    if(budget <= 0) break;
+    const take = Math.min(budget, lw);
     ctx.save();
     ctx.beginPath();
-    rects.forEach(function(r){ ctx.rect(r[0], r[1], r[2], r[3]); });
+    ctx.rect(x - take, y + i*tc.lineH - tc.lineH*0.25, take, tc.lineH*1.5);
     ctx.clip();
     ctx.drawImage(tc.canvas, dx, dy);
     ctx.restore();
-  }
-  // الحافة الناعمة (feather) عند مقدمة القلم
-  if(active >= 0 && activeW > 0){
-    const soft = Math.min(tc.size*0.42, 42);
-    const edgeX = x - activeW;
-    const w = Math.ceil(soft), h = Math.ceil(tc.lineH);
-    scratch.width = w; scratch.height = h;
-    sctx.clearRect(0,0,w,h);
-    sctx.drawImage(tc.canvas, (edgeX - soft) - dx, tc.pad + active*tc.lineH, w, h, 0, 0, w, h);
-    sctx.globalCompositeOperation = 'destination-out';
-    const g = sctx.createLinearGradient(0,0,w,0);
-    g.addColorStop(0,   'rgba(0,0,0,1)');
-    g.addColorStop(0.55,'rgba(0,0,0,.55)');
-    g.addColorStop(1,   'rgba(0,0,0,0)');
-    sctx.fillStyle = g;
-    sctx.fillRect(0,0,w,h);
-    sctx.globalCompositeOperation = 'source-over';
-    ctx.drawImage(scratch, edgeX - soft, dy + tc.pad + active*tc.lineH);
+    tip = { x: x - take, y: y + i*tc.lineH + tc.lineH*0.6 };
+    budget -= lw;
   }
   return { tip: tip };
 }
@@ -753,7 +736,7 @@ function shapeStrokes(el, seed){
   }
   if(t === 'underline'){
     const w = el.w != null ? el.w : 620;
-    return [ jitterLine(x, y, x - w, y, 6, rnd, 26) ];
+    return [ jitterLine(x, y, x - w, y, 0.8, rnd, 4) ];
   }
   if(t === 'stick'){
     const h = el.h || 420, r = h*0.13;
@@ -844,7 +827,7 @@ function drawTable(ctx, el, p, seed){
     ctx.direction = 'rtl';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.font = fontStr(size, el.weight || '600');
+    ctx.font = fontStr(size, el.weight || '600', el.font);
     rows.forEach(function(row, ri){
       for(let c=0;c<row.length;c++){
         const cell = String(row[c]==null?'':row[c]).trim();
@@ -885,6 +868,24 @@ function drawImageEl(ctx, el, p){
   return { tip: { x: el.x, y: y1 + h*e } };
 }
 
+/* ---------- خلفية السبورة: صفحة كراسة مسطرة ---------- */
+function drawBoardBg(g){
+  g.fillStyle = '#ffffff';
+  g.fillRect(0, 0, W, H);
+  if(state.boardStyle === 'plain') return;
+  g.save();
+  g.strokeStyle = '#e6edf6';
+  g.lineWidth = 2;
+  const top = 150, step = 108;
+  for(let y = top; y < H - 40; y += step){
+    g.beginPath(); g.moveTo(70, y); g.lineTo(W - 70, y); g.stroke();
+  }
+  g.strokeStyle = '#f2d6d6';
+  g.lineWidth = 2.5;
+  g.beginPath(); g.moveTo(W - 70, 70); g.lineTo(W - 70, H - 50); g.stroke();
+  g.restore();
+}
+
 /* ---------- توجيه الرسم ---------- */
 function drawElement(ctx, el, p, idx){
   const t = el.type || 'text';
@@ -897,6 +898,7 @@ function drawElement(ctx, el, p, idx){
 }
 
 /* ---------- اليد ---------- */
+const handScratch = document.createElement('canvas');
 function drawHand(ctx, tip, alpha){
   const img = state.hand.img;
   if(!img || !tip || alpha <= 0.01) return;
@@ -907,9 +909,33 @@ function drawHand(ctx, tip, alpha){
   const tp = state.hand.tip || HAND_TIP;
   const px = tip.x - tp.x * w + state.hand.dx;
   const py = tip.y - tp.y * h + state.hand.dy;
+  // تلاشي ناعم عند آخر الذراع عشان ما يبانش قطع مستقيم
+  const cw = Math.max(2, Math.round(w)), ch = Math.max(2, Math.round(h));
+  handScratch.width = cw; handScratch.height = ch;
+  const sg = handScratch.getContext('2d');
+  sg.clearRect(0, 0, cw, ch);
+  sg.drawImage(img, 0, 0, cw, ch);
+  sg.globalCompositeOperation = 'destination-out';
+  const bandX = Math.round(cw * 0.30), bandY = Math.round(ch * 0.22);
+  const gx = (tp.x < 0.5)
+    ? sg.createLinearGradient(cw, 0, cw - bandX, 0)      // الذراع داخلة من اليمين
+    : sg.createLinearGradient(0, 0, bandX, 0);           // داخلة من الشمال
+  gx.addColorStop(0, 'rgba(0,0,0,1)');
+  gx.addColorStop(0.35, 'rgba(0,0,0,0.72)');
+  gx.addColorStop(0.7, 'rgba(0,0,0,0.28)');
+  gx.addColorStop(1, 'rgba(0,0,0,0)');
+  sg.fillStyle = gx;
+  sg.fillRect((tp.x < 0.5) ? cw - bandX : 0, 0, bandX, ch);
+  const gy = sg.createLinearGradient(0, ch, 0, ch - bandY);
+  gy.addColorStop(0, 'rgba(0,0,0,1)');
+  gy.addColorStop(0.4, 'rgba(0,0,0,0.6)');
+  gy.addColorStop(1, 'rgba(0,0,0,0)');
+  sg.fillStyle = gy;
+  sg.fillRect(0, ch - bandY, cw, bandY);
+  sg.globalCompositeOperation = 'source-over';
   ctx.save();
   ctx.globalAlpha = alpha;
-  ctx.drawImage(img, px, py, w, h);
+  ctx.drawImage(handScratch, px, py);
   ctx.restore();
 }
 
@@ -1052,8 +1078,7 @@ function render(t, target){
   const seg = findSeg(t);
   g.save();
   g.setTransform(1,0,0,1,0,0);
-  g.fillStyle = '#fff';
-  g.fillRect(0,0,W,H);
+  drawBoardBg(g);
   let tip = null;
   if(seg && seg.kind === 'clear'){
     drawWipe(g, finalCanvas(seg.scene - 1), clamp((t - seg.start)/seg.dur, 0, 1));
@@ -1901,6 +1926,109 @@ async function exportVideo(onProgress){
   return { size: blob.size, type: type, ext: ext };
 }
 
+/* ---------- تصدير MP4 (WebCodecs + mp4-muxer) ---------- */
+function canExportMp4(){
+  return !!(window.VideoEncoder && window.VideoFrame && window.Mp4Muxer && cv.captureStream);
+}
+async function mixAudioOffline(total){
+  const list = audioSegments();
+  if(!list.length) return null;
+  const sr = 48000, ch = 2;
+  const off = new OfflineAudioContext(ch, Math.max(1, Math.ceil(total * sr)), sr);
+  list.forEach(function(item){
+    if(!item.buffer) return;
+    const src = off.createBufferSource();
+    src.buffer = item.buffer;
+    src.connect(off.destination);
+    src.start(Math.max(0, item.start));
+  });
+  return await off.startRendering();
+}
+async function exportMP4(onProgress){
+  if(!canExportMp4()) throw new Error('الجهاز ده مش بيدعم تصدير MP4. جرّب WebM.');
+  pause();
+  const fps = 30;
+  const Wc = W, Hc = H;
+  const total = state.total;
+  const mix = await mixAudioOffline(total);
+  const hasAudio = !!(mix && mix.length);
+
+  const muxerCfg = {
+    target: new Mp4Muxer.ArrayBufferTarget(),
+    video: { codec: 'avc', width: Wc, height: Hc },
+    fastStart: 'in-memory'
+  };
+  let audioCodec = null;
+  if(hasAudio){
+    for(const cand of ['mp4a.40.2', 'opus']){
+      try {
+        const r = await AudioEncoder.isConfigSupported({ codec: cand, sampleRate: mix.sampleRate, numberOfChannels: 2, bitrate: 128000 });
+        if(r && r.supported){ audioCodec = cand; break; }
+      } catch(_){}
+    }
+    if(audioCodec) muxerCfg.audio = { codec: (audioCodec === 'opus' ? 'opus' : 'aac'), sampleRate: mix.sampleRate, numberOfChannels: 2 };
+  }
+  const muxer = new Mp4Muxer.Muxer(muxerCfg);
+
+  const enc = new VideoEncoder({
+    output: function(chunk, meta){ muxer.addVideoChunk(chunk, meta); },
+    error: function(e){ console.warn('encoder error', e); }
+  });
+  enc.configure({ codec: 'avc1.640028', width: Wc, height: Hc, bitrate: 6000000, framerate: fps });
+
+  const frames = Math.max(1, Math.ceil(total * fps));
+  const step = 1 / fps;
+  const prevT = state.t, prevAlpha = state.hand.alpha;
+  state.playing = false;
+  for(let i = 0; i < frames; i++){
+    const t = Math.min(total - 1e-3, i * step);
+    state.hand.alpha = 1;
+    render(t, ctx);
+    const frame = new VideoFrame(cv, { timestamp: Math.round(i * 1e6 / fps), duration: Math.round(1e6 / fps) });
+    enc.encode(frame, { keyFrame: i % 60 === 0 });
+    frame.close();
+    if(i % 10 === 0){
+      if(onProgress) onProgress((hasAudio ? 0.85 : 1) * (i / frames));
+      await new Promise(function(r){ setTimeout(r, 0); });
+    }
+    while(enc.encodeQueueSize > 8){ await new Promise(function(r){ setTimeout(r, 4); }); }
+  }
+  await enc.flush();
+
+  if(hasAudio && audioCodec){
+    const aenc = new AudioEncoder({
+      output: function(chunk, meta){ muxer.addAudioChunk(chunk, meta); },
+      error: function(e){ console.warn('audio encoder error', e); }
+    });
+    aenc.configure({ codec: audioCodec, sampleRate: mix.sampleRate, numberOfChannels: 2, bitrate: 128000 });
+    const sr = mix.sampleRate, chn = mix.numberOfChannels;
+    const left = mix.getChannelData(0);
+    const right = chn > 1 ? mix.getChannelData(1) : left;
+    const CH = 1024;
+    for(let i = 0; i < mix.length; i += CH){
+      const n = Math.min(CH, mix.length - i);
+      const data = new Float32Array(n * 2);
+      data.set(left.subarray(i, i + n), 0);
+      data.set(right.subarray(i, i + n), n);
+      const ad = new AudioData({
+        format: 'f32-planar', sampleRate: sr, numberOfFrames: n, numberOfChannels: 2,
+        timestamp: Math.round(i / sr * 1e6), data: data
+      });
+      aenc.encode(ad);
+      ad.close();
+      if(i % (CH * 40) === 0){ await new Promise(function(r){ setTimeout(r, 0); }); }
+    }
+    await aenc.flush();
+    if(onProgress) onProgress(0.99);
+  }
+
+  muxer.finalize();
+  const blob = new Blob([muxer.target.buffer], { type: 'video/mp4' });
+  state.t = prevT; state.hand.alpha = prevAlpha; state.dirty = true;
+  download(blob, 'whiteboard-' + Date.now() + '.mp4');
+  return { size: blob.size, type: 'video/mp4', ext: 'mp4', audio: !!audioCodec, audioCodec: audioCodec };
+}
+
 async function exportFrames(fps, t0, t1, onProgress){
   const off = document.createElement('canvas');
   off.width = W; off.height = H;
@@ -1927,7 +2055,23 @@ async function exportFrames(fps, t0, t1, onProgress){
 
 document.getElementById('btnExport').addEventListener('click', function(){
   const secs = Math.round(state.total);
-  const supported = !!window.MediaRecorder && pickMime() !== '';
+  const mp4 = canExportMp4();
+  const supported = mp4 || (!!window.MediaRecorder && pickMime() !== '');
+  if(mp4){
+    openModal('تصدير فيديو MP4',
+      'التصدير بيتم أسرع من الوقت الحقيقي وبصيغة MP4 اللي بتتفتح في واتساب وفي أي مشغل. الملف بينزل في التحميلات.',
+      '<div class="note">الصيغة: <span style="direction:ltr;display:inline-block">MP4 (H.264' + (audioSegments().length ? ' + AAC صوت' : '') + ')</span> · 30 إطار/ثانية · 1920×1080</div>',
+      'ابدأ التصدير',
+      async function(){
+        document.getElementById('mSub').textContent = 'بيتصدّر دلوقتي — استنى شوية.';
+        setBar(0);
+        const r = await exportMP4(function(p){ setBar(p); });
+        setBar(1);
+        document.getElementById('mSub').textContent = 'خلص التصدير (' + (r.size/1048576).toFixed(1) + ' ميجا) — الملف نزل في التحميلات.';
+        toast('خلص التصدير MP4 — نزل الملف (' + (r.size/1048576).toFixed(1) + ' ميجا)', 8000);
+      });
+    return;
+  }
   openModal('تصدير فيديو WebM',
     'التسجيل بيحصل في الوقت الحقيقي — يعني فيديو مدته ' + fmt(state.total) + ' هياخد ' + fmt(state.total) + ' تقريبًا. سيب التاب مفتوح ومتعملش حاجة تانية لحد ما يخلص.',
     '<div class="note">' + (supported
@@ -2015,12 +2159,12 @@ function init(){
   el.json.value = JSON.stringify(DEFAULT_SCENES, null, 2);
   setHandImage(HAND_DEFAULT);
   buildHandPresets();
-  if(HANDS && HANDS.length){ state.hand.id = HANDS[0].id; state.hand.tip = {x:HANDS[0].tip.x, y:HANDS[0].tip.y};
+  if(HANDS && HANDS.length){ HANDS.forEach(function(hd){ hd.scale = 0.42; hd.dy = 62; }); state.hand.id = HANDS[0].id; state.hand.tip = {x:HANDS[0].tip.x, y:HANDS[0].tip.y};
     state.hand.scale = HANDS[0].scale; state.hand.dx = HANDS[0].dx; state.hand.dy = HANDS[0].dy;
     setHandImage(HANDS[0].src, false); markActiveHand(); }
   buildFontPicker();
   bindLesson();
-  state.font = el.fontSel.value || 'Noto Naskh Arabic';
+  state.font = el.fontSel.value || 'Cairo';
   applyJSON();
   renderAudioList();
   requestAnimationFrame(loop);
@@ -2112,7 +2256,9 @@ function pickFont(f){
    الوضع البسيط: من نص الدرس لفيديو
    ============================================================ */
 const LESSON_FONT = 'Noto Naskh Arabic';
-const RIGHT = 1780;          // حد السبورة من اليمين
+const RIGHT = 1840;          // هامش ٨٠ بكسل من اليمين
+const TITLE_FONT = 'Noto Naskh Arabic';
+const BODY_FONT = 'Noto Naskh Arabic';
 
 function lessonLines(text){
   return String(text || '').split(/\n+/).map(function(l){ return l.trim(); }).filter(function(l){ return l.length; });
@@ -2137,19 +2283,19 @@ function wrapLine(txt, size, maxW){
 
 function classifyLine(line, isFirst){
   const t = line.trim();
-  if(isFirst) return { kind:'title', color:'black', size:92 };
+  if(isFirst) return { kind:'title', color:'black', size:76 };
   if(/^←/.test(t) || /^(سهم|حط سهم)/.test(t)) return { kind:'arrow', color:'red', size:56 };
-  if(t.indexOf('|') > -1) return { kind:'table', color:'black', size:46 };
-  if(/^(غلط|غلطة|خطأ|خطا)/.test(t)) return { kind:'mistake', color:'red', size:56 };
-  if(/^(الصواب|الصح|التصحيح)/.test(t)) return { kind:'answer', color:'green', size:56 };
-  if(/^(مثال|أمثلة|امثلة)/.test(t)) return { kind:'example', color:'green', size:58 };
-  if(/^(القاعدة|قاعدة|تعريف)/.test(t)) return { kind:'rule', color:'blue', size:58 };
-  return { kind:'body', color:'blue', size:56 };
+  if(t.indexOf('|') > -1) return { kind:'table', color:'black', size:44 };
+  if(/^(غلط|غلطة|خطأ|خطا)/.test(t)) return { kind:'mistake', color:'red', size:50 };
+  if(/^(الصواب|الصح|التصحيح)/.test(t)) return { kind:'answer', color:'green', size:50 };
+  if(/^(مثال|أمثلة|امثلة)/.test(t)) return { kind:'example', color:'green', size:48 };
+  if(/^(القاعدة|قاعدة|تعريف)/.test(t)) return { kind:'rule', color:'blue', size:56 };
+  return { kind:'body', color:'blue', size:50 };
 }
 
 function buildScene(lines){
   const els = [];
-  let y = 100;
+  let y = 96;
   lines.forEach(function(ln, i){
     const c = classifyLine(ln.text, i === 0 && ln.text.indexOf('|') === -1);
     if(c.kind === 'arrow'){
@@ -2168,15 +2314,30 @@ function buildScene(lines){
       y += (t.h || 220) + 40;
       return;
     }
-    const wrapped = wrapLine(ln.text, c.size, 1560).join('\n');
-    const el = { type:'text', content: wrapped, x: RIGHT, y: y, size: c.size, color: c.color, weight: '700' };
+    const wrapped = wrapLine(ln.text, c.size, 1440).join('\n');
+    const el = { type:'text', content: wrapped, x: RIGHT, y: y, size: c.size, color: c.color, weight: '700',
+                 font: state.userPickedFont ? state.font : (c.kind === 'title' ? TITLE_FONT : BODY_FONT) };
     els.push(el);
     if(c.kind === 'title'){
-      const w = Math.min(1560, measure(el).widths[0] + 40);
-      els.push({ type:'underline', x: RIGHT, y: y + c.size*1.15, w: w, color:'blue', lw:6 });
+      const w = Math.min(1640, measure(el).widths[0] + 24);
+      els.push({ type:'underline', x: RIGHT, y: y + elementHeight(el) + 12, w: w, color:'blue', lw:5 });
     }
-    y += elementHeight(el) + 34;
+    y += elementHeight(el) + 26;
   });
+  // توزيع الكتلة على ارتفاع السبورة من 120 لـ800
+  if(els.length){
+    const TOP = 120, BOTTOM = 800;
+    const hs = els.map(function(e){ return (e.type === 'underline') ? 8 : elementHeight(e); });
+    const sumH = hs.reduce(function(a,b){ return a+b; }, 0);
+    const gaps = Math.max(0, els.length - 1);
+    let gap = gaps ? (BOTTOM - TOP - sumH) / gaps : 0;
+    gap = Math.max(24, Math.min(96, gap));
+    let y = TOP;
+    els.forEach(function(e, i){
+      e.y = Math.round(y);
+      y += hs[i] + gap;
+    });
+  }
   return els;
 }
 
@@ -2196,10 +2357,13 @@ function parseLesson(text){
   return scenes.map(function(group, i){
     const els = buildScene(group);
     let t = 0;
+    const PEN_PX_PER_SEC = 430;
     els.forEach(function(el){
-      const chars = String(el.content || '').length || 6;
+      let wpx = 420;
+      if(el.type === 'underline') wpx = el.w || 500;
+      else if(el.type === 'text') wpx = measure(el).widths.reduce(function(a,b){ return a+b; }, 0) || 420;
       el.start = Math.round(t*100)/100;
-      el.duration = Math.max(1.2, Math.round((chars/13)*10)/10);
+      el.duration = Math.max(0.7, Math.round((wpx / PEN_PX_PER_SEC) * 10) / 10);
       t += el.duration;
     });
     return { narration: group[0].text.slice(0, 40), audio: '', elements: els };
@@ -2207,7 +2371,13 @@ function parseLesson(text){
 }
 
 function scenesToJSON(){
-  el.json.value = JSON.stringify({ scenes: state.scenes }, null, 2);
+  // نشيل الكاشات قبل التحويل لـJSON لأنها بتخرّب الرسم بعد كده
+  const clean = state.scenes.map(function(sc){
+    return { narration: sc.narration || '', audio: sc.audio || '', elements: (sc.elements || []).map(function(e){
+      const o = {}; Object.keys(e).forEach(function(k){ if(k !== '__tc' && k !== '__img') o[k] = e[k]; }); return o;
+    }) };
+  });
+  el.json.value = JSON.stringify({ scenes: clean }, null, 2);
   applyJSON();
 }
 function lessonMsg(txt){ 
@@ -2302,7 +2472,8 @@ window.__wb = {
   seek: function(t){ pause(); state.t = clamp(t, 0, state.total); state.dirty = true; updateProgressUI(); render(state.t); },
   renderAt: function(t){ state.t = clamp(t, 0, state.total); state.dirty = true; updateProgressUI(); render(state.t); },
   play: play, pause: pause,
-  exportVideo: exportVideo, exportFrames: exportFrames,
+  exportVideo: exportVideo, exportFrames: exportFrames, exportMP4: exportMP4, canMp4: canExportMp4,
+  setAudioBuffer: function(b){ state.singleBuffer = b; state.audioMode = "single"; buildTimeline(); renderAudioList(); state.dirty = true; return state.total; },
   scenes: function(){ return state.scenes; },
   font: function(f){ el.fontSel.value = f; el.fontSel.dispatchEvent(new Event("change", {bubbles:true})); },
   fontList: function(){ return FONT_LIST; },
@@ -2310,6 +2481,8 @@ window.__wb = {
   makeVideo: makeVideoFromLesson,
   setLesson: function(t){ document.getElementById("lessonText").value = t; },
   quick: function(k){ ({arrow:quickArrow, red:quickRed, table:quickTable, clear:quickClear})[k](); },
+  setTotal: function(secs){ const sum = state.scenes.reduce(function(a,sc){ return a + sc.elements.reduce(function(b,e){ return b + (e.duration||1); },0); }, 0);
+    const k = secs / (sum || 1); state.scenes.forEach(function(sc){ sc.elements.forEach(function(e){ e.duration = Math.max(0.4, e.duration*k); }); }); scenesToJSON(); return state.total; },
   layout: function(){ document.getElementById('btnLayout').click(); }
 };
 
@@ -2317,12 +2490,13 @@ init();
 })();
 </script>
 
-<!-- ===== فتح مشهد جاهز من صفحة الأمثلة: tool.html?ex=id ===== -->
+<!-- ===== استوديو العاطف: مشهد جاهز من ?ex= + الخط الافتراضي ===== -->
 <script src="assets/examples.js"></script>
 <script>
 (function(){
   try{
     var id = new URLSearchParams(location.search).get('ex');
+    if(window.__wb && window.__wb.font){ try{ window.__wb.font('Noto Naskh Arabic'); }catch(e){} }
     if(!id || !window.WB_EXAMPLES || !window.__wb) return;
     var ex = null;
     for(var i=0;i<window.WB_EXAMPLES.length;i++){ if(window.WB_EXAMPLES[i].id === id){ ex = window.WB_EXAMPLES[i]; break; } }
@@ -2331,13 +2505,8 @@ init();
     if(tab) tab.click();
     window.__wb.setLesson(ex.text);
     var done = false;
-    function go(){
-      if(done) return; done = true;
-      try{ window.__wb.makeVideo(); }catch(e){}
-    }
-    if(document.fonts && document.fonts.ready && document.fonts.ready.then){
-      document.fonts.ready.then(function(){ setTimeout(go, 80); });
-    }
+    function go(){ if(done) return; done = true; try{ window.__wb.makeVideo(); }catch(e){} }
+    if(document.fonts && document.fonts.ready && document.fonts.ready.then){ document.fonts.ready.then(function(){ setTimeout(go, 80); }); }
     setTimeout(go, 1500);
   }catch(e){}
 })();
