@@ -574,7 +574,7 @@ input[type=range]::-moz-range-track{background:#e8dfd0}
 /* ---------- ثوابت ---------- */
 const W = 1920, H = 1080;
 const CLEAR_DUR = 0.75;          // مدة أنيميشن المسح بين المشاهد
-const COLORS = { black:'#1b1b1b', blue:'#1258a8', red:'#c02626', green:'#1e7a3c' };
+const COLORS = { black:'#1b1b1b', blue:'#1258a8', red:'#c02626', green:'#1e7a3c', yellow:'#ffe066', orange:'#f0a020' };
 const FONT_LIST = [{"f": "Amiri", "g": "arabic", "tash": true, "dig": true}, {"f": "Scheherazade New", "g": "arabic", "tash": true, "dig": true}, {"f": "Noto Naskh Arabic", "g": "arabic", "tash": true, "dig": true}, {"f": "Noto Kufi Arabic", "g": "arabic", "tash": true, "dig": true}, {"f": "Noto Sans Arabic", "g": "arabic", "tash": true, "dig": true}, {"f": "Reem Kufi", "g": "arabic", "tash": true, "dig": true}, {"f": "Aref Ruqaa", "g": "arabic", "tash": true, "dig": true}, {"f": "Cairo", "g": "arabic", "tash": true, "dig": true}, {"f": "Tajawal", "g": "arabic", "tash": true, "dig": true}, {"f": "Almarai", "g": "arabic", "tash": true, "dig": true}, {"f": "IBM Plex Sans Arabic", "g": "arabic", "tash": true, "dig": true}, {"f": "Alexandria", "g": "arabic", "tash": true, "dig": true}, {"f": "Changa", "g": "arabic", "tash": true, "dig": true}, {"f": "El Messiri", "g": "arabic", "tash": true, "dig": true}, {"f": "Lemonada", "g": "arabic", "tash": true, "dig": true}, {"f": "Mada", "g": "arabic", "tash": true, "dig": true}, {"f": "Markazi Text", "g": "arabic", "tash": true, "dig": true}, {"f": "Mirza", "g": "arabic", "tash": true, "dig": true}, {"f": "Rakkas", "g": "arabic", "tash": true, "dig": true}, {"f": "Lalezar", "g": "arabic", "tash": true, "dig": true}, {"f": "Katibeh", "g": "arabic", "tash": true, "dig": true}, {"f": "Harmattan", "g": "arabic", "tash": true, "dig": true}, {"f": "Baloo Bhaijaan 2", "g": "arabic", "tash": true, "dig": true}, {"f": "Inter", "g": "latin", "tash": true, "dig": true}, {"f": "Roboto", "g": "latin", "tash": true, "dig": true}, {"f": "Open Sans", "g": "latin", "tash": true, "dig": true}, {"f": "Lato", "g": "latin", "tash": true, "dig": true}, {"f": "Montserrat", "g": "latin", "tash": true, "dig": true}, {"f": "Poppins", "g": "latin", "tash": true, "dig": true}, {"f": "Raleway", "g": "latin", "tash": true, "dig": true}, {"f": "Playfair Display", "g": "latin", "tash": true, "dig": true}, {"f": "Merriweather", "g": "latin", "tash": true, "dig": true}, {"f": "Oswald", "g": "latin", "tash": true, "dig": true}, {"f": "Bebas Neue", "g": "latin", "tash": true, "dig": true}, {"f": "Roboto Mono", "g": "latin", "tash": true, "dig": true}];
 const FONTS = FONT_LIST.map(function(x){ return x.f; });
 const MAX_AUTO = 4;              // أقصى عدد عناصر في السبورة
@@ -710,6 +710,8 @@ function elementHeight(el){
   if(t==='star')   return (el.r ? el.r*2 : 260);
   if(t==='bracket'||t==='arc') return el.h || 300;
   if(t==='tick'||t==='crossmark') return el.h || 160;
+  if(t==='highlight') return el.h || 44;
+  if(t==='bubble') return el.h || 200;
   if(t==='image')  return el.h || 300;
   if(t==='sticker') return el.size || 220;
   if(t==='line'||t==='arrow'||t==='underline') return 60;
@@ -786,6 +788,19 @@ function textCache(el){
       g.translate(x - ww/2, lineY + dy);
       g.rotate(rot);
       g.scale(scl, scl);
+      // هايلايت أصفر ورا الكلمة
+      if(el.hl && el.hl.length){
+        const plain = w.replace(/[\u064B-\u0652\u0670]/g, '');
+        const hit = el.hl.some(function(h){ return plain.indexOf(h.replace(/[\u064B-\u0652\u0670]/g, '')) > -1; });
+        if(hit){
+          g.save();
+          g.globalAlpha = 0.62;
+          g.fillStyle = '#ffe066';
+          const bh = size * 0.60;
+          g.fillRect(-ww/2 - 6, -bh/2 - 2, ww + 12, bh);
+          g.restore();
+        }
+      }
       const col = colorOf(el.color);
       if(ww > 24){
         const gr = g.createLinearGradient(-ww/2, 0, ww/2, 0);
@@ -1119,11 +1134,106 @@ function drawBoardBg(g){
   g.restore();
 }
 
+/* ---------- هايلايت أصفر (قلم تحديد) ---------- */
+function drawHighlight(ctx, el, p){
+  const h = el.h || 44;
+  const w = el.w || 300;
+  const x = el.x, y = el.y;
+  ctx.save();
+  ctx.globalAlpha = (el.alpha == null ? 0.62 : el.alpha);
+  ctx.strokeStyle = colorOf(el.color || 'yellow');
+  ctx.lineWidth = h;
+  ctx.lineCap = 'round';
+  const steps = 18;
+  const upto = Math.max(1, Math.round(steps * p));
+  ctx.beginPath();
+  ctx.moveTo(x, y + (seeded(3)() - 0.5) * 3);
+  for(let i=1;i<=upto;i++){
+    const k = i/steps;
+    ctx.lineTo(x - w*k, y + Math.sin(k*7) * h*0.06);
+  }
+  ctx.stroke();
+  ctx.restore();
+  return { tip: { x: x - w*p, y: y } };
+}
+
+/* ---------- بالون كلام بمؤشر ---------- */
+function drawBubble(ctx, el, p){
+  const tc = textCache(el);
+  const padX = 34, padY = 20;
+  const inkW = Math.max(40, tc.cw - tc.pad*2);
+  const inkH = Math.max(30, tc.ch - tc.pad*2);
+  const w = Math.round(inkW + padX*2);
+  const h = Math.round(inkH + padY*2);
+  const x = el.x;                 // الحد اليمين
+  const y1 = el.y;                // الحد فوق
+  const x1 = x - w;
+  const y2 = y1 + h;
+  const r = Math.min(28, h*0.28);
+
+  const tx = (el.tail && el.tail.x != null) ? el.tail.x : x1 + w*0.4;
+  const ty = (el.tail && el.tail.y != null) ? el.tail.y : y1 - 80;
+
+  // الذيل: بيطلع من الحد اللي ناحية الهدف، ومش بيتعدى ٩٠ بكسل
+  const up = ty < y1;
+  const baseY = up ? y1 : y2;
+  const tipY  = up ? Math.max(ty, y1 - 64) : Math.min(ty, y2 + 64);
+  const tipX  = Math.min(x - 26, Math.max(x1 + 26, tx));
+  const baseX = Math.min(x - 60, Math.max(x1 + 60, tipX + (tipX > (x1 + x)/2 ? 30 : -30)));
+
+  // الورقة البيضا الأول
+  const a = clamp(p/0.22, 0, 1);
+  ctx.save();
+  ctx.globalAlpha = a * 0.97;
+  ctx.fillStyle = '#ffffff';
+  ctx.beginPath();
+  ctx.moveTo(x1 + r, y1);
+  ctx.lineTo(x - r, y1);
+  ctx.quadraticCurveTo(x, y1, x, y1 + r);
+  ctx.lineTo(x, y2 - r);
+  ctx.quadraticCurveTo(x, y2, x - r, y2);
+  ctx.lineTo(x1 + r, y2);
+  ctx.quadraticCurveTo(x1, y2, x1, y2 - r);
+  ctx.lineTo(x1, y1 + r);
+  ctx.quadraticCurveTo(x1, y1, x1 + r, y1);
+  ctx.closePath();
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(baseX - 26, baseY);
+  ctx.lineTo(tipX, tipY);
+  ctx.lineTo(baseX + 26, baseY);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+
+  // الحدود بترسم باليد بالتدريج
+  const strokes = [
+    [{x:x - r, y:y1}, {x:x1 + r, y:y1}],
+    [{x:x1, y:y1 + r}, {x:x1, y:y2 - r}],
+    [{x:x1 + r, y:y2}, {x:x - r, y:y2}],
+    [{x:x, y:y2 - r}, {x:x, y:y1 + r}],
+    [{x: baseX - 26, y: baseY}, {x: tipX, y: tipY}],
+    [{x: baseX + 26, y: baseY}, {x: tipX, y: tipY}]
+  ];
+  const tip = drawStrokes(ctx, strokes, clamp((p - 0.08)/0.52, 0, 1), colorOf(el.color || 'black'), el.lw || 5);
+
+  if(p > 0.6){
+    const ta = clamp((p - 0.6)/0.3, 0, 1);
+    ctx.save();
+    ctx.globalAlpha = ta;
+    ctx.drawImage(tc.canvas, x1 + padX - tc.pad, y1 + padY - tc.pad);
+    ctx.restore();
+  }
+  return { tip: tip };
+}
+
 /* ---------- توجيه الرسم ---------- */
 function drawElement(ctx, el, p, idx){
   const t = el.type || 'text';
   if(t === 'text')  return drawText(ctx, el, p);
   if(t === 'sticker' && window.SABOURA_STICKERS) return window.SABOURA_STICKERS.drawStickerEl(ctx, el, p);
+  if(t === 'highlight') return drawHighlight(ctx, el, p);
+  if(t === 'bubble')    return drawBubble(ctx, el, p);
   if(t === 'image') return drawImageEl(ctx, el, p);
   if(t === 'table') return { tip: drawTable(ctx, el, p, idx+1) };
   const strokes = shapeStrokes(el, idx+1);
@@ -2555,8 +2665,33 @@ function buildScene(lines, allowTitle){
     }
     let src = ln.text;
     if(c.kind === 'title') src = src.replace(/[\u064B-\u0652\u0670]/g, '');   // العنوان من غير تشكيل
-    const wrapped = wrapLine(src, c.size, 1440).join('\n');
+
+    // بالون كلام: سطر كامل بين {{ }}
+    const bub = src.match(/^\{\{(.+)\}\}$/);
+    if(bub){
+      const prev = els.length ? els[els.length - 1] : null;
+      const bw = Math.min(680, Math.max(340, bub[1].length * 24));
+      const bh = 180;
+      const bel = { type:'bubble', content: bub[1].trim(), x: RIGHT - 60, y: y, w: bw, h: bh, size: 46,
+                    color:'black', weight:'700', font: BODY_FONT_CUR };
+      if(prev){
+        bel.tail = { x: Math.max(120, prev.x - 260), y: prev.y + elementHeight(prev) + 6 };
+      }
+      els.push(bel);
+      y += bh + 60;
+      return;
+    }
+
+    // هايلايت: [[كلمة]]
+    const marks = [];
+    src.replace(/\[\[([^\]]+)\]\]/g, function(m, w, off){
+      marks.push({ word: w, off: off, len: m.length });
+      return m;
+    });
+    const clean = src.replace(/\[\[([^\]]+)\]\]/g, '$1');
+    const wrapped = wrapLine(clean, c.size, 1440).join('\n');
     const el = { type:'text', content: wrapped, x: RIGHT, y: y, size: c.size, color: c.color, weight: '700',
+                 hl: marks.map(function(m){ return m.word; }),
                  font: state.userPickedFont ? state.font : (c.kind === 'title' ? TITLE_FONT : BODY_FONT_CUR) };
     els.push(el);
     if(c.kind !== 'title' && window.SABOURA_STICKERS && !el.__iconDone){
