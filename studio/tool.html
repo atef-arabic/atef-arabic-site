@@ -3146,27 +3146,124 @@ function classifyLine(line, isFirst){
 }
 
 function basLayout(els){
-  const TOP = 54, BOT = H - 54;
-  // بلوكات: مجموعة الفرعين بلوك واحد، والباقي كل عنصر لوحده
-  const blocks = [];
-  let grp = null;
+  const TOP = 34, BOT = H - 34;
+  const isTitle = function(e){ return e.type === 'text' && e === els.filter(function(x){ return x.type === 'text'; })[0]; };
+  const ovals = els.filter(function(e){ return e.type === 'oval'; });
+
+  function refit(el, maxW, allowWrap, minSize){
+    const plain = String(el.content || '').replace(/\s*\n\s*/g, ' ').trim();
+    let size = el.size || 50;
+    let best = null;
+    for(let it = 0; it < 14; it++){
+      el.size = size;
+      el.__tc = null;
+      el.content = allowWrap ? wrapLine(plain, size, maxW).join('\n') : plain;
+      el.__tc = null;
+      const tc = textCache(el);
+      const widest = Math.max.apply(null, tc.widths.concat([0]));
+      best = { widest: widest, size: size };
+      if(widest <= maxW) break;
+      if(size <= minSize) break;
+      size = Math.max(minSize, Math.round(size * 0.93));
+    }
+    el.__tc = null;
+    return best;
+  }
+
+  function placeH(){
+    ovals.forEach(function(o, i){
+      o.w = Math.round((o.__bw || o.w || 300) * 1.25);
+      o.h = Math.round((o.__bh || o.h || 132) * 1.25);
+      o.size = Math.round((o.__bs || o.size || 42) * 1.2);
+      const cx = Math.round(W * (i === 0 ? 0.18 : 0.82));
+      o.x = cx + Math.round(o.w/2);
+    });
+    els.forEach(function(e){
+      if(e.type === 'branch'){
+        if(ovals[0]) e.t1 = { x: ovals[0].x - Math.round(ovals[0].w/2), y: ovals[0].y - 20 };
+        if(ovals[1]) e.t2 = { x: ovals[1].x - Math.round(ovals[1].w/2), y: ovals[1].y - 20 };
+        return;
+      }
+      if(e.__grp === 'branch') return;
+      if(e.type === 'text'){
+        const maxW = Math.round(W * (isTitle(e) ? 0.86 : 0.70));
+        const r = refit(e, maxW, !isTitle(e), isTitle(e) ? 44 : 26);
+        const tw = Math.min(r.widest || 600, maxW);
+        e.x = Math.round((W + tw) / 2);
+        return;
+      }
+      if(e.type === 'rulebox'){
+        e.w = Math.round(W * 0.70);
+        e.x = Math.round((W + e.w) / 2);
+        return;
+      }
+      if(e.type === 'badge'){
+        e.w = Math.round((e.__bw || e.w || 440) * 1.15);
+        e.h = Math.round((e.__bh || e.h || 164) * 1.15);
+        e.x = Math.round(W/2 + e.w/2);
+        return;
+      }
+      if(e.type === 'bubble' || e.type === 'parrow'){
+        const w2 = (e.__bw || e.w || 500);
+        e.x = Math.round(W/2 + w2/2);
+      }
+    });
+  }
+
+  function blocksOf(){
+    const blocks = [];
+    let grp = null;
+    els.forEach(function(e){
+      if(e.type === 'branch'){ grp = { els:[e] }; blocks.push(grp); return; }
+      if(grp && e.__grp === 'branch'){ grp.els.push(e); return; }
+      if(e.__follow && blocks.length){ blocks[blocks.length-1].els.push(e); return; }
+      grp = null;
+      blocks.push({ els:[e] });
+    });
+    blocks.forEach(function(b){
+      let y1 = Infinity, y2 = -Infinity;
+      b.els.forEach(function(e){ y1 = Math.min(y1, e.y || 0); y2 = Math.max(y2, (e.y || 0) + elementHeight(e)); });
+      b.y1 = y1; b.y2 = y2; b.h = Math.max(1, y2 - y1);
+    });
+    return blocks;
+  }
+
+  // 1) المقاسات والعرض
   els.forEach(function(e){
-    if(e.type === 'branch'){ grp = { els:[e] }; blocks.push(grp); return; }
-    if(grp && e.__grp === 'branch'){ grp.els.push(e); return; }
-    if(e.__follow && blocks.length){ blocks[blocks.length-1].els.push(e); return; }
-    grp = null;
-    blocks.push({ els:[e] });
+    if(e.__bw == null && e.w != null) e.__bw = e.w;
+    if(e.__bh == null && e.h != null) e.__bh = e.h;
+    if(e.__bs == null && e.size != null) e.__bs = e.size;
   });
-  blocks.forEach(function(b){
-    let y1 = Infinity, y2 = -Infinity;
-    b.els.forEach(function(e){ y1 = Math.min(y1, e.y || 0); y2 = Math.max(y2, (e.y || 0) + elementHeight(e)); });
-    b.y1 = y1; b.y2 = y2; b.h = Math.max(1, y2 - y1);
-  });
-  const totalH = blocks.reduce(function(a,b){ return a + b.h; }, 0);
-  const n = blocks.length;
-  const availH = (H * 0.85) - 40;
-  let gap = n > 1 ? (availH - totalH) / (n - 1) : 0;
-  gap = Math.max(8, Math.min(96, gap));
+  placeH();
+
+  // 2) قياس البلوكات الحقيقي، ولو مش داخل: صغّر الكل بنسبة واحدة
+  let blocks = blocksOf();
+  let totalH = blocks.reduce(function(a,b){ return a + b.h; }, 0);
+  let n = blocks.length;
+  let gap = n > 1 ? Math.max(14, Math.min(90, ((BOT - TOP) - totalH) / (n - 1))) : 0;
+  let guard = 0;
+  const GAPMIN = 18;
+  while(totalH + GAPMIN * Math.max(0, n - 1) > (BOT - TOP) && guard++ < 6){
+    const need = (BOT - TOP) - GAPMIN * Math.max(0, n - 1);
+    const k = Math.max(0.52, Math.min(0.99, need / totalH));
+    els.forEach(function(e){
+      if(e.__bs) e.__bs = Math.max(18, Math.round(e.__bs * k));
+      if(e.size) e.size = Math.max(18, Math.round(e.size * k));
+      if(e.__bh) e.__bh = Math.max(46, Math.round(e.__bh * k));
+      if(e.__bw) e.__bw = Math.max(140, Math.round(e.__bw * k));
+      if(e.type !== 'text' && e.__bh) e.h = e.__bh;
+      if(e.r) e.r = Math.max(18, Math.round(e.r * k));
+      if(e.type === 'text') e.__tc = null;
+    });
+    // إعادة حساب المقاسات الأفقية بالحجم الجديد
+    placeH();
+    blocks = blocksOf();
+    totalH = blocks.reduce(function(a,b){ return a + b.h; }, 0);
+    n = blocks.length;
+    gap = n > 1 ? Math.max(12, Math.min(90, ((BOT - TOP) - totalH) / (n - 1))) : 0;
+  }
+
+  // 3) توزيع رأسي: مسافات متساوية، والكتلة في النص
   const blockH = totalH + gap * Math.max(0, n - 1);
   let y = Math.round(Math.max(TOP, (H - blockH) / 2));
   if(blockH > (BOT - TOP)) y = TOP;
@@ -3179,66 +3276,29 @@ function basLayout(els){
     });
     y += b.h + gap;
   });
-  // توزيع أفقي على عرض اللوحة
-  const firstText = els.filter(function(e){ return e.type === 'text'; })[0] || null;
-  const ovals = els.filter(function(e){ return e.type === 'oval'; });
-  ovals.forEach(function(o, i){
-    o.w = Math.round((o.w || 300) * 1.25);
-    o.h = Math.round((o.h || 132) * 1.25);
-    o.size = Math.round((o.size || 42) * 1.2);
-    const cx = Math.round(W * (i === 0 ? 0.18 : 0.82));
-    o.x = cx + Math.round(o.w/2);
-  });
+
+  // 4) علامة الغلط جنب سطرها
   els.forEach(function(e){
-    if(e.type === 'branch'){
-      if(ovals[0]) e.t1 = { x: ovals[0].x - Math.round(ovals[0].w/2), y: ovals[0].y - 20 };
-      if(ovals[1]) e.t2 = { x: ovals[1].x - Math.round(ovals[1].w/2), y: ovals[1].y - 20 };
-      return;
+    if(e.type === 'xcircle' && e.__follow){
+      const tc = textCache(e.__follow);
+      const tw = Math.max.apply(null, tc.widths.concat([0]));
+      e.x = Math.round(e.__follow.x - tw - 52);
+      e.y = e.__follow.y + 4;
+      e.r = Math.max(20, Math.round((e.__bs || 34) * (e.__follow.size / (e.__bs2 || e.__follow.size)) ));
     }
-    if(e.__grp === 'branch') return;
-    if(e.type === 'text'){
-      if(e === firstText) { e.x = Math.round(W/2 + Math.min(measure(e).widths[0] || 600, W - 200)/2); return; }
-      e.size = Math.round((e.size || 50) * 1.30);
-      e.__tc = null;
-      const tw = Math.min(measure(e).widths[0] || 900, Math.round(W * 0.70));
-      e.x = Math.round((W + tw) / 2);
-      return;
-    }
-    if(e.type === 'rulebox'){
-      e.w = Math.round(W * 0.70);
-      e.size = Math.round((e.size || 46) * 1.25);
-      e.x = Math.round((W + e.w) / 2);
-      return;
-    }
-    if(e.type === 'badge'){
-      e.w = Math.round((e.w || 440) * 1.15);
-      e.h = Math.round((e.h || 164) * 1.15);
-      e.size = Math.round((e.size || 40) * 1.12);
-      e.x = Math.round(W/2 + e.w/2);
-      return;
-    }
-    const w2 = (e.w || 400);
-    e.x = Math.round(W/2 + w2/2);
   });
+
+  // 5) آخر حماية: مفيش عنصر يخرج برّه اللوحة
   let maxY = 0;
   els.forEach(function(e){ maxY = Math.max(maxY, (e.y || 0) + elementHeight(e)); });
-  const lim = H - 26;
-  if(maxY > lim){
-    const k3 = lim / maxY;
+  if(maxY > H - 12){
+    const k3 = (H - 12) / maxY;
     els.forEach(function(e){
       e.y = Math.round((e.y || 0) * k3);
       if(e.t1) e.t1.y = Math.round(e.t1.y * k3);
       if(e.t2) e.t2.y = Math.round(e.t2.y * k3);
     });
   }
-  // علامة الغلط تفضل جنب سطرها
-  els.forEach(function(e){
-    if(e.type === 'xcircle' && e.__follow){
-      const tw = measure(e.__follow).widths[0] || 600;
-      e.x = Math.round(e.__follow.x - Math.min(tw, W - 160) - 56);
-      e.y = e.__follow.y + 4;
-    }
-  });
 }
 
 function buildScene(lines, allowTitle){
