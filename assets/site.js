@@ -375,7 +375,7 @@
         '<span style="display:inline-block;width:6px;height:22px;border-radius:3px;background:#b3123a"></span>' +
         '<b style="font-size:18px">' + esc(title) + '</b></div><div class="grid g2">' + inner + '</div></div>';
     }
-    var html = head('الامتحانات', 'النماذج الاسترشادية في قسم لوحدها، وامتحانات البوكلت مرتبة على الوحدات. الأسئلة الموضوعية بتتصحح فورًا، وبعد التسليم يظهر نموذج إجابة التعبير والخط.', 'الامتحانات');
+    var html = head('الامتحانات', 'النماذج الاسترشادية في قسم لوحدها، واسئلة كتاب التقييمات مرتبة على الوحدات. الأسئلة الموضوعية بتتصحح فورًا، وبعد التسليم يظهر نموذج إجابة التعبير والخط.', 'الامتحانات');
     if (models.length) {
       html += '<section class="sec bone" id="models"><div class="wrap">' +
         '<div class="sec-head"><div><h2>النماذج الاسترشادية</h2>' +
@@ -389,8 +389,8 @@
     }
     html += '<section class="sec" style="padding-top:8px"><div class="wrap">' +
       '<div style="margin:6px 0 6px"><span class="tag tag-red">قسم جديد</span>' +
-      '<h2 style="font-size:26px;margin:10px 0 4px">امتحانات البوكلت</h2>' +
-      '<p class="mute" style="margin:0">امتحانات مرتبة على وحدات بوكلت الصف الثالث الإعدادي، وكل امتحان بنموذج إجابة.</p></div>' +
+      '<h2 style="font-size:26px;margin:10px 0 4px">اسئلة كتاب التقييمات</h2>' +
+      '<p class="mute" style="margin:0">امتحانات مرتبة على وحدات كتاب التقييمات للصف الثالث الإعدادي، وكل امتحان بنموذج إجابة.</p></div>' +
       unitBlock('1', 'الوحدة الأولى') + unitBlock('2', 'الوحدة الثانية') + unitBlock('3', 'الوحدة الثالثة') +
       '</div></section>' +
       '<section class="sec tight"><div class="wrap"><div class="strip">كل امتحان معاه نسخة PDF للطباعة، وبعد ما تسلّم بتشوف إجاباتك وسبب كل إجابة صح.</div></div></section>';
