@@ -306,13 +306,17 @@ input[type=range]::-moz-range-track{background:#e8dfd0}
 .ed-frame[hidden]{display:none}
 .ed-h{position:absolute;left:-13px;bottom:-13px;width:28px;height:28px;border-radius:50%;background:#d81b60;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35);pointer-events:auto;cursor:nwse-resize;touch-action:none;display:block}
 .ed-list{display:flex;flex-direction:column;gap:6px;max-height:300px;overflow:auto;margin-top:6px}
-.ed-row{display:grid;grid-template-columns:1fr 66px 66px;gap:6px;align-items:center;background:#f4f7fb;border-radius:9px;padding:6px 8px}
+.ed-row{display:grid;grid-template-columns:1fr 48px 48px 62px 54px;gap:6px;align-items:center;background:#f4f7fb;border-radius:9px;padding:6px 8px}
 .ed-row.on{outline:2px solid #d81b60;background:#fff}
 .ed-nm{text-align:right;background:none;border:0;font:inherit;font-size:12.5px;font-weight:800;color:#16202e;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 0}
 .ed-in{width:100%;border:1px solid #cfd8e3;border-radius:7px;padding:5px 4px;font:inherit;font-size:12.5px;text-align:center;direction:ltr;background:#fff}
-.ed-head{display:grid;grid-template-columns:1fr 66px 66px;gap:6px;font-size:11.5px;font-weight:800;color:#6b7a8d;margin-top:8px}
+.ed-gp{background:#fffdf3;border-color:#e6cf8f}
+.ed-head{display:grid;grid-template-columns:1fr 48px 48px 62px 54px;gap:6px;font-size:11.5px;font-weight:800;color:#6b7a8d;margin-top:8px}
 .ed-tot{font-size:12.5px;font-weight:800;color:#1258a8;margin:10px 0 6px}
 .ed-empty{font-size:12.5px;color:#6b7a8d;line-height:1.8}
+.ed-gaprow{display:flex;align-items:center;gap:10px;margin-top:8px}
+.ed-gaprow label{font-size:12.5px;font-weight:800;color:#16202e}
+.ed-gaprow .ed-in{width:86px;font-size:14px;font-weight:800}
 .btn.on{background:#d81b60;color:#fff;border-color:#d81b60}
 </style>
 </head>
@@ -415,10 +419,18 @@ input[type=range]::-moz-range-track{background:#e8dfd0}
       <button class="btn small ghost" id="edResetPos" type="button">رجّع التوزيع التلقائي</button>
     </div>
   </div>
+  <div class="card" style="margin:0 0 10px">
+    <h4>الوقت بين الجمل</h4>
+    <p class="hint">«فاصل بين العناصر» بالثواني بين كل عنصر واللي بعده. لما تغيّره، كل «يبدأ» بيتظبط لوحده — إلا العناصر اللي ظبطت «يبدأ» بتاعها بإيدك، دي بتفضل زي ما هي. وفي «فاصل بعده» تقدر تعمل وقفة أطول لعنصر واحد بس.</p>
+    <div class="ed-gaprow">
+      <label for="edGap">فاصل بين العناصر (ث)</label>
+      <input type="number" id="edGap" class="ed-in" min="0" max="5" step="0.1" value="0.6">
+    </div>
+  </div>
   <div class="card" style="margin:0">
     <h4>زمن كل عنصر</h4>
-    <p class="hint">«يبدأ» من أول المشهد بالثواني، و«المدة» قد إيه العنصر ياخد وهو بيتكتب. أي تعديل هنا بيغلب التسلسل التلقائي وبيتصدّر زي ما هو.</p>
-    <div class="ed-head"><span>العنصر</span><span>يبدأ</span><span>المدة</span></div>
+    <p class="hint">«يبدأ» من أول المشهد بالثواني، و«المدة» قد إيه العنصر ياخد وهو بيتكتب، و«فاصل بعده» وقفة زيادة بعد العنصر ده (فاضي = الفاصل العام)، و«السرعة» سرعة الكتابة. أي تعديل في «يبدأ» أو «المدة» بيغلب التسلسل التلقائي وبيتصدّر زي ما هو.</p>
+    <div class="ed-head"><span>العنصر</span><span>يبدأ</span><span>المدة</span><span>بعده</span><span>السرعة</span></div>
     <div id="edList" class="ed-list"></div>
     <div class="ed-tot" id="edTot"></div>
     <button class="btn small ghost" id="edResetTime" type="button">رجّع الزمن التسلسلي</button>
@@ -2046,6 +2058,17 @@ function render(t, target){
   }
   state.hand.tipNow = tip || null;
   let rot = 0, off = null;
+  /* اليد مش بتخرج غير بعد آخر عنصر في المشهد — وقت الوقفة بين عنصرين بتستنى مكانها */
+  let moreToCome = false;
+  if(seg && seg.kind === 'scene'){
+    const scs = state.scenes[seg.scene];
+    const st = t - seg.start;
+    if(scs && scs.elements){
+      for(let i = 0; i < scs.elements.length; i++){
+        if((scs.elements[i].start || 0) > st + 0.001){ moreToCome = true; break; }
+      }
+    }
+  }
   if(tip){
     state.hand.lastT = t;
     state.hand.alpha = 1;
@@ -2055,6 +2078,13 @@ function render(t, target){
       state.hand.rot = (state.hand.rot || 0) * 0.55 + tgt * 0.45;
     }
     state.hand.px = tip.x; state.hand.py = tip.y;
+    state.hand.lift = (state.hand.lift || 0) * 0.6;
+  } else if(moreToCome && state.hand.lx != null){
+    state.hand.lastT = t;
+    state.hand.alpha = 1;
+    state.hand.px = null;
+    state.hand.rot = (state.hand.rot || 0) * 0.85;
+    state.hand.lift = (state.hand.lift || 0) * 0.6 + 15 * 0.4;   // القلم بيترفع شوية وهو مستني
   } else {
     const dt = t - (state.hand.lastT == null ? -9 : state.hand.lastT);
     state.hand.alpha = clamp(1 - dt / 0.34, 0, 1);
@@ -2066,7 +2096,10 @@ function render(t, target){
     }
   }
   rot = state.hand.rot || 0;
-  if(state.hand.alpha > 0.01) drawHand(g, tip || { x: state.hand.lx || 0, y: state.hand.ly || 0 }, state.hand.alpha, rot, off);
+  if(state.hand.alpha > 0.01){
+    const p0 = tip || { x: state.hand.lx || 0, y: (state.hand.ly || 0) - (state.hand.lift || 0) };
+    drawHand(g, p0, state.hand.alpha, rot, off);
+  }
   if(tip){ state.hand.lx = tip.x; state.hand.ly = tip.y; }
   drawPip(g);
   drawBanner(g, t);
@@ -4068,6 +4101,46 @@ const ED = { on:false, sel:-1, gest:null, layer:null, frame:null, snaps:{}, list
 function edSc(){ return state.scenes[state.activeScene] || null; }
 function edEls(){ const sc = edSc(); return sc ? (sc.elements || []) : []; }
 
+/* ---------- الفاصل بين العناصر ---------- */
+const ED_GAP_DEF = 0.6;
+function edGapVal(){
+  const v = parseFloat(state.edGap);
+  return clamp(isFinite(v) ? v : ED_GAP_DEF, 0, 5);
+}
+function edGapOf(e){
+  if(e && e.gapAfter != null && isFinite(+e.gapAfter)) return clamp(+e.gapAfter, 0, 10);
+  return edGapVal();
+}
+/* كل عنصر مش متظبط بإيده يبدأ بعد اللي قبله + الفاصل بتاعه.
+   لو العنصر متظبط يدوي (__man) «يبدأ» بتاعه بيفضل زي ما هو. */
+function edResequence(clearManual){
+  let n = 0;
+  (state.scenes || []).forEach(function(sc){
+    let cursor = 0;
+    (sc.elements || []).forEach(function(e){
+      if(clearManual) delete e.__man;
+      const dur = Math.max(0.08, (e.duration != null ? +e.duration : 1.5));
+      if(!e.__man){ e.start = Math.round(cursor * 10) / 10; n++; }
+      cursor = Math.max(cursor, +e.start || 0) + dur + edGapOf(e);
+    });
+  });
+  return n;
+}
+function edSyncStartInputs(){
+  const box = document.getElementById('edList');
+  if(!box) return;
+  const els = edEls();
+  const ph = String(edGapVal());
+  const rows = box.querySelectorAll('.ed-row');
+  for(let i = 0; i < rows.length; i++){
+    const e = els[i];
+    if(!e) continue;
+    const ins = rows[i].querySelectorAll('input.ed-in');
+    if(ins[0]) ins[0].value = String(Math.round((e.start || 0) * 10) / 10);
+    if(ins[2]) ins[2].placeholder = ph;
+  }
+}
+
 function edClone(o){
   try {
     return JSON.parse(JSON.stringify(o, function(k, v){
@@ -4328,6 +4401,28 @@ function edList(){
     const d = document.createElement('input');
     d.type = 'number'; d.step = '0.1'; d.min = '0.2'; d.className = 'ed-in';
     d.value = String(Math.round((e.duration != null ? e.duration : 1.5) * 10) / 10);
+    const g = document.createElement('input');
+    g.type = 'number'; g.step = '0.1'; g.min = '0'; g.max = '10';
+    g.className = 'ed-in ed-gp';
+    g.value = (e.gapAfter == null ? '' : String(e.gapAfter));
+    g.placeholder = String(edGapVal());
+    g.title = 'فاصل بعده (ث) — فاضي يعني الفاصل العام';
+    g.addEventListener('input', function(){
+      const raw = String(g.value).trim();
+      if(raw === '') delete e.gapAfter;
+      else e.gapAfter = Math.round(clamp(+raw || 0, 0, 10) * 10) / 10;
+      edResequence(false);
+      buildTimeline();
+      edSyncStartInputs();
+      edTotals();
+      state.dirty = true;
+      render(state.t);
+    });
+    g.addEventListener('change', function(){
+      scenesToJSON();
+      edSeekEnd();
+      edList();
+    });
     const sp = document.createElement('select');
     sp.className = 'ed-in ed-sp';
     [0.5, 0.75, 1, 1.25, 1.5, 2].forEach(function(v){
@@ -4362,7 +4457,7 @@ function edList(){
     d.addEventListener('input', function(){ apply(false); });
     s.addEventListener('change', function(){ apply(true); });
     d.addEventListener('change', function(){ apply(true); });
-    row.appendChild(nm); row.appendChild(s); row.appendChild(d); row.appendChild(sp);
+    row.appendChild(nm); row.appendChild(s); row.appendChild(d); row.appendChild(g); row.appendChild(sp);
     box.appendChild(row);
   });
   edTotals();
@@ -4382,21 +4477,16 @@ function edResetPos(){
 }
 
 function edResetTime(){
-  const i = state.activeScene, sc = edSc(), snap = ED.snaps[i];
-  if(!sc || !snap) return;
-  (sc.elements || []).forEach(function(e, j){
-    const o = snap[j];
-    if(!o) return;
-    e.start = o.start;
-    e.duration = o.duration;
-    delete e.__man;
-    delete e.wspeed;
+  if(!(state.scenes || []).length) return;
+  (state.scenes || []).forEach(function(sc){
+    (sc.elements || []).forEach(function(e){ delete e.gapAfter; });
   });
+  edResequence(true);
   buildTimeline();
   scenesToJSON();
   edSeekEnd();
   edList();
-  toast('رجّعت الزمن التسلسلي الافتراضي');
+  toast('رجّعت الزمن التسلسلي على فاصل ' + edGapVal() + ' ث');
 }
 
 function initEditor(){
@@ -4431,6 +4521,48 @@ function initEditor(){
   if(rp) rp.addEventListener('click', edResetPos);
   const rt = document.getElementById('edResetTime');
   if(rt) rt.addEventListener('click', edResetTime);
+  try {
+    const g0 = parseFloat(localStorage.getItem('saboura.edGap'));
+    if(isFinite(g0)) state.edGap = clamp(g0, 0, 5);
+  } catch(_){}
+  if(!isFinite(state.edGap)) state.edGap = ED_GAP_DEF;
+  const gi = document.getElementById('edGap');
+  if(gi){
+    gi.value = String(edGapVal());
+    gi.addEventListener('input', function(){
+      const v = parseFloat(gi.value);
+      state.edGap = isFinite(v) ? clamp(v, 0, 5) : ED_GAP_DEF;
+      edResequence(false);
+      buildTimeline();
+      edSyncStartInputs();
+      edTotals();
+      state.dirty = true;
+      render(state.t);
+    });
+    gi.addEventListener('change', function(){
+      try { localStorage.setItem('saboura.edGap', String(edGapVal())); } catch(_){}
+      scenesToJSON();
+      edSeekEnd();
+      edList();
+      toast('الفاصل بين العناصر: ' + edGapVal() + ' ث');
+    });
+  }
+  /* الدرس الجديد يمشي على الفاصل العام على طول */
+  try {
+    const mk = makeVideoFromLesson;
+    makeVideoFromLesson = function(){
+      mk.apply(this, arguments);
+      try {
+        if((state.scenes || []).length){
+          edResequence(false);
+          buildTimeline();
+          scenesToJSON();
+          edList();
+        }
+      } catch(_){}
+    };
+    try { if(window.__wb) window.__wb.makeVideo = makeVideoFromLesson; } catch(_){}
+  } catch(_){}
   const play = document.getElementById('btnPlay2');
   if(play) play.addEventListener('click', function(){ setTimeout(edFrame, 30); });
 }
