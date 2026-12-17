@@ -61,7 +61,7 @@ main{display:flex;gap:14px;padding:14px;align-items:flex-start;flex:1 1 auto;min
   position:relative;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);
   padding:8px;overflow:hidden;
 }
-#cv{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:9px;background:#fff;touch-action:none}
+#cv{display:block;width:100%;height:auto;margin:0 auto;aspect-ratio:16/9;border-radius:9px;background:#fff;touch-action:none}
 .board-hint{
   position:absolute;left:14px;bottom:14px;top:auto;inset-inline-end:auto;background:rgba(22,32,46,.72);color:#fff;
   font-size:12px;padding:6px 10px;border-radius:8px;opacity:0;transition:.25s;pointer-events:none;
@@ -238,6 +238,7 @@ textarea#json:focus{outline:2px solid rgba(15,118,110,.35);outline-offset:0}
 .tpl-block{display:flex;flex-direction:column;gap:8px;margin-top:14px}
 .tpl-block .lab{font-size:13px;font-weight:800;color:var(--muted)}
 .tpl-btns{display:flex;flex-wrap:wrap;gap:8px}
+body.wb-vertical #cv{width:auto;height:78vh;max-width:100%}
 /* ============================================================
    استوديو العاطف — جلد «الورق والحِبر» فوق واجهة الأداة
    (الألوان والخطوط بس؛ كل منطق الأداة زي ما هو)
@@ -361,6 +362,11 @@ input[type=range]::-moz-range-track{background:#e8dfd0}
 
     <div class="spacer"></div>
 
+    <div class="tgroup" id="fmtGroup">
+      <button class="btn small" id="fmtH" title="فيديو أفقي ١٦:٩">١٦:٩</button>
+      <button class="btn small" id="fmtV" title="ريلز/ستوري ٩:١٦">٩:١٦</button>
+    </div>
+
     <div class="tgroup">
       <button class="btn" id="btnEdit" title="حرّك العناصر واضبط زمنها">✋ تحرير</button>
       <button class="btn" id="btnPng" title="تصدير فريم PNG للّحظة الحالية">🖼 فريم PNG</button>
@@ -440,6 +446,13 @@ input[type=range]::-moz-range-track{background:#e8dfd0}
     <div class="ed-gaprow"><label for="brTitle">الاسم</label><input type="text" id="brTitle" class="ed-txt"></div>
     <div class="ed-gaprow"><label for="brSub">السطر التاني</label><input type="text" id="brSub" class="ed-txt"></div>
     <div class="ed-gaprow"><label for="brPhone">الرقم (في النهاية)</label><input type="tel" id="brPhone" class="ed-txt" dir="ltr"></div>
+    <div class="ed-gaprow"><label for="brOrn">الزخرفة</label>
+      <select id="brOrn" class="ed-txt">
+        <option value="none">بسيطة</option>
+        <option value="a">إطار مخطوط</option>
+        <option value="b">شمسة</option>
+        <option value="c">حاشية</option>
+      </select></div>
     <div class="row tight" style="margin-top:8px">
       <button class="btn small ghost" id="brImgBtn" type="button">صورة الشعار</button>
       <input type="file" id="brImg" accept="image/*" hidden>
@@ -700,7 +713,7 @@ input[type=range]::-moz-range-track{background:#e8dfd0}
 'use strict';
 
 /* ---------- ثوابت ---------- */
-const W = 1920, H = 1080;
+let W = 1920, H = 1080;      // بيتغيروا مع النسبة (١٦:٩ / ٩:١٦)
 const CLEAR_DUR = 0.75;          // مدة أنيميشن المسح بين المشاهد
 const COLORS = { black:'#1b1b1b', blue:'#1258a8', red:'#c02626', green:'#1e7a3c', yellow:'#ffe066', orange:'#f0a020' };
 /* ألوان قالب «بسطهالك» — من سبيك محمد بالحرف */
@@ -768,6 +781,7 @@ const state = {
   hand: { img: null, src: HAND_DEFAULT, scale: 1, dx: 0, dy: 0, alpha: 0 },
   audioMode: 'none',
   audioOn: true,
+  format: 'h',
   sceneBuffers: [],
   singleBuffer: null,
   dirty: true,
@@ -1994,44 +2008,309 @@ function brandCfg(){
   b.title  = (b.title == null ? 'العاطف' : String(b.title));
   b.sub    = (b.sub == null ? 'إعداد أ. محمد عاطف' : String(b.sub));
   b.phone  = (b.phone == null ? '' : String(b.phone));
+  if(b.orn === true) b.orn = 'c';
+  if(b.orn !== 'a' && b.orn !== 'b' && b.orn !== 'c' && b.orn !== 'none') b.orn = 'c';
   return b;
+}
+function brandFont(size, fam){ return '700 ' + Math.round(size) + 'px "' + fam + '", "Cairo", sans-serif'; }
+function roundRectPath(g, x, y, w, h, r){
+  const rr = Math.min(r, w/2, h/2);
+  g.beginPath();
+  g.moveTo(x + rr, y); g.lineTo(x + w - rr, y); g.quadraticCurveTo(x + w, y, x + w, y + rr);
+  g.lineTo(x + w, y + h - rr); g.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
+  g.lineTo(x + rr, y + h); g.quadraticCurveTo(x, y + h, x, y + h - rr);
+  g.lineTo(x, y + rr); g.quadraticCurveTo(x, y, x + rr, y);
+  g.closePath();
+}
+/* ---- زخارف البراند: أ إطار مخطوط / ب شمسة / ج حاشية ---- */
+function ornDiamond(g, cx, cy, r){
+  g.beginPath();
+  g.moveTo(cx, cy - r); g.lineTo(cx + r, cy); g.lineTo(cx, cy + r); g.lineTo(cx - r, cy);
+  g.closePath(); g.fill();
+}
+function ornCorner(g, x, y, sx, sy, k){
+  // قوس مقعّر مزدوج داخل الزاوية (ستايل المخطوط)
+  const pairs = [[108, 30], [84, 56]];
+  for(let i = 0; i < pairs.length; i++){
+    const a = pairs[i][0] * k, d = pairs[i][1] * k;
+    g.beginPath();
+    g.moveTo(x + sx * a, y);
+    g.quadraticCurveTo(x + sx * d, y + sy * d, x, y + sy * a);
+    g.stroke();
+  }
+  g.beginPath();
+  g.ellipse(x + sx * 26 * k, y + sy * 26 * k, 4.4 * k, 10 * k, sx * sy * Math.PI / 4, 0, Math.PI * 2);
+  g.fill();
+}
+function ornRule(g, cx, y, w, k, col){
+  const x0 = cx - w / 2, x1 = cx + w / 2;
+  g.beginPath();
+  g.moveTo(x0, y); g.lineTo(x0 + w * 0.18, y);
+  g.moveTo(x1 - w * 0.18, y); g.lineTo(x1, y);
+  g.stroke();
+  g.beginPath(); g.moveTo(x0, y); g.lineTo(x0 + w*0.1, y - 4*k); g.lineTo(x0 + w*0.16, y); g.closePath(); g.fill();
+  g.beginPath(); g.moveTo(x1, y); g.lineTo(x1 - w*0.1, y - 4*k); g.lineTo(x1 - w*0.16, y); g.closePath(); g.fill();
+  ornDiamond(g, cx, y, 7 * k);
+  g.beginPath(); g.arc(cx - w * 0.09, y, 3 * k, 0, Math.PI*2); g.fill();
+  g.beginPath(); g.arc(cx + w * 0.09, y, 3 * k, 0, Math.PI*2); g.fill();
+}
+function ornFrame(g, col, k, cx, cy, bw, bh){
+  const x0 = cx - bw/2, x1 = cx + bw/2, y0 = cy - bh/2, y1 = cy + bh/2;
+  const base = g.globalAlpha;
+  g.strokeStyle = col; g.fillStyle = col; g.lineJoin = 'round'; g.lineCap = 'round';
+  g.globalAlpha = base * 0.95; g.lineWidth = 2.8 * k;
+  roundRectPath(g, x0, y0, bw, bh, 22 * k); g.stroke();
+  g.globalAlpha = base * 0.45; g.lineWidth = 1.1 * k;
+  roundRectPath(g, x0 + 12*k, y0 + 12*k, bw - 24*k, bh - 24*k, 14 * k); g.stroke();
+  g.globalAlpha = base * 0.92; g.lineWidth = 2.4 * k;
+  ornCorner(g, x0, y0, 1, 1, k);
+  ornCorner(g, x1, y0, -1, 1, k);
+  ornCorner(g, x0, y1, 1, -1, k);
+  ornCorner(g, x1, y1, -1, -1, k);
+  const dia = function(dx, dy, r){
+    g.beginPath(); g.moveTo(dx, dy - r); g.lineTo(dx + r, dy);
+    g.lineTo(dx, dy + r); g.lineTo(dx - r, dy); g.closePath(); g.fill();
+  };
+  g.globalAlpha = base * 0.9;
+  dia(cx, y0, 6.5 * k);
+  dia(cx, y1, 6.5 * k);
+  g.globalAlpha = base;
+}
+function ornSun(g, col, k, cx, cy, bw, bh){
+  // شمسة: كارتوش ثماني (زوايا مقطوعة) متقاس على عرض النص وارتفاعه
+  const base = g.globalAlpha;
+  const r0 = Math.min(bw, bh) * 0.24;
+  const oct = function(x0, y0, x1, y1, r){
+    g.beginPath();
+    g.moveTo(x0 + r, y0); g.lineTo(x1 - r, y0); g.lineTo(x1, y0 + r);
+    g.lineTo(x1, y1 - r); g.lineTo(x1 - r, y1); g.lineTo(x0 + r, y1);
+    g.lineTo(x0, y1 - r); g.lineTo(x0, y0 + r); g.closePath();
+  };
+  g.strokeStyle = col; g.fillStyle = col; g.lineJoin = 'round';
+  g.globalAlpha = base * 0.88; g.lineWidth = 2.8 * k;
+  oct(cx - bw/2, cy - bh/2, cx + bw/2, cy + bh/2, r0); g.stroke();
+  g.globalAlpha = base * 0.42; g.lineWidth = 1.1 * k;
+  oct(cx - bw/2 + 13*k, cy - bh/2 + 13*k, cx + bw/2 - 13*k, cy + bh/2 - 13*k, Math.max(6*k, r0 - 13*k)); g.stroke();
+  const dia = function(dx, dy, r){
+    g.beginPath(); g.moveTo(dx, dy - r); g.lineTo(dx + r, dy);
+    g.lineTo(dx, dy + r); g.lineTo(dx - r, dy); g.closePath(); g.fill();
+  };
+  g.globalAlpha = base * 0.9;
+  dia(cx - bw/2 + r0/2, cy - bh/2 + r0/2, 5.5 * k);
+  dia(cx + bw/2 - r0/2, cy - bh/2 + r0/2, 5.5 * k);
+  dia(cx - bw/2 + r0/2, cy + bh/2 - r0/2, 5.5 * k);
+  dia(cx + bw/2 - r0/2, cy + bh/2 - r0/2, 5.5 * k);
+  dia(cx - bw/2, cy, 6 * k);
+  dia(cx + bw/2, cy, 6 * k);
+  g.globalAlpha = base;
+}
+function ornBorder(g, col, k, cx, cy, bw, bh){
+  const base = g.globalAlpha;
+  g.strokeStyle = col; g.fillStyle = col; g.lineCap = 'round';
+  g.globalAlpha = base * 0.8;
+  const w = Math.min(bw * 0.92, W * 0.64);
+  const yTop = cy - bh/2 + 34*k, yBot = cy + bh/2 - 34*k;
+  g.lineWidth = 1.4 * k;
+  ornRule(g, cx, yTop, w, k, col);
+  ornRule(g, cx, yBot, w, k, col);
+  g.globalAlpha = base;
+}
+function drawBrandOrnament(g, col, k, cx, cy, bw, bh){
+  const style = (state.brand && state.brand.orn) || 'none';
+  if(style === 'a') return ornFrame(g, col, k, cx, cy, bw, bh);
+  if(style === 'b') return ornSun(g, col, k, cx, cy, bw, bh);
+  if(style === 'c') return ornBorder(g, col, k, cx, cy, bw, bh);
 }
 function drawBrandScreen(g, which, p){
   const b = brandCfg();
+  const k = Math.max(W / 1920, 0.85);
   const a = which === 'out' ? clamp(p / 0.18, 0, 1) : clamp(Math.min(p / 0.18, (1 - p) / 0.18), 0, 1);
-  const rise = (1 - clamp(p / 0.22, 0, 1)) * 26;
+  const rise = (1 - clamp(p / 0.22, 0, 1)) * 26 * k;
   g.save();
   g.globalAlpha = a;
   const col = b.color || '#1A237E';
   g.direction = 'rtl'; g.textAlign = 'center'; g.textBaseline = 'middle';
   const cx = W / 2, cy = H / 2;
-  // شريط رفيع تحت النص
   const hasImg = !!(b.img && state.brandIm);
-  let ty = cy - (hasImg ? 20 : 40) + rise;
+  const famT = 'Aref Ruqaa', famS = BODY_FONT_CUR || 'Noto Naskh Arabic';
+  const fitW = function(txt, fam, base, frac){
+    if(!txt) return base;
+    g.font = brandFont(base, fam);
+    const w0 = g.measureText(txt).width || 1;
+    return clamp(base * (W * frac) / w0, base * 0.45, H * 0.34);
+  };
+  let fT = 132 * k, fS = 58 * k;
+  if(b.title) fT = fitW(b.title, famT, fT, 0.47);
+  if(b.sub) fS = fitW(b.sub, famS, fS, 0.28);
+  const fP = fS * 0.78;                     // رقم التليفون أصغر من السطر اللي فوقه
+  const gT = fT * 0.95, gS = fS * 1.4, gP = fP * 1.5;
+  const imH = hasImg ? 260 * k : 0;
+  const blockH = imH + (b.title ? gT : 0) + (b.sub ? gS : 0) + ((which === 'out' && b.phone) ? gP : 0);
+  const top = cy - blockH / 2 + rise;
+  // أعرض سطر عشان الإطار
+  let maxW = 0;
+  if(b.title){ g.font = brandFont(fT, famT); maxW = Math.max(maxW, g.measureText(b.title).width); }
+  if(b.sub){ g.font = brandFont(fS, famS); maxW = Math.max(maxW, g.measureText(b.sub).width); }
+  if(which === 'out' && b.phone){ g.font = brandFont(fP, 'Cairo'); maxW = Math.max(maxW, g.measureText(b.phone).width); }
+  const bw = Math.min(W - 60 * k, maxW + 190 * k);
+  const bh = blockH + 120 * k;
+  const ornStyle = b.orn || 'none';
+  if(ornStyle !== 'none' && (b.title || b.sub)) drawBrandOrnament(g, col, k, cx, cy, bw, bh);
+  let ty = top;
   if(hasImg){
     const im = state.brandIm;
-    const h = 260, w = (im.naturalWidth || im.width || 1) / (im.naturalHeight || im.height || 1) * h;
-    try { g.drawImage(im, cx - w/2, ty - h - 40, w, h); } catch(_){}
-    ty += 150;
+    const h = 260 * k, w = (im.naturalWidth || im.width || 1) / (im.naturalHeight || im.height || 1) * h;
+    try { g.drawImage(im, cx - w/2, ty, w, h); } catch(_){}
+    ty += imH;
   }
-  g.fillStyle = col;
   if(b.title){
-    g.font = '700 132px "Aref Ruqaa"';
-    g.fillText(b.title, cx, ty);
-    ty += 120;
+    g.font = brandFont(fT, famT);
+    g.fillStyle = col;
+    g.fillText(b.title, cx, ty + gT/2);
+    ty += gT;
   }
   if(b.sub){
-    g.font = '700 58px "' + (BODY_FONT_CUR || 'Noto Naskh Arabic') + '"';
+    g.font = brandFont(fS, famS);
     g.fillStyle = '#16202e';
-    g.fillText(b.sub, cx, ty);
-    ty += 84;
+    g.fillText(b.sub, cx, ty + gS/2);
+    ty += gS;
   }
   if(which === 'out' && b.phone){
-    g.font = '700 46px "' + (BODY_FONT_CUR || 'Noto Naskh Arabic') + '"';
+    g.font = brandFont(fP, 'Cairo');
     g.fillStyle = col;
     g.direction = 'ltr';
-    g.fillText(b.phone, cx, ty);
+    g.fillText(b.phone, cx, ty + gP/2);
   }
+  g.restore();
+}
+
+/* ---------- مشاهد افتتاحية (معاينة استايلات) ---------- */
+const IPAL = { bg:'#FDF9F2', wall:'#F4E7D4', wall2:'#EBD9BF', board:'#2E6B52', board2:'#265743',
+               wood:'#BC8650', wood2:'#96683A', chalk:'#FFFFFF', skin:'#F0C49B',
+               shirt:'#3B6EA5', hair:'#3A2E2A', red:'#C0392B', ink:'#2B3440',
+               gold:'#E0B054', floor:'#D9B98C', floor2:'#C9A574' };
+function ipChalkLines(g, x, y, w, n, alpha){
+  g.save();
+  g.globalAlpha = alpha == null ? 0.9 : alpha;
+  g.strokeStyle = IPAL.chalk; g.lineCap = 'round';
+  g.lineWidth = 9;
+  g.beginPath(); g.moveTo(x, y); g.lineTo(x - w, y); g.stroke();
+  g.lineWidth = 7;
+  for(let i = 1; i <= n; i++){
+    const yy = y + i * 58;
+    g.globalAlpha = (alpha == null ? 0.9 : alpha) * 0.75;
+    g.beginPath(); g.moveTo(x, yy); g.lineTo(x - w * (i % 2 ? 0.86 : 0.7), yy); g.stroke();
+  }
+  g.restore();
+}
+function ipBubble(g, x, y, w, h, tailX, tailY){
+  const by = y + h / 2;
+  g.save();
+  g.fillStyle = '#FFFFFF';
+  g.strokeStyle = IPAL.ink; g.lineWidth = 4; g.lineJoin = 'round';
+  roundRectPath(g, x - w/2, y - h/2, w, h, 34);
+  g.fill(); g.stroke();
+  g.beginPath();
+  g.moveTo(tailX - 30, by - 6); g.lineTo(tailX + 2, tailY); g.lineTo(tailX + 36, by - 6);
+  g.closePath(); g.fillStyle = '#FFFFFF'; g.fill(); g.stroke();
+  g.beginPath(); g.rect(tailX - 26, by - 12, 60, 13); g.fill();
+  g.restore();
+}
+function ipTeacher(g){
+  const P = IPAL;
+  g.fillStyle = P.bg; g.fillRect(0, 0, W, H);
+  g.fillStyle = P.wall; g.fillRect(0, 0, W, 930);
+  g.fillStyle = P.floor; g.fillRect(0, 930, W, H - 930);
+  const bx = 980, by = 150, bw = 800, bh = 520;
+  g.fillStyle = P.wood; roundRectPath(g, bx - 26, by - 26, bw + 52, bh + 52, 22); g.fill();
+  g.fillStyle = P.board; roundRectPath(g, bx, by, bw, bh, 10); g.fill();
+  ipChalkLines(g, bx + bw - 70, by + 110, bw - 150, 3, 0.85);
+  g.fillStyle = P.wood2; roundRectPath(g, bx - 26, by + bh + 18, bw + 52, 26, 10); g.fill();
+  g.fillStyle = '#FFFFFF'; roundRectPath(g, bx + 80, by + bh + 22, 90, 16, 8); g.fill();
+  g.fillStyle = P.red; roundRectPath(g, bx + 190, by + bh + 22, 80, 16, 8); g.fill();
+  const cx = 620;
+  g.fillStyle = P.shirt;
+  g.beginPath();
+  g.moveTo(cx - 120, 980);
+  g.lineTo(cx - 96, 660);
+  g.quadraticCurveTo(cx - 90, 600, cx - 20, 592);
+  g.lineTo(cx + 40, 592);
+  g.quadraticCurveTo(cx + 104, 600, cx + 110, 664);
+  g.lineTo(cx + 128, 980);
+  g.closePath(); g.fill();
+  g.save();
+  g.globalAlpha = 0.12; g.fillStyle = '#000000';
+  g.beginPath(); g.ellipse(cx + 10, 992, 168, 18, 0, 0, Math.PI*2); g.fill();
+  g.restore();
+  g.strokeStyle = P.shirt; g.lineWidth = 54; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(cx + 70, 650); g.lineTo(cx + 190, 566); g.stroke();
+  g.strokeStyle = P.skin; g.lineWidth = 40;
+  g.beginPath(); g.moveTo(cx + 190, 566); g.lineTo(cx + 244, 532); g.stroke();
+  g.fillStyle = P.skin; g.beginPath(); g.arc(cx + 250, 528, 26, 0, Math.PI*2); g.fill();
+  g.fillStyle = '#FFFFFF'; roundRectPath(g, cx + 240, 500, 56, 16, 8); g.fill();
+  g.fillStyle = P.skin; g.beginPath(); g.arc(cx, 540, 84, 0, Math.PI*2); g.fill();
+  g.fillStyle = P.hair;
+  g.beginPath(); g.arc(cx, 528, 86, Math.PI * 1.06, Math.PI * 1.94); g.fill();
+  g.fillStyle = P.skin; g.fillRect(cx - 24, 596, 48, 34);
+  ipBubble(g, 320, 330, 320, 160, 400, 470);
+}
+function ipBoard(g){
+  const P = IPAL;
+  g.fillStyle = P.bg; g.fillRect(0, 0, W, H);
+  g.fillStyle = P.wall; g.fillRect(0, 0, W, 880);
+  g.fillStyle = P.floor; g.fillRect(0, 880, W, H - 880);
+  const bx = 240, by = 110, bw = 1440, bh = 700;
+  g.fillStyle = P.wood2; roundRectPath(g, bx - 34, by - 34, bw + 68, bh + 68, 26); g.fill();
+  g.fillStyle = P.wood; roundRectPath(g, bx - 18, by - 18, bw + 36, bh + 36, 18); g.fill();
+  g.fillStyle = P.board; roundRectPath(g, bx, by, bw, bh, 10); g.fill();
+  g.strokeStyle = 'rgba(255,255,255,0.10)'; g.lineWidth = 3;
+  roundRectPath(g, bx + 26, by + 26, bw - 52, bh - 52, 8); g.stroke();
+  ipChalkLines(g, bx + bw - 120, by + 130, 640, 3, 0.9);
+  g.fillStyle = P.wood2; roundRectPath(g, bx - 34, by + bh + 10, bw + 68, 48, 14); g.fill();
+  g.fillStyle = '#FFFFFF'; roundRectPath(g, bx + 190, by + bh + 24, 130, 20, 10); g.fill();
+  g.fillStyle = P.red; roundRectPath(g, bx + 350, by + bh + 24, 104, 20, 10); g.fill();
+  g.fillStyle = P.gold; roundRectPath(g, bx + 486, by + bh + 24, 94, 20, 10); g.fill();
+  g.fillStyle = '#8D6E63'; roundRectPath(g, bx + bw - 340, by + bh + 14, 210, 44, 12); g.fill();
+  g.fillStyle = '#4E342E'; roundRectPath(g, bx + bw - 340, by + bh + 14, 210, 18, 9); g.fill();
+  ipBubble(g, bx + 470, by + 240, 430, 190, bx + 590, by + 430);
+}
+function ipClass(g){
+  const P = IPAL;
+  g.fillStyle = P.bg; g.fillRect(0, 0, W, H);
+  g.fillStyle = P.wall; g.fillRect(0, 0, W, 700);
+  g.fillStyle = P.wall2; g.fillRect(0, 700, W, 120);
+  g.fillStyle = P.floor2; g.fillRect(0, 820, W, H - 820);
+  g.fillStyle = '#BFD9E8'; roundRectPath(g, 120, 180, 300, 320, 12); g.fill();
+  g.strokeStyle = P.wood; g.lineWidth = 14; roundRectPath(g, 120, 180, 300, 320, 12); g.stroke();
+  g.beginPath(); g.moveTo(270, 180); g.lineTo(270, 500); g.moveTo(120, 340); g.lineTo(420, 340); g.stroke();
+  const bx = 620, by = 150, bw = 900, bh = 470;
+  g.fillStyle = P.wood; roundRectPath(g, bx - 22, by - 22, bw + 44, bh + 44, 18); g.fill();
+  g.fillStyle = P.board; roundRectPath(g, bx, by, bw, bh, 8); g.fill();
+  ipChalkLines(g, bx + bw - 80, by + 110, bw - 220, 3, 0.85);
+  const desk = function(x, y, w, h){
+    g.fillStyle = P.wood; roundRectPath(g, x, y, w, 26, 10); g.fill();
+    g.fillStyle = P.wood2;
+    g.fillRect(x + 26, y + 26, 20, h); g.fillRect(x + w - 46, y + 26, 20, h);
+    g.fillStyle = '#8FA6B8'; roundRectPath(g, x + 40, y - 34, w - 80, 34, 8); g.fill();
+  };
+  desk(200, 830, 420, 150);
+  desk(760, 830, 420, 150);
+  desk(1320, 830, 420, 150);
+  desk(480, 980, 500, 90);
+  desk(1060, 980, 500, 90);
+  g.fillStyle = '#8D6E63'; roundRectPath(g, 1740, 700, 120, 120, 12); g.fill();
+  g.fillStyle = '#4E7A52';
+  g.beginPath(); g.arc(1800, 660, 70, 0, Math.PI*2); g.fill();
+  g.beginPath(); g.arc(1750, 690, 46, 0, Math.PI*2); g.fill();
+  g.beginPath(); g.arc(1852, 690, 46, 0, Math.PI*2); g.fill();
+}
+function drawIntroScene(g, variant){
+  const v = String(variant || 'a').toLowerCase();
+  g.save();
+  g.setTransform(1,0,0,1,0,0);
+  if(v === 'b') ipBoard(g);
+  else if(v === 'c') ipClass(g);
+  else ipTeacher(g);
   g.restore();
 }
 
@@ -2258,20 +2537,164 @@ function normalizeScenes(raw){
 }
 
 /* المساعد: عناصر بدون x/y تترتب من فوق اليمين، بلا تراكب، بحد أقصى 4 */
-function autoLayout(sc){
+function layoutMetrics(){
+  const mx = Math.round(W * 0.055);
+  return { mx: mx, rightX: W - mx, maxW: W - mx*2,
+           top: Math.round(H * 0.085), gap: Math.round(H * 0.032) };
+}
+function fitWidth(el, maxW){
+  const t = el.type || 'text';
+  if(t === 'text'){
+    const vertical = H > W;
+    const words = String(el.content == null ? '' : el.content).split(/\s+/).filter(Boolean);
+    if(vertical && words.length > 1){
+      const size = el.size || 48;
+      const mk = function(txt){ return measure({ size: size, content: txt, weight: el.weight, font: el.font }).w; };
+      const lines = [];
+      let cur = '';
+      words.forEach(function(w){
+        const cand = cur ? (cur + ' ' + w) : w;
+        if(!cur || mk(cand) <= maxW) cur = cand;
+        else { lines.push(cur); cur = w; }
+      });
+      if(cur) lines.push(cur);
+      if(lines.length > 1 && lines.length <= 4){
+        const widest = Math.max.apply(null, lines.map(mk));
+        if(widest <= maxW){ el.content = lines.join('\n'); el.wrapAuto = true; return; }
+      }
+    }
+    let guard = 0;
+    while(measure(el).w > maxW && (el.size || 48) > 18 && guard++ < 90) el.size = Math.max(18, (el.size || 48) - 2);
+  } else if(t === 'table'){
+    if((el.w || 0) > maxW) el.w = maxW;
+  } else if(el.w && el.w > maxW){
+    el.w = maxW;
+  }
+}
+function vFitBlock(sc){
+  if(!(W < H)) return;
   const els = sc.elements || [];
-  const rightX = 1780;
-  let y = 96, placed = 0;
+  const ctx2 = document.createElement('canvas').getContext('2d');
+  const famOf = function(el){ return el.font || BODY_FONT_CUR || 'Noto Naskh Arabic'; };
+  const setF = function(el){ ctx2.font = '700 ' + Math.round(el.size || 40) + 'px "' + famOf(el) + '", "Cairo", sans-serif'; };
+  const inkW = function(el){
+    const lines = String(el.content == null ? '' : el.content).split('\n');
+    setF(el);
+    let w = 0;
+    lines.forEach(function(ln){
+      const m = ctx2.measureText(ln);
+      const iw = (m.actualBoundingBoxLeft || 0) + (m.actualBoundingBoxRight || m.width);
+      if(iw > w) w = iw;
+    });
+    return w || 0;
+  };
+  const texts = els.filter(function(e){ return (e.type === 'text' || e.type === 'bubble' || e.type === 'parrow') && e.content; });
+  if(!texts.length) return;
+  let maxW = 0;
+  texts.forEach(function(e){ maxW = Math.max(maxW, inkW(e)); });
+  if(!maxW) return;
+  // ١) كبّر لحد ما أطول سطر ياخد ٧٥٪ من العرض (مع سقف للارتفاع ٧٨٪)
+  const target = W * 0.75;
+  let k2 = Math.min(target / maxW, 2.6);
+  const gap = 40;
+  let baseH = 0;
+  texts.forEach(function(e){ baseH += String(e.content).split('\n').length * (e.size || 40) * 1.62; });
+  baseH += gap * Math.max(0, texts.length - 1);
+  if(baseH * k2 > H * 0.78) k2 = Math.max(0.4, (H * 0.78) / baseH);
+  if(Math.abs(k2 - 1) > 0.02){
+    texts.forEach(function(e){ if(e.size) e.size = Math.max(16, Math.round(e.size * k2)); });
+  }
+  // ٢) رتّب من جديد بمقاسات الخط الجديدة
+  texts.forEach(function(e){ delete e.x; delete e.y; });
+  autoLayoutCore(sc);
+  // ٣) وسّط كتلة النص أفقيًا (والنص جواها يفضل محاذي يمين)
+  let minL = 1e9, maxR = -1e9;
+  texts.forEach(function(e){
+    const w = inkW(e); const x = (e.x == null ? W - 80 : e.x);
+    minL = Math.min(minL, x - w); maxR = Math.max(maxR, x);
+  });
+  const dx = Math.round(W / 2 - (minL + maxR) / 2);
+  if(dx) els.forEach(function(e){ e.x = (e.x == null ? (W - 80) : e.x) + dx; });
+}
+function autoLayout(sc){
+  autoLayoutCore(sc);
+  vFitBlock(sc);
+}
+function autoLayoutCore(sc){
+  const els = sc.elements || [];
+  const M = layoutMetrics();
+  const list = [];
+  let placed = 0;
   for(let i=0;i<els.length;i++){
     const el = els[i];
     const needX = (el.x == null), needY = (el.y == null);
     if(!needX && !needY) continue;
     if(placed >= MAX_AUTO) break;
-    if(needX) el.x = rightX;
-    if(needY){ el.y = y; }
-    y = (el.y || 0) + elementHeight(el) + 48;
+    fitWidth(el, M.maxW);
+    list.push({ el: el, needX: needX, needY: needY });
     placed++;
   }
+  if(!list.length) return;
+  let total = 0;
+  list.forEach(function(it, i){ total += elementHeight(it.el) + (i ? M.gap : 0); });
+  let y = Math.max(M.top, Math.round((H - total) / 2));
+  list.forEach(function(it){
+    if(it.needX) it.el.x = M.rightX;
+    if(it.needY) it.el.y = y;
+    y = (it.el.y || 0) + elementHeight(it.el) + M.gap;
+  });
+}
+function reflowScene(sc, fromW){
+  const k = W / (fromW || 1920);
+  const oldV = (fromW || 1920) < 1920, newV = W < H;
+  const txtK = (newV ? 1.22 : 1) / (oldV ? 1.22 : 1);
+  (sc.elements || []).forEach(function(el){
+    if(el.wrapAuto){ el.content = String(el.content || '').replace(/\n+/g, ' '); delete el.wrapAuto; }
+    if(el.size) el.size = Math.max(14, Math.round(el.size * txtK));
+    if(el.w) el.w = Math.max(30, Math.round(el.w * k));
+    if(el.h) el.h = Math.max(20, Math.round(el.h * k));
+    if(el.r) el.r = Math.max(12, Math.round(el.r * k));
+    if(el.lw) el.lw = Math.max(2, Math.round(el.lw * k));
+    if(el.x2 != null) delete el.x2;
+    if(el.y2 != null) delete el.y2;
+    if(el.t1) delete el.t1;
+    if(el.t2) delete el.t2;
+    delete el.x; delete el.y;
+  });
+  autoLayout(sc);
+}
+function applyFormatVars(){
+  const v = (state.format === 'v');
+  W = v ? 1080 : 1920;
+  H = v ? 1920 : 1080;
+  RIGHT = W - 80;
+  const cv = document.getElementById('cv');
+  if(cv){
+    if(cv.width !== W) cv.width = W;
+    if(cv.height !== H) cv.height = H;
+    cv.style.aspectRatio = v ? '9 / 16' : '16 / 9';
+  }
+  document.body.classList.toggle('wb-vertical', v);
+}
+function setFormat(f, opts){
+  const prev = state.format === 'v' ? 'v' : 'h';
+  const next = (f === 'v') ? 'v' : 'h';
+  state.format = next;
+  applyFormatVars();
+  const o = opts || {};
+  if(prev !== next && o.reflow !== false){
+    const fromW = prev === 'v' ? 1080 : 1920;
+    (state.scenes || []).forEach(function(sc){ reflowScene(sc, fromW); });
+  }
+  buildTimeline();
+  state.dirty = true;
+  if(o.refresh !== false){
+    try { render(state.t); } catch(_){}
+    if(typeof renderChips === 'function') renderChips();
+    if(typeof updateSceneInfo === 'function') updateSceneInfo();
+    if(typeof updateProgressUI === 'function') updateProgressUI();
+  }
+  return state.format;
 }
 
 /* ---------- مشاهد جاهزة تفتح مع الأداة (نحو + إعراب + بلاغة) ---------- */
@@ -3392,6 +3815,8 @@ async function loadFonts(fam){
 }
 
 function init(){
+  try { const f0 = localStorage.getItem('saboura.format'); if(f0 === 'v') state.format = 'v'; } catch(_){}
+  applyFormatVars();
   el.json.value = JSON.stringify(DEFAULT_SCENES, null, 2);
   setHandImage(HAND_DEFAULT);
   buildHandPresets();
@@ -3498,12 +3923,12 @@ function pickFont(f){
    الوضع البسيط: من نص الدرس لفيديو
    ============================================================ */
 const LESSON_FONT = 'Noto Naskh Arabic';
-const RIGHT = 1840;          // هامش ٨٠ بكسل من اليمين
+let RIGHT = 1840;            // هامش ٨٠ بكسل من اليمين (بيتظبط مع النسبة)
 function pipOnRight(){
   const pip = state.pip;
   return !!(pip && pip.on && pip.src && (pip.corner === 'br' || pip.corner === 'tr'));
 }
-function basRight(){ return basTheme() ? (pipOnRight() ? 1560 : 1700) : RIGHT; }
+function basRight(){ return basTheme() ? (pipOnRight() ? W - 360 : W - 220) : RIGHT; }
 const TITLE_FONT = 'Aref Ruqaa';
 const BODY_FONT = 'Noto Naskh Arabic';
 let BODY_FONT_CUR = localStorage.getItem('saboura.bodyFont') || 'Noto Naskh Arabic';
@@ -4129,6 +4554,26 @@ function insertTemplate(k){
   if(box) box.textContent = n + ' سطر جاهز. كمّل اللي بعد العلامات واضغط «اعمل الفيديو».';
 }
 function bindBoardAndSpeeds(){
+  const fh = document.getElementById('fmtH'), fv = document.getElementById('fmtV');
+  const markFmt = function(){
+    const v = state.format === 'v';
+    if(fh) fh.classList.toggle('primary', !v);
+    if(fv) fv.classList.toggle('primary', v);
+  };
+  const pickFmt = function(f){
+    if((state.format === 'v') === (f === 'v')) { markFmt(); return; }
+    setFormat(f, { reflow: true });
+    try { localStorage.setItem('saboura.format', state.format); } catch(_){}
+    scenesToJSON();
+    if(typeof edList === 'function') edList();
+    markFmt();
+    toast(f === 'v' ? 'نسخة رأسية ٩:١٦ — العناصر اترتبت من جديد على الكادر الرأسي' : 'نسخة أفقية ١٦:٩');
+  };
+  if(fh) fh.addEventListener('click', function(){ pickFmt('h'); });
+  if(fv) fv.addEventListener('click', function(){ pickFmt('v'); });
+  markFmt();
+  window.__wbFmtMark = markFmt;
+
   const th = document.getElementById('themeSel');
   if(th){
     th.value = state.theme || 'classic';
@@ -4271,6 +4716,23 @@ window.__wb = {
     const k = secs / (sum || 1); state.scenes.forEach(function(sc){ sc.elements.forEach(function(e){ e.duration = Math.max(0.4, e.duration*k); }); }); scenesToJSON(); return state.total; },
   handTip: function(){ return state.hand.tipNow || null; },
   audioSrcs: function(){ return activeSrcs.length; },
+  setFormat: function(f){ return setFormat(f); },
+  dims: function(){ return { W: W, H: H, format: state.format }; },
+  introPreview: function(v){
+    const off = document.createElement('canvas');
+    off.width = W; off.height = H;
+    const g = off.getContext('2d');
+    drawIntroScene(g, v || 'a');
+    return off.toDataURL('image/png');
+  },
+  frameAt: function(t){
+    const off = document.createElement('canvas');
+    off.width = W; off.height = H;
+    const g = off.getContext('2d');
+    state.hand.alpha = 1;
+    render(t, g);
+    return off.toDataURL('image/png');
+  },
   audioSegs: function(){ return audioSegments().map(function(x){ return { start: Math.round(x.start*100)/100, dur: Math.round((x.buffer && x.buffer.duration || 0)*100)/100 }; }); },
   handAlpha: function(){ return state.hand.alpha; },
   layout: function(){ document.getElementById('btnLayout').click(); }
@@ -4383,6 +4845,7 @@ function projectData(){
     app: 'saboura', ver: 1, savedAt: new Date().toISOString(),
     lesson: ta ? ta.value : '',
     gap: edGapVal(),
+    format: state.format || 'h',
     theme: state.theme, font: state.font, bodyFont: BODY_FONT_CUR, boardStyle: state.boardStyle,
     brand: JSON.parse(JSON.stringify(brandCfg())),
     banner: JSON.parse(JSON.stringify(state.banner || {})),
@@ -4398,7 +4861,19 @@ function edLoadScenes(arr){
 
 function applyProject(d){
   if(!d || !Array.isArray(d.scenes) || !d.scenes.length) throw new Error('الملف مش فيه مشاهد');
+  /* نسبة التطبيق الحالية هي اللي تتحكم: المشهد بيتفتح على الكادر اللي شغالين عليه */
+  const fileFmt = (d.format === 'v') ? 'v' : 'h';
+  const sameFmt = fileFmt === (state.format || 'h');
+  applyFormatVars();
   if(!edLoadScenes(d.scenes)) throw new Error('الملف مش مقروء');
+  if(!sameFmt){
+    const fromW = (fileFmt === 'v') ? 1080 : 1920;
+    (state.scenes || []).forEach(function(sc){ reflowScene(sc, fromW); });
+    buildTimeline();
+    scenesToJSON();
+    if(typeof window.__wbFmtMark === 'function') window.__wbFmtMark();
+    toast('المشهد كان محفوظ ' + (fileFmt === 'v' ? '٩:١٦' : '١٦:٩') + ' — رتّبت العناصر من جديد على كادر ' + (state.format === 'v' ? '٩:١٦' : '١٦:٩'), 7000);
+  }
   if(d.brand) state.brand = Object.assign({}, brandCfg(), d.brand);
   if(d.banner) state.banner = Object.assign({}, state.banner || {}, d.banner);
   if(d.theme) state.theme = d.theme;
@@ -4521,6 +4996,8 @@ function edBrandFill(){
   const set = function(id, v){ const e = document.getElementById(id); if(e) e.value = v; };
   const chk = function(id, v){ const e = document.getElementById(id); if(e) e.checked = !!v; };
   chk('brInOn', b.inOn); chk('brOutOn', b.outOn);
+  const ornSel = document.getElementById('brOrn');
+  if(ornSel) ornSel.value = b.orn || 'none';
   set('brInDur', b.inDur); set('brOutDur', b.outDur);
   set('brTitle', b.title); set('brSub', b.sub); set('brPhone', b.phone);
   const st = document.getElementById('brImgState');
@@ -4532,6 +5009,8 @@ function edBrandApply(rebuild){
   const v = function(id){ const e = document.getElementById(id); return e ? e.value : ''; };
   const c = function(id){ const e = document.getElementById(id); return e ? e.checked : false; };
   b.inOn = c('brInOn'); b.outOn = c('brOutOn');
+  const ornEl = document.getElementById('brOrn');
+  if(ornEl) b.orn = ornEl.value || 'none';
   b.inDur = clamp(+v('brInDur') || 1.5, 0.5, 6);
   b.outDur = clamp(+v('brOutDur') || 1.5, 0.5, 6);
   b.title = String(v('brTitle'));
@@ -4778,10 +5257,10 @@ function edFrame(){
   const b = edBox(els[ED.sel]);
   const f = ED.frame.style;
   ED.frame.hidden = false;
-  f.left = (b.left / 1920 * 100) + '%';
-  f.top = (b.top / 1080 * 100) + '%';
-  f.width = (b.w / 1920 * 100) + '%';
-  f.height = (b.h / 1080 * 100) + '%';
+  f.left = (b.left / W * 100) + '%';
+  f.top = (b.top / H * 100) + '%';
+  f.width = (b.w / W * 100) + '%';
+  f.height = (b.h / H * 100) + '%';
 }
 
 function edSeekEnd(){
@@ -4838,8 +5317,8 @@ function edDown(ev){
   ev.preventDefault();
   try { ED.layer.setPointerCapture(ev.pointerId); } catch(_){}
   const r = ED.cv.getBoundingClientRect();
-  const k = 1920 / r.width;
-  const px = (ev.clientX - r.left) * k, py = (ev.clientY - r.top) * k;
+  const kx = W / r.width, ky = H / r.height;
+  const px = (ev.clientX - r.left) * kx, py = (ev.clientY - r.top) * ky;
   const onH = ev.target && ev.target.classList && ev.target.classList.contains('ed-h');
   if(onH && ED.sel >= 0 && els[ED.sel]){
     const el = els[ED.sel], b = edBox(el);
@@ -4863,17 +5342,17 @@ function edMove(ev){
   if(!ED.on || !g) return;
   ev.preventDefault();
   const r = ED.cv.getBoundingClientRect();
-  const k = 1920 / r.width;
-  const px = (ev.clientX - r.left) * k, py = (ev.clientY - r.top) * k;
+  const kx = W / r.width, ky = H / r.height;
+  const px = (ev.clientX - r.left) * kx, py = (ev.clientY - r.top) * ky;
   const el = g.el, b = g.b, o = g.o;
   if(g.kind === 'move'){
     const dx = px - g.px, dy = py - g.py;
     let nx = (o.x || 0) + dx, ny = (o.y || 0) + dy;
     const sx = nx - (o.x || 0), sy = ny - (o.y || 0);
     if(b.left + sx < 4) nx += (4 - (b.left + sx));
-    if(b.right + sx > 1916) nx -= ((b.right + sx) - 1916);
+    if(b.right + sx > W - 4) nx -= ((b.right + sx) - (W - 4));
     if(b.top + sy < 4) ny += (4 - (b.top + sy));
-    if(b.top + b.h + sy > 1076) ny -= ((b.top + b.h + sy) - 1076);
+    if(b.top + b.h + sy > H - 4) ny -= ((b.top + b.h + sy) - (H - 4));
     el.x = Math.round(nx); el.y = Math.round(ny);
     if(o.t1 && el.t1){ el.t1.x = Math.round(o.t1.x + (el.x - (o.x || 0))); el.t1.y = Math.round(o.t1.y + (el.y - (o.y || 0))); }
     if(o.t2 && el.t2){ el.t2.x = Math.round(o.t2.x + (el.x - (o.x || 0))); el.t2.y = Math.round(o.t2.y + (el.y - (o.y || 0))); }
@@ -4882,7 +5361,7 @@ function edMove(ev){
   } else {
     const d1 = Math.max(30, Math.hypot(px - b.right, py - b.top));
     let kk = clamp(d1 / g.d0, 0.25, 4);
-    const kmax = Math.min(b.right / Math.max(1, b.w), (1080 - b.top) / Math.max(1, b.h));
+    const kmax = Math.min(b.right / Math.max(1, b.w), (H - b.top) / Math.max(1, b.h));
     kk = Math.max(0.2, Math.min(kk, kmax));
     edScaleEl(el, o, kk);
   }
@@ -5117,7 +5596,7 @@ function initEditor(){
   const opn = document.getElementById('edOpenFile');
   if(opn) opn.addEventListener('click', function(){ if(imp) imp.click(); });
   /* البراند */
-  ['brInOn','brOutOn','brInDur','brOutDur','brTitle','brSub','brPhone'].forEach(function(id){
+  ['brInOn','brOutOn','brInDur','brOutDur','brTitle','brSub','brPhone','brOrn'].forEach(function(id){
     const e = document.getElementById(id);
     if(!e) return;
     e.addEventListener('input', function(){ edBrandApply(true); });
@@ -5186,6 +5665,11 @@ function initEditor(){
       mk.apply(this, arguments);
       try {
         if((state.scenes || []).length){
+          if(state.format === 'v'){
+            (state.scenes || []).forEach(function(sc){
+              (sc.elements || []).forEach(function(e){ if(e.size) e.size = Math.max(14, Math.round(e.size * 1.22)); });
+            });
+          }
           edApplyManual(snap);
           edResequence(false);
           buildTimeline();
