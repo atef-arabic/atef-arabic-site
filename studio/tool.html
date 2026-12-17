@@ -3803,6 +3803,19 @@ init();
 </script>
 
 <!-- ===== استوديو العاطف: مشهد جاهز من ?ex= + الخط الافتراضي ===== -->
+<script>
+/* ===== استوديو العاطف: القالب الافتراضي «بسطهالك» ===== */
+(function(){
+  try{
+    var saved=null; try{ saved=localStorage.getItem('saboura.theme'); }catch(_){}
+    var t = (saved==='classic' || saved==='basthalk') ? saved : 'basthalk';
+    var sel=document.getElementById('themeSel');
+    if(window.__wb && window.__wb.state){ window.__wb.state.theme = t; }
+    if(sel) sel.value = t;
+    if(window.__wb && window.__wb.state && window.__wb.renderAt){ window.__wb.renderAt(window.__wb.state.t || 0); }
+  }catch(e){}
+})();
+</script>
 <script src="assets/examples.js"></script>
 <script>
 (function(){
