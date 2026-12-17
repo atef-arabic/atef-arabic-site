@@ -118,7 +118,7 @@
 var API = 'https://ask-atef.pages.dev/api/ask';
 var log = document.getElementById('log'), form = document.getElementById('form'),
     qEl = document.getElementById('q'), sendBtn = document.getElementById('send'),
-    clearBtn = document.getElementById('clear'), KEY = 'askatef.history.v1', history = [];
+    clearBtn = document.getElementById('clear'), KEY = 'askatef.history.v1', msgs = [];
 
 function el(tag, cls, text){ var n = document.createElement(tag); if(cls) n.className = cls; if(text != null) n.textContent = text; return n; }
 function addMsg(role, text){
@@ -134,10 +134,10 @@ function addTyping(){
   t.innerHTML = '<b></b><b></b><b></b>'; b.appendChild(t); row.appendChild(b);
   log.appendChild(row); log.scrollTop = log.scrollHeight; return row;
 }
-function save(){ try{ localStorage.setItem(KEY, JSON.stringify(history.slice(-8))); }catch(e){} }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(msgs.slice(-8))); }catch(e){} }
 function restore(){
-  try{ history = JSON.parse(localStorage.getItem(KEY) || '[]'); }catch(e){ history = []; }
-  history.forEach(function(m){ addMsg(m.role === 'user' ? 'user' : 'bot', m.content); });
+  try{ msgs = JSON.parse(localStorage.getItem(KEY) || '[]'); }catch(e){ history = []; }
+  msgs.forEach(function(m){ addMsg(m.role === 'user' ? 'user' : 'bot', m.content); });
 }
 function greet(){
   if(log.children.length) return;
@@ -145,11 +145,11 @@ function greet(){
 }
 function ask(question){
   addMsg('user', question);
-  history.push({role:'user', content:question}); save();
+  msgs.push({role:'user', content:question}); save();
   qEl.value = ''; qEl.style.height = 'auto'; sendBtn.disabled = true;
   var row = addTyping(), bub = row.querySelector('.bubble');
   fetch(API, {method:'POST', headers:{'content-type':'application/json'},
-      body: JSON.stringify({messages: history.slice(-6)})})
+      body: JSON.stringify({messages: msgs.slice(-6)})})
     .then(function(res){
       if(!res.ok){ throw new Error(res.status === 429 ? 'في ناس كتير بتسأل دلوقتي. استنى دقيقة وجرّب تاني.' : 'في مشكلة في الاتصال. جرّب تاني بعد شوية.'); }
       return res.json();
@@ -158,12 +158,12 @@ function ask(question){
       row.remove();
       var answer = (j && j.answer) ? j.answer : 'مقدرتش أجاوب دلوقتي. جرّب تعيد السؤال بصيغة تانية.';
       addMsg('bot', answer);
-      if(j && j.answer){ history.push({role:'assistant', content:answer}); save(); } else { history.pop(); save(); }
+      if(j && j.answer){ msgs.push({role:'assistant', content:answer}); save(); } else { msgs.pop(); save(); }
     })
     .catch(function(err){
       row.remove();
       log.appendChild(el('div', 'ask-err', err.message || 'حصل خطأ. جرّب تاني.'));
-      log.scrollTop = log.scrollHeight; history.pop(); save();
+      log.scrollTop = log.scrollHeight; msgs.pop(); save();
     })
     .then(function(){ sendBtn.disabled = false; qEl.focus(); });
 }
@@ -171,7 +171,7 @@ form.addEventListener('submit', function(e){ e.preventDefault(); var q = qEl.val
 qEl.addEventListener('keydown', function(e){ if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); form.requestSubmit(); } });
 qEl.addEventListener('input', function(){ qEl.style.height = 'auto'; qEl.style.height = Math.min(qEl.scrollHeight, 150) + 'px'; });
 document.getElementById('sugg').addEventListener('click', function(e){ if(e.target.tagName !== 'BUTTON') return; qEl.value = e.target.textContent; form.requestSubmit(); });
-clearBtn.addEventListener('click', function(){ history = []; save(); log.innerHTML = ''; greet(); qEl.focus(); });
+clearBtn.addEventListener('click', function(){ msgs = []; save(); log.innerHTML = ''; greet(); qEl.focus(); });
 restore(); greet(); qEl.focus();
 </script>
 </body>
