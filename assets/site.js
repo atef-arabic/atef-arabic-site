@@ -147,7 +147,7 @@
 
     app.innerHTML =
       '<section class="hero-cover"><div class="wrap"><div class="hero-cover-grid">' +
-      '<div class="hero-cover-art"><img src="img/atef-cover-2027.jpg" alt="العاطف العربي — اللغة العربية، إعدادي وثانوي ٢٠٢٧ — إعداد أ. محمد عاطف"></div>' +
+      '<div class="hero-cover-art"><img src="img/atef-cover-2027b.jpg" alt="العاطف العربي — اللغة العربية، إعدادي وثانوي ٢٠٢٧ — إعداد أ. محمد عاطف"></div>' +
       '<div class="hero-cover-side">' +
       '<h1>منصة العاطف<span class="pt">.</span></h1>' +
       '<p class="lead">كل دروس النحو والقراءة والإملاء في مكان واحد: مذكرات PDF، فيديوهات شرح، بنك أسئلة بنموذج الإجابة.</p>' +
