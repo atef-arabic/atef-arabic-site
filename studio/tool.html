@@ -520,7 +520,7 @@ const state = {
   t: 0,
   playing: false,
   speed: 1,
-  font: 'Cairo',
+  font: 'Noto Naskh Arabic',
   hand: { img: null, src: HAND_DEFAULT, scale: 1, dx: 0, dy: 0, alpha: 0 },
   audioMode: 'none',
   sceneBuffers: [],
@@ -2020,7 +2020,7 @@ function init(){
     setHandImage(HANDS[0].src, false); markActiveHand(); }
   buildFontPicker();
   bindLesson();
-  state.font = el.fontSel.value || 'Cairo';
+  state.font = el.fontSel.value || 'Noto Naskh Arabic';
   applyJSON();
   renderAudioList();
   requestAnimationFrame(loop);
@@ -2111,7 +2111,7 @@ function pickFont(f){
 /* ============================================================
    الوضع البسيط: من نص الدرس لفيديو
    ============================================================ */
-const LESSON_FONT = 'Cairo';
+const LESSON_FONT = 'Noto Naskh Arabic';
 const RIGHT = 1780;          // حد السبورة من اليمين
 
 function lessonLines(text){
