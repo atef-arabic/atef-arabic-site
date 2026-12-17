@@ -1,0 +1,299 @@
+/* ============================================================
+   منصة العاطف — ثيم «كشكول» (معاينة)
+   أزرق مدرسي + ورق مربعات + دواير + تابات على الجنب
+   ملف فوق style.css الأصلي: بيغيّر الشكل بس، مابيلمسش أي محتوى.
+   ============================================================ */
+
+:root{
+  --ink:#0f2540;          /* نص أساسي */
+  --paper:#f8fbff;
+  --bone:#eef4ff;
+  --line:#d9e6fb;
+  --input:#c9dcf7;
+  --mute:#5a6b82;
+  --crimson:#1d4ed8;      /* الأحمر القديم بقى أزرق */
+  --crimson-deep:#1533a0;
+  --blue:#1d4ed8;
+  --blue-d:#1533a0;
+  --blue-soft:#eaf1ff;
+  --mark:#ffe58a;
+  --heat1:#eaf1ff; --heat2:#c9dcf7; --heat3:#7ba4f0;
+}
+
+html{scroll-padding-top:80px}
+body{
+  background-color:#f8fbff;
+  background-image:
+    linear-gradient(rgba(29,78,216,.085) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(29,78,216,.085) 1px, transparent 1px);
+  background-size:26px 26px;
+  background-position:center top;
+  color:var(--ink);
+  font-family:"Noto Naskh Arabic","Noto Kufi Arabic",serif;
+  font-size:17px;line-height:1.95;
+}
+h1,h2,h3,h4,h5,.brand{font-family:"Aref Ruqaa",serif;font-weight:700;letter-spacing:0;line-height:1.45}
+::selection{background:var(--blue);color:#fff}
+.mute{color:var(--mute)}
+
+/* ---------- الهيدر ---------- */
+.site-header{
+  background:rgba(255,255,255,.97);color:var(--ink);
+  border-bottom:2px solid var(--blue);backdrop-filter:blur(8px);
+}
+.nav{height:74px;gap:16px}
+.brand{color:var(--ink);font-size:25px;gap:9px}
+.brand i{width:10px;height:10px;background:var(--blue);margin-top:9px}
+.nav-links{font-family:"Cairo",sans-serif;font-size:13px;font-weight:600;gap:2px}
+.nav-links a{color:#3d5169;padding:8px 11px;border:0;border-radius:8px}
+.nav-links a:hover{background:var(--blue-soft);color:var(--blue)}
+.nav-links a[aria-current="page"]{background:var(--blue);color:#fff}
+.nav-cta{background:var(--blue);color:#fff;border-radius:9px;padding:10px 18px;font-family:"Cairo",sans-serif}
+.nav-cta:hover{background:var(--blue-d)}
+.nav-toggle{border:2px solid var(--line);color:var(--ink);border-radius:8px}
+@media(max-width:900px){
+  .nav{height:64px}
+  .nav-links{background:#fff;border-bottom:2px solid var(--blue);top:64px}
+  .nav-links a{color:var(--ink);border-bottom:1px dashed var(--line)}
+}
+
+/* ---------- تابات على الجنب ---------- */
+.side-tabs{position:fixed;top:170px;inset-inline-end:0;z-index:55;display:flex;flex-direction:column;gap:6px}
+.side-tabs a{
+  font-family:"Cairo",sans-serif;font-size:11.5px;font-weight:700;color:#fff;
+  padding:11px 14px;border-radius:0 10px 10px 0;text-decoration:none;
+  box-shadow:-4px 6px 16px -10px rgba(15,37,64,.55);transition:.15s;
+}
+.side-tabs a:hover{transform:translateX(-3px)}
+.side-tabs .t1{background:#1d4ed8}
+.side-tabs .t2{background:#0f766e}
+.side-tabs .t3{background:#b45309}
+.side-tabs .t4{background:#be123c}
+.side-tabs .t5{background:#6d28d9}
+@media(max-width:1100px){.side-tabs{display:none}}
+
+/* ---------- بانر المعاينة ---------- */
+.preview-flag{
+  position:fixed;bottom:14px;inset-inline-start:14px;z-index:70;
+  background:var(--ink);color:#fff;font-family:"Cairo",sans-serif;font-size:11.5px;font-weight:700;
+  padding:8px 14px;border-radius:100px;box-shadow:0 10px 24px -14px rgba(15,37,64,.8);
+}
+.preview-flag b{color:#9ec1ff;font-weight:700}
+
+/* ---------- صفحة داخلية: الهيد ---------- */
+.page-head{
+  background:#fff;color:var(--ink);border-bottom:2px dashed var(--line);
+  padding:40px 0 34px;position:relative;
+  background-image:
+    linear-gradient(rgba(29,78,216,.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(29,78,216,.07) 1px, transparent 1px);
+  background-size:26px 26px;
+}
+.page-head h1{color:var(--ink)}
+.page-head .lead-sm{color:#3d5169;font-size:16.5px;font-family:"Noto Naskh Arabic",serif}
+.kicker{font-family:"Cairo",sans-serif;font-size:12.5px;font-weight:700;color:var(--blue);margin:0 0 14px}
+.kicker i{width:22px;height:3px;background:var(--blue)}
+.crumb{font-family:"Cairo",sans-serif;font-size:12.5px;color:var(--mute)}
+.crumb a{border-bottom:1px dashed var(--input)}
+.crumb a:hover{border-color:var(--blue);color:var(--blue)}
+
+/* ---------- هيرو الغلاف (الرئيسية) ---------- */
+.hero-cover{
+  background:#fff;color:var(--ink);padding:34px 0 30px;
+  border-bottom:2px solid var(--blue);
+  background-image:
+    linear-gradient(rgba(29,78,216,.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(29,78,216,.08) 1px, transparent 1px);
+  background-size:26px 26px;
+}
+.hero-cover::after{display:none}
+.hero-cover-art img{
+  border:3px solid var(--blue);border-radius:14px;padding:0;
+  box-shadow:0 22px 40px -28px rgba(15,37,64,.6);
+}
+.hero-cover h1{color:var(--ink)}
+.hero-cover h1 .pt{color:var(--blue)}
+.hero-cover .lead{color:#3d5169;font-size:18px}
+.hero-cover .btn{border-radius:10px;font-family:"Cairo",sans-serif;font-size:14.5px;padding:13px 22px}
+.hero-cover .btn-crimson{background:var(--blue);box-shadow:0 14px 30px -18px rgba(29,78,216,.8)}
+.hero-cover .btn-crimson:hover{background:var(--blue-d)}
+.hero-cover .btn-light{border:2px solid var(--blue);color:var(--blue);background:#fff}
+.hero-cover .btn-light:hover{background:var(--blue-soft)}
+@media(max-width:880px){
+  .hero-cover{background:#fff;
+    background-image:
+      linear-gradient(rgba(29,78,216,.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(29,78,216,.08) 1px, transparent 1px);
+    background-size:26px 26px}
+}
+
+/* ---------- الأرقام ---------- */
+.stats-band{background:transparent;padding:26px 0 0}
+.stat{background:#fff;border:2px dashed rgba(29,78,216,.3);border-radius:12px;padding:18px 14px}
+.stat b{font-family:"Aref Ruqaa",serif;font-weight:700;color:var(--blue)}
+.stat span{font-family:"Cairo",sans-serif;font-size:11.5px;font-weight:600;color:#3d5169}
+
+/* ---------- الأقسام ---------- */
+.sec{padding:64px 0}
+.sec.bone{background:rgba(234,241,255,.55);border-block:1px dashed var(--line)}
+.sec-head h2{font-size:clamp(26px,3.4vw,38px)}
+.sec-head p{color:var(--mute);font-size:15.5px}
+.label{font-family:"Cairo",sans-serif;font-size:12px;font-weight:700;color:var(--blue)}
+.label i{width:20px;height:2px;background:var(--blue)}
+
+/* ---------- أزرار ---------- */
+.btn{font-family:"Cairo",sans-serif;font-size:13.5px;font-weight:700;border-radius:9px;padding:11px 20px}
+.btn-ink{background:var(--blue);color:#fff}
+.btn-ink:hover{background:var(--blue-d)}
+.btn-crimson{background:var(--blue);color:#fff}
+.btn-crimson:hover{background:var(--blue-d)}
+.btn-line{border:2px solid var(--blue);color:var(--blue);background:#fff}
+.btn-line:hover{background:var(--blue);color:#fff}
+.btn-light{border:2px solid var(--blue);color:var(--blue);background:#fff}
+.btn-light:hover{background:var(--blue);color:#fff}
+.btn-bone{background:#fff;border:2px solid var(--line);color:var(--ink)}
+.btn-bone:hover{border-color:var(--blue)}
+.btn-sm{padding:7px 14px;font-size:12.5px}
+
+/* ---------- دواير الصفوف / الفولدرات ---------- */
+.stages{grid-template-columns:repeat(3,1fr);gap:26px;align-items:center;justify-items:center}
+.stage{
+  width:100%;max-width:270px;aspect-ratio:1;border-radius:50%;
+  border:3px solid var(--blue);background:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:26px 30px;text-align:center;position:relative;
+  box-shadow:0 16px 30px -26px rgba(15,37,64,.7);transition:.18s;
+}
+.stage::before{
+  content:"";position:absolute;inset:9px;border:1px dashed rgba(29,78,216,.45);border-radius:50%;
+}
+.stage:hover{background:var(--blue);border-color:var(--blue-d);color:#fff;transform:translateY(-3px)}
+.stage:hover::before{border-color:rgba(255,255,255,.55)}
+.stage i{width:9px;height:9px;background:var(--blue);margin:0 0 12px}
+.stage:hover i{background:#fff}
+.stage b{font-size:22px;line-height:1.4;color:inherit}
+.stage span{font-size:13px;color:var(--mute);margin-top:6px;line-height:1.6}
+.stage span[style]{color:inherit !important;font-family:"Cairo",sans-serif;font-size:12px !important}
+.stage:hover span{color:rgba(255,255,255,.85) !important}
+@media(max-width:860px){
+  .stages{grid-template-columns:1fr 1fr;gap:16px}
+  .stage{max-width:190px;padding:18px}
+  .stage b{font-size:17px}
+  .stage span{font-size:11.5px}
+}
+
+/* ---------- كروت الكورسات (دواير) ---------- */
+.card{border:2px solid rgba(29,78,216,.22);border-radius:16px;background:#fff;padding:24px 20px;align-items:center;text-align:center}
+.card:hover{border-color:var(--blue);box-shadow:0 18px 34px -30px rgba(15,37,64,.8)}
+.card h3{font-size:23px}
+.card p{font-size:14.5px;text-align:center}
+.card .foot{width:100%;justify-content:center;gap:12px}
+body[data-page="courses"] .card img{
+  width:168px !important;height:168px !important;aspect-ratio:1 !important;object-fit:cover;
+  border-radius:50% !important;border:3px solid var(--blue) !important;
+  margin:0 auto 16px !important;box-shadow:0 0 0 7px rgba(29,78,216,.10);
+}
+.tiles{border:2px solid var(--line);border-radius:14px;overflow:hidden;background:var(--line)}
+.tile{background:#fff;padding:22px}
+.tile:hover{background:var(--blue-soft)}
+.tile h3{font-family:"Aref Ruqaa",serif}
+.tile .go{border-bottom:2px solid var(--blue);color:var(--blue)}
+.tile.hot h3{color:var(--blue)}
+
+/* ---------- تاجات ---------- */
+.tag{font-family:"Cairo",sans-serif;font-size:11px;font-weight:700;border-radius:6px;padding:4px 10px}
+.tag-red{background:var(--blue);color:#fff}
+.tag-ink{background:var(--ink);color:#fff}
+.tag-bone{background:var(--blue-soft);color:var(--blue);border:1px solid rgba(29,78,216,.3)}
+
+/* ---------- بانلات ---------- */
+.panel{border:2px solid rgba(29,78,216,.2);border-radius:14px;background:#fff}
+.panel.bone{background:var(--blue-soft)}
+.panel h3{font-family:"Aref Ruqaa",serif;font-size:21px}
+.strip{background:var(--blue-soft);border:1px dashed rgba(29,78,216,.35);border-radius:10px;
+  font-family:"Cairo",sans-serif;font-size:12.5px;color:#3d5169}
+.strip b{color:var(--blue)}
+.side{border:2px solid var(--line);border-radius:14px;background:#fff}
+.side a{border-bottom:1px dashed var(--line)}
+.side a:hover{color:var(--blue)}
+
+/* ---------- الدروس / المذكرات / الامتحانات ---------- */
+.pdf-row{border-top:1px dashed rgba(29,78,216,.3);padding:16px 2px}
+.pdf-row .ico{
+  width:42px;height:42px;border-radius:50%;border:2px solid var(--blue);background:#fff;
+  color:var(--blue);font-family:"Cairo",sans-serif;font-size:9.5px;
+}
+.pdf-row.locked .ico{border-style:dashed;border-color:var(--input);color:var(--mute)}
+.pdf-row .txt b{font-size:15.5px}
+.lesson-card{border-top:1px dashed rgba(29,78,216,.3)}
+.lesson-card .n{width:34px;height:34px;border-radius:50%;border:2px solid var(--blue);color:var(--blue);
+  font-family:"Cairo",sans-serif}
+.exam-item{border:2px solid rgba(29,78,216,.2);border-radius:14px;background:#fff}
+.exam-item h3{font-family:"Aref Ruqaa",serif;font-size:19px}
+.lesson summary .plus{border:2px solid var(--line);border-radius:50%}
+.lesson[open] summary .plus{background:var(--blue);border-color:var(--blue)}
+.lesson summary{border-bottom:1px dashed transparent}
+.lesson .body h5{color:var(--blue);font-family:"Cairo",sans-serif}
+.example{background:var(--blue-soft);border-inline-start:4px solid var(--blue);border-radius:0 10px 10px 0}
+.quiz{border:2px solid rgba(29,78,216,.2);border-radius:14px;background:#fff}
+.opt{border:1.5px solid var(--input);border-radius:9px;background:#fff}
+.opt:hover{border-color:var(--blue);background:var(--blue-soft)}
+.opt.sel{border-color:var(--blue);background:var(--blue-soft);box-shadow:inset 3px 0 0 var(--blue)}
+.qcard{border:2px solid rgba(29,78,216,.18);border-radius:14px;background:#fff}
+.qcard .q{font-size:15.5px}
+.qlabel{color:var(--blue);font-family:"Cairo",sans-serif}
+.passage{background:var(--blue-soft);border-inline-start:4px solid var(--blue);border-radius:0 10px 10px 0}
+.field{border:1.5px solid var(--input);border-radius:9px;background:#fff;font-family:"Noto Naskh Arabic",serif;font-size:15px}
+.field:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(29,78,216,.12)}
+.filters label{font-family:"Cairo",sans-serif;font-size:11.5px;font-weight:700;color:#3d5169}
+.bar{background:rgba(255,255,255,.98);border-top:2px solid var(--blue);font-family:"Cairo",sans-serif}
+.model{background:var(--blue-soft);border:1px dashed rgba(29,78,216,.35);border-radius:10px}
+.empty{border:2px dashed rgba(29,78,216,.35);border-radius:14px;background:#fff}
+.pdf-frame{border:2px solid rgba(29,78,216,.2);border-radius:12px}
+.video-wrap{border:2px solid rgba(29,78,216,.2);border-radius:14px;overflow:hidden;background:#0f2540}
+.pill{font-family:"Cairo",sans-serif;font-size:11.5px;border:1px solid var(--line);border-radius:100px;background:#fff}
+.score b{font-family:"Aref Ruqaa",serif;color:var(--blue)}
+.timer{font-family:"Cairo",sans-serif;color:var(--blue)}
+
+/* ---------- صفحة اسأل عاطف ---------- */
+.ask-hero{background:#fff !important;color:var(--ink) !important;
+  border-bottom:2px solid var(--blue);padding:30px 0 40px !important;
+  background-image:linear-gradient(rgba(29,78,216,.08) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(29,78,216,.08) 1px,transparent 1px) !important;
+  background-size:26px 26px !important}
+.ask-hero::after{display:none !important}
+.ask-hero h1{color:var(--ink) !important}
+.ask-hero h1 .pt{color:var(--blue) !important}
+.ask-hero p{color:#3d5169 !important}
+.ask-card{border:2px solid rgba(29,78,216,.22) !important;border-radius:16px !important;background:#fff !important}
+.ask-head{background:var(--blue-soft) !important;border-bottom:1px dashed rgba(29,78,216,.35) !important}
+.ask-log{background:#fff !important}
+.msg.bot .bubble,.bubble{background:var(--blue-soft) !important;color:var(--ink) !important;border-radius:14px !important}
+.msg.user .bubble{background:var(--blue) !important;color:#fff !important}
+.send{background:var(--blue) !important;color:#fff !important;border-radius:10px !important}
+.sugg button{border:1.5px solid rgba(29,78,216,.35) !important;color:var(--blue) !important;background:#fff !important;border-radius:100px !important}
+.ask-note{background:var(--blue-soft) !important;border:1px dashed rgba(29,78,216,.3) !important;border-radius:12px !important}
+
+/* ---------- الفوتر ---------- */
+.foot{background:var(--ink);color:rgba(255,255,255,.72);border-top:3px solid var(--blue);padding:40px 0}
+.foot a{color:rgba(255,255,255,.82)}
+.foot a:hover{color:#fff}
+.foot .brand{color:#fff}
+.foot .brand i{background:#6f9bff}
+.foot .links{font-family:"Cairo",sans-serif;font-size:12.5px}
+
+/* ---------- إصلاح: .foot جوه الكروت مش فوتر ---------- */
+.card .foot,.tile .foot,.panel .foot,.exam-item .foot{
+  background:transparent !important;color:inherit !important;padding:0 !important;
+  border:0 !important;font-size:13px;
+}
+
+/* ---------- إصلاح: مربع الكتابة في صفحة «اسأل عاطف» ---------- */
+.composer textarea{
+  border:1.5px solid var(--input) !important;border-radius:10px !important;
+  background:#fff !important;color:var(--ink) !important;
+}
+.composer textarea:focus{
+  outline:2px solid rgba(29,78,216,.22) !important;border-color:var(--blue) !important;
+}
+.composer textarea::placeholder{color:var(--mute) !important}

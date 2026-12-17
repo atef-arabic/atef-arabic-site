@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اسأل عاطف | منصة العاطف</title>
+<meta name="description" content="اسأل في النحو والقراءة والإملاء وخد رد فوري مبني على شرح أ. محمد عاطف.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="icon" href="../img/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800&family=Reem+Kufi:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=10">
+<style>
+.ask-hero{background:var(--ink);color:#fff;padding:34px 0 44px;position:relative;overflow:hidden}
+.ask-hero::after{content:"";position:absolute;width:420px;height:420px;top:-190px;inset-inline-start:-90px;background:radial-gradient(circle,rgba(179,18,31,.32),transparent 66%);pointer-events:none}
+.ask-hero .wrap{position:relative;z-index:2}
+.ask-hero h1{font-size:clamp(30px,5vw,44px);letter-spacing:-.02em;margin:10px 0 10px}
+.ask-hero h1 .pt{color:var(--crimson)}
+.ask-hero p{margin:0;color:rgba(255,255,255,.74);font-size:15px;max-width:56ch}
+.ask-wrap{margin-top:-22px;position:relative;z-index:3;padding-bottom:44px}
+.ask-card{background:var(--paper);border:1px solid var(--line);box-shadow:0 1px 0 rgba(11,11,11,.05)}
+.ask-head{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.ask-head img{width:42px;height:42px;object-fit:cover;border:1px solid var(--line);background:var(--bone)}
+.ask-head .who{font-weight:700;font-size:15px}
+.ask-head .sub{font-size:12px;color:var(--mute);display:flex;align-items:center;gap:6px}
+.ask-head .dot{width:7px;height:7px;background:#1f7a3f;display:inline-block;border-radius:50%}
+.ask-head .clear{margin-inline-start:auto;font-size:12px;color:var(--mute);background:none;border:1px solid var(--line);padding:6px 12px;cursor:pointer;font-family:inherit}
+.ask-head .clear:hover{color:var(--crimson);border-color:var(--crimson)}
+.ask-log{padding:18px 16px;display:flex;flex-direction:column;gap:14px;min-height:320px;max-height:min(56vh,520px);overflow-y:auto}
+.msg{display:flex;gap:10px;max-width:92%}
+.msg .bubble{padding:12px 14px;border:1px solid var(--line);background:var(--bone);font-size:15px;white-space:pre-wrap;word-wrap:break-word;overflow-wrap:anywhere;line-height:1.9}
+.msg.bot .bubble{background:var(--paper);border-inline-start:3px solid var(--crimson)}
+.msg.me{align-self:flex-start;flex-direction:row-reverse;margin-inline-start:auto}
+.msg.me .bubble{background:var(--ink);color:#fff;border-color:var(--ink)}
+.msg .av{width:30px;height:30px;flex:none;display:grid;place-items:center;font-size:12px;font-weight:800}
+.msg.bot .av{background:var(--ink);color:#fff}
+.msg.me .av{background:var(--crimson);color:#fff}
+.typing{display:inline-flex;gap:4px;align-items:center;height:18px}
+.typing b{width:6px;height:6px;background:var(--mute);border-radius:50%;animation:bl 1s infinite}
+.typing b:nth-child(2){animation-delay:.15s}.typing b:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,100%{opacity:.25}50%{opacity:1}}
+.ask-err{border:1px solid #e0644f;background:#fbe9e5;color:#7a0c14;padding:10px 12px;font-size:13.5px}
+.sugg{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 6px}
+.sugg button{font-family:inherit;font-size:13px;background:var(--bone);border:1px solid var(--line);color:#3a3a3a;padding:7px 12px;cursor:pointer}
+.sugg button:hover{border-color:var(--crimson);color:var(--crimson)}
+.composer{display:flex;gap:10px;align-items:flex-end;padding:12px 16px;border-top:1px solid var(--line);background:var(--paper)}
+.composer textarea{flex:1;resize:none;font-family:inherit;font-size:15px;line-height:1.7;padding:11px 12px;border:1px solid #d6d2ca;background:var(--paper);color:var(--ink);min-height:48px;max-height:150px}
+.composer textarea:focus{outline:2px solid rgba(179,18,31,.25);border-color:var(--crimson)}
+.send{background:var(--crimson);color:#fff;border:0;font-family:inherit;font-weight:700;font-size:14px;padding:0 22px;height:48px;cursor:pointer;white-space:nowrap}
+.send:hover{background:var(--crimson-deep)}
+.send:disabled{background:#c9c4bc;cursor:not-allowed}
+.ask-notes{display:grid;grid-template-columns:1fr;gap:12px;margin-top:16px}
+.ask-note{border:1px solid var(--line);background:var(--paper);padding:14px 16px;font-size:13.5px;color:#4a4a4a;line-height:1.9}
+.ask-note b{color:var(--ink)}
+.ask-note a{color:var(--crimson);font-weight:600}
+@media(min-width:760px){.ask-notes{grid-template-columns:1fr 1fr}}
+</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/kashkol.css"></head>
+<body data-page="ask"><aside class="side-tabs"><a class="t1" href="courses.html">كورسات</a><a class="t2" href="exams.html">امتحانات</a><a class="t3" href="bank.html">بنك الأسئلة</a><a class="t4" href="library.html">مذكرات</a><a class="t5" href="ask.html">اسأل عاطف</a></aside>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html">منصة العاطف<i></i></a>
+    <button class="nav-toggle" aria-label="القائمة" aria-expanded="false">☰</button>
+    <nav class="nav-links"><a href="index.html">الرئيسية</a><a href="courses.html">الكورسات</a><a href="bank.html">بنك الأسئلة</a><a href="ask.html" aria-current="page">اسأل عاطف</a><a href="exams.html">الامتحانات</a><a href="videos.html">فيديوهات نحو</a><a href="download.html">التطبيق</a><a href="library.html">المذكرات</a></nav>
+    <a class="nav-cta" href="courses.html">ابدأ المذاكرة</a>
+  </div>
+</header>
+<main>
+<section class="ask-hero">
+  <div class="wrap">
+    <div class="kicker"><i></i> مساعد المذاكرة</div>
+    <h1>اسأل <span class="pt">عاطف</span></h1>
+    <p>اكتب سؤالك في النحو أو القراءة أو الإملاء وخد رد في ثانية، بأسلوب شرح أ. محمد عاطف.</p>
+  </div>
+</section>
+<div class="ask-wrap">
+  <div class="wrap">
+    <div class="ask-card">
+      <div class="ask-head">
+        <img src="../img/atef.jpg" alt="أ. محمد عاطف">
+        <div>
+          <div class="who">اسأل عاطف</div>
+          <div class="sub"><span class="dot"></span> متاح دلوقتي</div>
+        </div>
+        <button class="clear" id="clear" type="button">محادثة جديدة</button>
+      </div>
+      <div class="ask-log" id="log" aria-live="polite"></div>
+      <div class="sugg" id="sugg">
+        <button type="button">إيه الفرق بين المبتدأ والخبر؟</button>
+        <button type="button">أعرب: «الطالبُ مجتهدٌ»</button>
+        <button type="button">إمتى أكتب الهمزة على واو؟</button>
+        <button type="button">اشرح الممنوع من الصرف ببساطة</button>
+      </div>
+      <form class="composer" id="form">
+        <textarea id="q" rows="1" placeholder="اكتب سؤالك هنا… مثال: أعرب «فاز الطالبُ المجتهدُ»" maxlength="800"></textarea>
+        <button class="send" id="send" type="submit">اسأل</button>
+      </form>
+    </div>
+    <div class="ask-notes">
+      <div class="ask-note"><b>الردود آلية.</b> الإجابات متولّدة من شرح أ. محمد عاطف ومحتوى المنصة، وممكن تغلط. لو السؤال مهم أو الإجابة مش واضحة، <a href="https://wa.me/201008807384">اسأل أ. محمد نفسه على واتساب</a>.</div>
+      <div class="ask-note"><b>إيه اللي يقدر يساعدك فيه؟</b> إعراب، قواعد النحو، شرح قاعدة، تدريب على سؤال. ولو السؤال برّه المنهج هيقولك إنه مش متأكد.</div>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap grid">
+    <div>
+      <div class="brand" style="color:#fff">منصة العاطف<i style="display:inline-block;width:6px;height:6px;background:#b3121f;margin-inline-start:5px"></i></div>
+      <div>اللغة العربية لكل المراحل — إعداد أ. محمد عاطف.</div>
+      <div style="margin-top:8px"><a href="https://wa.me/201008807384">واتساب 01008807384</a></div>
+    </div>
+    <div class="links"><a href="index.html">الرئيسية</a><a href="ask.html">اسأل عاطف</a><a href="videos.html">فيديوهات نحو</a><a href="download.html">التطبيق</a><a href="courses.html">الكورسات</a><a href="bank.html">بنك الأسئلة</a><a href="exams.html">الامتحانات</a><a href="library.html">المذكرات</a></div>
+  </div>
+</footer>
+<script>
+var API = 'https://ask-atef.pages.dev/api/ask';
+var log = document.getElementById('log'), form = document.getElementById('form'),
+    qEl = document.getElementById('q'), sendBtn = document.getElementById('send'),
+    clearBtn = document.getElementById('clear'), KEY = 'askatef.history.v1', msgs = [];
+
+function el(tag, cls, text){ var n = document.createElement(tag); if(cls) n.className = cls; if(text != null) n.textContent = text; return n; }
+function addMsg(role, text){
+  var row = el('div', 'msg ' + (role === 'user' ? 'me' : 'bot'));
+  row.appendChild(el('div', 'av', role === 'user' ? 'أنا' : 'ع'));
+  row.appendChild(el('div', 'bubble', text));
+  log.appendChild(row); log.scrollTop = log.scrollHeight; return row;
+}
+function addTyping(){
+  var row = el('div', 'msg bot');
+  row.appendChild(el('div', 'av', 'ع'));
+  var b = el('div', 'bubble'), t = el('span', 'typing');
+  t.innerHTML = '<b></b><b></b><b></b>'; b.appendChild(t); row.appendChild(b);
+  log.appendChild(row); log.scrollTop = log.scrollHeight; return row;
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(msgs.slice(-8))); }catch(e){} }
+function restore(){
+  try{ msgs = JSON.parse(localStorage.getItem(KEY) || '[]'); }catch(e){ history = []; }
+  msgs.forEach(function(m){ addMsg(m.role === 'user' ? 'user' : 'bot', m.content); });
+}
+function greet(){
+  if(log.children.length) return;
+  addMsg('bot', 'أهلاً بيك 👋\nاسألني في النحو أو القراءة أو الإملاء، وأنا أجاوبك بالشرح والخطوات.\nمثال: «أعرب: الطالبُ مجتهدٌ».');
+}
+function ask(question){
+  addMsg('user', question);
+  msgs.push({role:'user', content:question}); save();
+  qEl.value = ''; qEl.style.height = 'auto'; sendBtn.disabled = true;
+  var row = addTyping(), bub = row.querySelector('.bubble');
+  fetch(API, {method:'POST', headers:{'content-type':'application/json'},
+      body: JSON.stringify({messages: msgs.slice(-6)})})
+    .then(function(res){
+      if(!res.ok){ throw new Error(res.status === 429 ? 'في ناس كتير بتسأل دلوقتي. استنى دقيقة وجرّب تاني.' : 'في مشكلة في الاتصال. جرّب تاني بعد شوية.'); }
+      return res.json();
+    })
+    .then(function(j){
+      row.remove();
+      var answer = (j && j.answer) ? j.answer : 'مقدرتش أجاوب دلوقتي. جرّب تعيد السؤال بصيغة تانية.';
+      addMsg('bot', answer);
+      if(j && j.answer){ msgs.push({role:'assistant', content:answer}); save(); } else { msgs.pop(); save(); }
+    })
+    .catch(function(err){
+      row.remove();
+      log.appendChild(el('div', 'ask-err', err.message || 'حصل خطأ. جرّب تاني.'));
+      log.scrollTop = log.scrollHeight; msgs.pop(); save();
+    })
+    .then(function(){ sendBtn.disabled = false; qEl.focus(); });
+}
+form.addEventListener('submit', function(e){ e.preventDefault(); var q = qEl.value.trim(); if(q) ask(q); });
+qEl.addEventListener('keydown', function(e){ if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); form.requestSubmit(); } });
+qEl.addEventListener('input', function(){ qEl.style.height = 'auto'; qEl.style.height = Math.min(qEl.scrollHeight, 150) + 'px'; });
+document.getElementById('sugg').addEventListener('click', function(e){ if(e.target.tagName !== 'BUTTON') return; qEl.value = e.target.textContent; form.requestSubmit(); });
+clearBtn.addEventListener('click', function(){ msgs = []; save(); log.innerHTML = ''; greet(); qEl.focus(); });
+restore(); greet(); qEl.focus();
+</script>
+<div class="preview-flag">معاينة تصميم <b>«كشكول»</b> — مش الموقع المنشور</div></body>
+</html>
