@@ -317,6 +317,12 @@ input[type=range]::-moz-range-track{background:#e8dfd0}
 .ed-gaprow{display:flex;align-items:center;gap:10px;margin-top:8px}
 .ed-gaprow label{font-size:12.5px;font-weight:800;color:#16202e}
 .ed-gaprow .ed-in{width:86px;font-size:14px;font-weight:800}
+.ed-txt{flex:1;min-width:90px;border:1px solid #cfd8e3;border-radius:7px;padding:6px 8px;font:inherit;font-size:12.5px;background:#fff}
+.ed-saved{display:flex;flex-direction:column;gap:5px;margin-top:8px;max-height:190px;overflow:auto}
+.ed-srow{display:grid;grid-template-columns:1fr 74px 52px 50px;gap:6px;align-items:center;background:#f4f7fb;border-radius:8px;padding:5px 8px}
+.ed-snm{font-size:12.5px;font-weight:800;color:#16202e;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ed-sdt{font-size:10.5px;color:#6b7a8d;text-align:center}
+.btn.tiny{font-size:11.5px;padding:4px 6px;border-radius:7px}
 .btn.on{background:#d81b60;color:#fff;border-color:#d81b60}
 </style>
 </head>
@@ -411,6 +417,37 @@ input[type=range]::-moz-range-track{background:#e8dfd0}
         </section>
 
         <section class="pane" id="pane-edit">
+  <div class="card" style="margin:0 0 10px">
+    <h4>حفظ وفتح المشهد</h4>
+    <p class="hint">بيحفظ النص ومواضع العناصر والأزمنة والفواصل والسرعات والقالب والخط والبراند. الحفظ جوه الجهاز، وتقدر تنزّل ملف JSON تفتحه في أي وقت أو على جهاز تاني.</p>
+    <div class="ed-gaprow"><label for="projName">اسم المشهد</label>
+      <input type="text" id="projName" class="ed-txt" placeholder="مثال: الجملة الاسمية"></div>
+    <div class="row tight" style="margin-top:8px">
+      <button class="btn small primary" id="edSave" type="button">احفظ المشهد</button>
+      <button class="btn small ghost" id="edDownload" type="button">نزّل ملف JSON</button>
+      <button class="btn small ghost" id="edOpenFile" type="button">افتح مشهد</button>
+      <input type="file" id="edImportFile" accept="application/json,.json" hidden>
+    </div>
+    <div id="edSaved" class="ed-saved"></div>
+  </div>
+  <div class="card" style="margin:0 0 10px">
+    <h4>المقدمة والنهاية (البراند)</h4>
+    <p class="hint">أول وآخر حاجة في الفيديو: اسمك وشعارك. مدتها بتتزاد على مدة الفيديو وبتتصدّر معاه. لو غيّرت النص أو الصورة أو المدة، التصدير بيتغير على طول.</p>
+    <div class="ed-gaprow"><label><input type="checkbox" id="brInOn"> مقدمة</label>
+      <input type="number" id="brInDur" class="ed-in" min="0.5" max="6" step="0.5" style="width:74px"><span class="ed-sdt">ث</span></div>
+    <div class="ed-gaprow"><label><input type="checkbox" id="brOutOn"> نهاية</label>
+      <input type="number" id="brOutDur" class="ed-in" min="0.5" max="6" step="0.5" style="width:74px"><span class="ed-sdt">ث</span></div>
+    <div class="ed-gaprow"><label for="brTitle">الاسم</label><input type="text" id="brTitle" class="ed-txt"></div>
+    <div class="ed-gaprow"><label for="brSub">السطر التاني</label><input type="text" id="brSub" class="ed-txt"></div>
+    <div class="ed-gaprow"><label for="brPhone">الرقم (في النهاية)</label><input type="tel" id="brPhone" class="ed-txt" dir="ltr"></div>
+    <div class="row tight" style="margin-top:8px">
+      <button class="btn small ghost" id="brImgBtn" type="button">صورة الشعار</button>
+      <input type="file" id="brImg" accept="image/*" hidden>
+      <button class="btn small ghost" id="brImgDel" type="button">شيل الصورة</button>
+      <button class="btn small ghost" id="brPreview" type="button">شوف المقدمة</button>
+      <span id="brImgState" class="ed-sdt"></span>
+    </div>
+  </div>
   <div class="card" style="margin:0 0 10px">
     <h4>تحرير العناصر</h4>
     <p class="hint">دوس على أي عنصر على السبورة يختار، اسحبه يتحرك في أي مكان، وامسك النقطة الوردي تحت شمال تكبّره أو تصغّره. مفيش عنصر بيخرج برّه اللوحة، والموضع بيتحفظ ويتصدّر زي ما هو.</p>
@@ -711,6 +748,8 @@ const state = {
   theme: 'classic',
   pip: { src:'', size:190, corner:'br', ring:'#1A237E', on:true },
   banner: { text:'إعداد أ. محمد عاطف', start:0.6, dur:3.0, on:true, color:'#1A237E' },
+  brand: { inOn:true, outOn:true, inDur:1.5, outDur:1.5, title:'العاطف',
+           sub:'إعداد أ. محمد عاطف', phone:'+201008807384', img:'', color:'#1A237E' },
   hand: { img: null, src: HAND_DEFAULT, scale: 1, dx: 0, dy: 0, alpha: 0 },
   audioMode: 'none',
   sceneBuffers: [],
@@ -1388,6 +1427,13 @@ function preloadImages(){
       jobs.push(new Promise(function(r){ pip.__img.onload = r; pip.__img.onerror = r; }));
     }
   }
+  const br = state.brand;
+  if(br && br.img){
+    if(!state.brandIm || state.brandIm.src !== br.img){ const im = new Image(); im.src = br.img; state.brandIm = im; }
+    if(!state.brandIm.complete || !state.brandIm.naturalWidth){
+      jobs.push(new Promise(function(r){ state.brandIm.onload = r; state.brandIm.onerror = r; }));
+    }
+  }
   state.scenes.forEach(function(sc){
     (sc.elements || []).forEach(function(e){
       if(e.type !== 'image' || !e.content) return;
@@ -1924,6 +1970,55 @@ function renderScene(g, scene, local, sceneIdx){
   return tip;
 }
 
+/* ---------- البراند: مقدمة ونهاية ---------- */
+function brandCfg(){
+  const b = state.brand || (state.brand = {});
+  b.inDur  = clamp(+b.inDur  || 1.5, 0.5, 6);
+  b.outDur = clamp(+b.outDur || 1.5, 0.5, 6);
+  b.title  = (b.title == null ? 'العاطف' : String(b.title));
+  b.sub    = (b.sub == null ? 'إعداد أ. محمد عاطف' : String(b.sub));
+  b.phone  = (b.phone == null ? '' : String(b.phone));
+  return b;
+}
+function drawBrandScreen(g, which, p){
+  const b = brandCfg();
+  const a = which === 'out' ? clamp(p / 0.18, 0, 1) : clamp(Math.min(p / 0.18, (1 - p) / 0.18), 0, 1);
+  const rise = (1 - clamp(p / 0.22, 0, 1)) * 26;
+  g.save();
+  g.globalAlpha = a;
+  const col = b.color || '#1A237E';
+  g.direction = 'rtl'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  const cx = W / 2, cy = H / 2;
+  // شريط رفيع تحت النص
+  const hasImg = !!(b.img && state.brandIm);
+  let ty = cy - (hasImg ? 20 : 40) + rise;
+  if(hasImg){
+    const im = state.brandIm;
+    const h = 260, w = (im.naturalWidth || im.width || 1) / (im.naturalHeight || im.height || 1) * h;
+    try { g.drawImage(im, cx - w/2, ty - h - 40, w, h); } catch(_){}
+    ty += 150;
+  }
+  g.fillStyle = col;
+  if(b.title){
+    g.font = '700 132px "Aref Ruqaa"';
+    g.fillText(b.title, cx, ty);
+    ty += 120;
+  }
+  if(b.sub){
+    g.font = '700 58px "' + (BODY_FONT_CUR || 'Noto Naskh Arabic') + '"';
+    g.fillStyle = '#16202e';
+    g.fillText(b.sub, cx, ty);
+    ty += 84;
+  }
+  if(which === 'out' && b.phone){
+    g.font = '700 46px "' + (BODY_FONT_CUR || 'Noto Naskh Arabic') + '"';
+    g.fillStyle = col;
+    g.direction = 'ltr';
+    g.fillText(b.phone, cx, ty);
+  }
+  g.restore();
+}
+
 /* ---------- الخط الزمني ---------- */
 function sceneDur(s){
   let end = 0;
@@ -1936,6 +2031,11 @@ function sceneDur(s){
 function buildTimeline(){
   state.segs = [];
   let t = 0;
+  const br = brandCfg();
+  if(br.inOn){
+    state.segs.push({ kind:'brand', which:'in', start:t, dur:br.inDur });
+    t += br.inDur;
+  }
   state.scenes.forEach(function(s, i){
     if(i > 0){ state.segs.push({ kind:'clear', scene:i, start:t, dur:CLEAR_DUR }); t += CLEAR_DUR; }
     const d = sceneDur(s);
@@ -1943,6 +2043,10 @@ function buildTimeline(){
     state.segs.push({ kind:'scene', scene:i, start:t, dur:d });
     t += d;
   });
+  if(br.outOn){
+    state.segs.push({ kind:'brand', which:'out', start:t, dur:br.outDur });
+    t += br.outDur;
+  }
   if(state.audioMode === 'single' && state.singleBuffer){
     t = Math.max(t, state.singleBuffer.duration + 0.2);   // ملف واحد للفيديو كله
   }
@@ -2050,7 +2154,9 @@ function render(t, target){
   g.setTransform(1,0,0,1,0,0);
   drawBoardBg(g);
   let tip = null;
-  if(seg && seg.kind === 'clear'){
+  if(seg && seg.kind === 'brand'){
+    drawBrandScreen(g, seg.which, clamp((t - seg.start) / Math.max(0.01, seg.dur), 0, 1));
+  } else if(seg && seg.kind === 'clear'){
     drawWipe(g, finalCanvas(seg.scene - 1), clamp((t - seg.start)/seg.dur, 0, 1));
   } else if(seg){
     tip = renderScene(g, state.scenes[seg.scene], t - seg.start, seg.scene);
@@ -2086,8 +2192,8 @@ function render(t, target){
     state.hand.rot = (state.hand.rot || 0) * 0.85;
     state.hand.lift = (state.hand.lift || 0) * 0.6 + 15 * 0.4;   // القلم بيترفع شوية وهو مستني
   } else {
-    const dt = t - (state.hand.lastT == null ? -9 : state.hand.lastT);
-    state.hand.alpha = clamp(1 - dt / 0.34, 0, 1);
+    const dt = state.hand.lastT == null ? 9 : (t - state.hand.lastT);
+    state.hand.alpha = dt < 0 ? 0 : clamp(1 - dt / 0.34, 0, 1);
     state.hand.px = null;
     state.hand.rot = (state.hand.rot || 0) * 0.7;
     if(state.hand.alpha > 0.01){
@@ -2102,7 +2208,7 @@ function render(t, target){
   }
   if(tip){ state.hand.lx = tip.x; state.hand.ly = tip.y; }
   drawPip(g);
-  drawBanner(g, t);
+  if(!(seg && seg.kind === 'brand')) drawBanner(g, t);
   g.restore();
 }
 
@@ -2472,7 +2578,10 @@ function updateProgressUI(){
   el.timeLab.textContent = txt;
   el.timeLab2.textContent = txt;
   const sc = findSeg(state.t);
-  const newActive = sc ? (sc.kind === 'clear' ? sc.scene - 1 : sc.scene) : 0;
+  let newActive = state.activeScene;
+  if(sc && sc.kind === 'clear') newActive = Math.max(0, sc.scene - 1);
+  else if(sc && sc.kind === 'scene') newActive = sc.scene;
+  /* البراند مش مشهد: سيب المشهد النشط زي ما هو */
   if(newActive !== state.activeScene){
     state.activeScene = newActive;
     Array.from(el.chips.children).forEach(function(c, i){
@@ -3034,6 +3143,8 @@ async function exportMP4(onProgress){
   const frames = Math.max(1, Math.ceil(total * fps));
   const step = 1 / fps;
   const prevT = state.t, prevAlpha = state.hand.alpha;
+  state.hand.lastT = null; state.hand.lx = null; state.hand.ly = null;
+  state.hand.px = null; state.hand.py = null; state.hand.lift = 0; state.hand.rot = 0;
   state.playing = false;
   for(let i = 0; i < frames; i++){
     const t = Math.min(total - 1e-3, i * step);
@@ -4095,6 +4206,274 @@ window.__wb = {
 };
 
 /*<<EDITOR>>*/
+/* ================== حفظ المشهد + البراند ================== */
+const PROJ_DB = 'saboura', PROJ_STORE = 'projects';
+const PROJ_LS = 'saboura.proj.';
+let PROJ_DB_H = null;
+let STORE_P = null, STORE_IDB = false;
+
+/* التخزين: IndexedDB لو متاح، وإلا localStorage (أندرويد WebView على file://) */
+function storeReady(){
+  if(STORE_P) return STORE_P;
+  STORE_P = idbOpen().then(function(){ STORE_IDB = true; }).catch(function(){ STORE_IDB = false; });
+  return STORE_P;
+}
+function lsAll(){
+  const out = [];
+  try {
+    for(let i = 0; i < localStorage.length; i++){
+      const k = localStorage.key(i);
+      if(!k || k.indexOf(PROJ_LS) !== 0) continue;
+      try { const r = JSON.parse(localStorage.getItem(k)); if(r && r.id) out.push(r); } catch(_){}
+    }
+  } catch(_){}
+  return out;
+}
+function lsPut(rec){
+  try { localStorage.setItem(PROJ_LS + rec.id, JSON.stringify(rec)); return rec; }
+  catch(e){ throw new Error('مساحة التخزين خلصت — امسح مشهد قديم أو نزّل ملف JSON'); }
+}
+function lsDel(id){ try { localStorage.removeItem(PROJ_LS + id); } catch(_){} }
+function storeAll(){ return storeReady().then(function(){ return STORE_IDB ? idbAll() : lsAll(); }); }
+function storePut(rec){
+  return storeReady().then(function(){
+    return STORE_IDB ? idbPut(rec).catch(function(){ return lsPut(rec); }) : lsPut(rec);
+  });
+}
+function storeDel(id){
+  return storeReady().then(function(){
+    return STORE_IDB ? idbDel(id).catch(function(){ lsDel(id); }) : lsDel(id);
+  });
+}
+
+function idbOpen(){
+  return new Promise(function(res, rej){
+    if(PROJ_DB_H) return res(PROJ_DB_H);
+    if(!window.indexedDB) return rej(new Error('المتصفح مش بيدعم التخزين المحلي'));
+    const rq = indexedDB.open(PROJ_DB, 1);
+    rq.onupgradeneeded = function(){
+      const d = rq.result;
+      if(!d.objectStoreNames.contains(PROJ_STORE)) d.createObjectStore(PROJ_STORE, { keyPath: 'id' });
+    };
+    rq.onsuccess = function(){ PROJ_DB_H = rq.result; res(PROJ_DB_H); };
+    rq.onerror = function(){ rej(rq.error || new Error('فشل فتح التخزين')); };
+  });
+}
+function idbPut(rec){
+  return idbOpen().then(function(d){
+    return new Promise(function(res, rej){
+      const tx = d.transaction(PROJ_STORE, 'readwrite');
+      tx.objectStore(PROJ_STORE).put(rec);
+      tx.oncomplete = function(){ res(rec); };
+      tx.onerror = function(){ rej(tx.error); };
+    });
+  });
+}
+function idbAll(){
+  return idbOpen().then(function(d){
+    return new Promise(function(res, rej){
+      const tx = d.transaction(PROJ_STORE, 'readonly');
+      const rq = tx.objectStore(PROJ_STORE).getAll();
+      rq.onsuccess = function(){ res(rq.result || []); };
+      rq.onerror = function(){ rej(rq.error); };
+    });
+  });
+}
+function idbDel(id){
+  return idbOpen().then(function(d){
+    return new Promise(function(res, rej){
+      const tx = d.transaction(PROJ_STORE, 'readwrite');
+      tx.objectStore(PROJ_STORE).delete(id);
+      tx.oncomplete = function(){ res(); };
+      tx.onerror = function(){ rej(tx.error); };
+    });
+  });
+}
+
+function cleanScenes(){
+  return (state.scenes || []).map(function(sc){
+    return {
+      narration: sc.narration || '', audio: sc.audio || '',
+      elements: (sc.elements || []).map(function(e){
+        const o = {};
+        Object.keys(e).forEach(function(k){
+          if(k === '__tc' || k === '__img' || k === '__anchor') return;
+          o[k] = e[k];
+        });
+        return o;
+      })
+    };
+  });
+}
+
+function projectData(){
+  const ta = document.getElementById('lessonText');
+  return {
+    app: 'saboura', ver: 1, savedAt: new Date().toISOString(),
+    lesson: ta ? ta.value : '',
+    gap: edGapVal(),
+    theme: state.theme, font: state.font, bodyFont: BODY_FONT_CUR, boardStyle: state.boardStyle,
+    brand: JSON.parse(JSON.stringify(brandCfg())),
+    banner: JSON.parse(JSON.stringify(state.banner || {})),
+    pip: { src: state.pip.src || '', size: state.pip.size, corner: state.pip.corner, on: !!state.pip.on, ring: state.pip.ring },
+    scenes: cleanScenes()
+  };
+}
+
+function edLoadScenes(arr){
+  el.json.value = JSON.stringify({ scenes: arr }, null, 2);
+  return applyJSON(false);
+}
+
+function applyProject(d){
+  if(!d || !Array.isArray(d.scenes) || !d.scenes.length) throw new Error('الملف مش فيه مشاهد');
+  if(!edLoadScenes(d.scenes)) throw new Error('الملف مش مقروء');
+  if(d.brand) state.brand = Object.assign({}, brandCfg(), d.brand);
+  if(d.banner) state.banner = Object.assign({}, state.banner || {}, d.banner);
+  if(d.theme) state.theme = d.theme;
+  if(d.boardStyle) state.boardStyle = d.boardStyle;
+  if(d.font) state.font = d.font;
+  if(d.bodyFont) BODY_FONT_CUR = d.bodyFont;
+  if(d.pip && d.pip.src) state.pip = Object.assign({}, state.pip, d.pip);
+  state.edGap = (d.gap == null ? ED_GAP_DEF : clamp(+d.gap, 0, 5));
+  const ta = document.getElementById('lessonText');
+  if(ta && d.lesson != null) ta.value = d.lesson;
+  const th = document.getElementById('themeSel'); if(th) th.value = state.theme || 'classic';
+  const bf = document.getElementById('bodyFontSel'); if(bf) bf.value = BODY_FONT_CUR;
+  const fs = document.getElementById('fontSel'); if(fs) fs.value = state.font || fs.value;
+  const gi = document.getElementById('edGap'); if(gi) gi.value = String(edGapVal());
+  buildTimeline();
+  preloadImages().then(function(){ render(state.t); });
+  state.dirty = true;
+  render(state.t);
+  if(typeof renderChips === 'function') renderChips();
+  if(typeof updateSceneInfo === 'function') updateSceneInfo();
+  if(typeof updateProgressUI === 'function') updateProgressUI();
+  edBrandFill();
+  edSavedList();
+  edSeekEnd();
+  edList();
+}
+
+function projName(){
+  const i = document.getElementById('projName');
+  const v = i ? String(i.value || '').trim() : '';
+  return v || ('مشهد ' + new Date().toLocaleDateString('ar-EG'));
+}
+
+function edSaveProject(){
+  const rec = { id: 'p' + Date.now() + Math.floor(Math.random() * 1000), name: projName(), at: Date.now(), data: projectData() };
+  return storePut(rec).then(function(){
+    toast('اتحفظ: ' + rec.name);
+    edSavedList();
+  }).catch(function(err){
+    toast('مش قادر أحفظ: ' + (err && err.message ? err.message : err));
+  });
+}
+
+function edSavedList(){
+  const box = document.getElementById('edSaved');
+  if(!box) return;
+  storeAll().then(function(list){
+    list.sort(function(a, b){ return (b.at || 0) - (a.at || 0); });
+    box.innerHTML = '';
+    if(!list.length){
+      box.innerHTML = '<div class="ed-empty">لسه مفيش مشاهد محفوظة.</div>';
+      return;
+    }
+    list.forEach(function(rec){
+      const row = document.createElement('div');
+      row.className = 'ed-srow';
+      const nm = document.createElement('span');
+      nm.className = 'ed-snm';
+      nm.textContent = rec.name;
+      const dt = document.createElement('span');
+      dt.className = 'ed-sdt';
+      try { dt.textContent = new Date(rec.at).toLocaleString('ar-EG', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' }); } catch(_){}
+      const op = document.createElement('button');
+      op.type = 'button'; op.className = 'btn tiny primary'; op.textContent = 'افتح';
+      op.addEventListener('click', function(){
+        try { applyProject(rec.data); toast('فتحت: ' + rec.name); }
+        catch(e){ toast('مش قادر أفتح: ' + e.message); }
+      });
+      const del = document.createElement('button');
+      del.type = 'button'; del.className = 'btn tiny ghost'; del.textContent = 'امسح';
+      del.addEventListener('click', function(){
+        storeDel(rec.id).then(function(){ edSavedList(); toast('اتمسح: ' + rec.name); });
+      });
+      row.appendChild(nm); row.appendChild(dt); row.appendChild(op); row.appendChild(del);
+      box.appendChild(row);
+    });
+  }).catch(function(err){
+    box.innerHTML = '<div class="ed-empty">التخزين المحلي مش متاح هنا.</div>';
+  });
+}
+
+function edDownloadJSON(){
+  const data = JSON.stringify(projectData(), null, 2);
+  try {
+    const blob = new Blob([data], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = projName().replace(/[\\/:*?"<>|]+/g, '-') + '.json';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 1500);
+    toast('نزّلت ملف المشهد');
+  } catch(e){
+    toast('مش قادر أنزّل الملف: ' + e.message);
+  }
+  /* نسخة احتياطية في تاب «متقدم» عشان تنسخها لو التنزيل مشتغلش على الموبايل */
+  try { if(el && el.json){ el.json.value = data; toast('ملف المشهد اتحط كـJSON في تاب «متقدم» كمان'); } } catch(_){}
+}
+
+function edImportFile(file){
+  if(!file) return;
+  const fr = new FileReader();
+  fr.onload = function(){
+    try {
+      const d = JSON.parse(String(fr.result));
+      applyProject(d);
+      const i = document.getElementById('projName');
+      if(i && d.name) i.value = d.name;
+      toast('اتفتح المشهد من الملف');
+    } catch(e){ toast('الملف مش مشهد صالح: ' + e.message); }
+  };
+  fr.onerror = function(){ toast('مقدرتش أقرا الملف'); };
+  fr.readAsText(file);
+}
+
+/* ---------- البراند ---------- */
+function edBrandFill(){
+  const b = brandCfg();
+  const set = function(id, v){ const e = document.getElementById(id); if(e) e.value = v; };
+  const chk = function(id, v){ const e = document.getElementById(id); if(e) e.checked = !!v; };
+  chk('brInOn', b.inOn); chk('brOutOn', b.outOn);
+  set('brInDur', b.inDur); set('brOutDur', b.outDur);
+  set('brTitle', b.title); set('brSub', b.sub); set('brPhone', b.phone);
+  const st = document.getElementById('brImgState');
+  if(st) st.textContent = b.img ? 'فيه صورة شعار' : 'مفيش صورة شعار';
+}
+
+function edBrandApply(rebuild){
+  const b = brandCfg();
+  const v = function(id){ const e = document.getElementById(id); return e ? e.value : ''; };
+  const c = function(id){ const e = document.getElementById(id); return e ? e.checked : false; };
+  b.inOn = c('brInOn'); b.outOn = c('brOutOn');
+  b.inDur = clamp(+v('brInDur') || 1.5, 0.5, 6);
+  b.outDur = clamp(+v('brOutDur') || 1.5, 0.5, 6);
+  b.title = String(v('brTitle'));
+  b.sub = String(v('brSub'));
+  b.phone = String(v('brPhone'));
+  if(rebuild !== false){
+    buildTimeline();
+    render(state.t);
+    edTotals();
+    if(typeof updateProgressUI === 'function') updateProgressUI();
+  }
+}
+
 /* ================== محرر العناصر + لوحة الزمن ================== */
 const ED = { on:false, sel:-1, gest:null, layer:null, frame:null, snaps:{}, list:null, cv:null, wrap:null };
 
@@ -4125,6 +4504,35 @@ function edResequence(clearManual){
     });
   });
   return n;
+}
+function edKey(e){
+  return (e.type || 'text') + '|' + String(e.content == null ? '' : e.content).replace(/\s+/g, ' ').trim().slice(0, 160);
+}
+/* تعديلات محمد اليدوية قبل ما الدرس يتعمل تاني */
+function edSnapshotManual(){
+  const map = {};
+  (state.scenes || []).forEach(function(sc){
+    (sc.elements || []).forEach(function(e){
+      if(!e.__man && e.gapAfter == null && e.wspeed == null) return;
+      const k = edKey(e);
+      const props = {};
+      ['x','y','size','w','h','r','lw','start','duration','wspeed','gapAfter','__man'].forEach(function(p){
+        if(e[p] != null) props[p] = e[p];
+      });
+      (map[k] = map[k] || []).push(props);
+    });
+  });
+  return map;
+}
+function edApplyManual(map){
+  (state.scenes || []).forEach(function(sc){
+    (sc.elements || []).forEach(function(e){
+      const arr = map[edKey(e)];
+      if(!arr || !arr.length) return;
+      const props = arr.shift();
+      Object.keys(props).forEach(function(p){ e[p] = props[p]; });
+    });
+  });
 }
 function edSyncStartInputs(){
   const box = document.getElementById('edList');
@@ -4547,13 +4955,57 @@ function initEditor(){
       toast('الفاصل بين العناصر: ' + edGapVal() + ' ث');
     });
   }
+  /* حفظ وفتح المشهد */
+  const sv = document.getElementById('edSave');
+  if(sv) sv.addEventListener('click', function(){ edSaveProject(); });
+  const dl = document.getElementById('edDownload');
+  if(dl) dl.addEventListener('click', edDownloadJSON);
+  const imp = document.getElementById('edImportFile');
+  if(imp) imp.addEventListener('change', function(){ if(imp.files && imp.files[0]) edImportFile(imp.files[0]); imp.value = ''; });
+  const opn = document.getElementById('edOpenFile');
+  if(opn) opn.addEventListener('click', function(){ if(imp) imp.click(); });
+  /* البراند */
+  ['brInOn','brOutOn','brInDur','brOutDur','brTitle','brSub','brPhone'].forEach(function(id){
+    const e = document.getElementById(id);
+    if(!e) return;
+    e.addEventListener('input', function(){ edBrandApply(true); });
+    e.addEventListener('change', function(){ edBrandApply(true); });
+  });
+  const bi = document.getElementById('brImg');
+  const bib = document.getElementById('brImgBtn');
+  if(bib && bi) bib.addEventListener('click', function(){ bi.click(); });
+  if(bi) bi.addEventListener('change', function(){
+    const f = bi.files && bi.files[0];
+    bi.value = '';
+    if(!f) return;
+    const fr = new FileReader();
+    fr.onload = function(){
+      shrinkImage(String(fr.result), 620).then(function(sh){
+        state.brand.img = sh.url; state.brandIm = null;
+        preloadImages().then(function(){ buildTimeline(); render(state.t); edBrandFill(); edTotals(); });
+        toast('صورة الشعار اتحطت');
+      }).catch(function(){ toast('مش قادر أقرا الصورة'); });
+    };
+    fr.readAsDataURL(f);
+  });
+  const bx = document.getElementById('brImgDel');
+  if(bx) bx.addEventListener('click', function(){
+    state.brand.img = ''; state.brandIm = null;
+    buildTimeline(); render(state.t); edBrandFill(); edTotals();
+  });
+  const bp = document.getElementById('brPreview');
+  if(bp) bp.addEventListener('click', function(){ state.t = 0; render(0); updateProgressUI(); });
+  edBrandFill();
+  edSavedList();
   /* الدرس الجديد يمشي على الفاصل العام على طول */
   try {
     const mk = makeVideoFromLesson;
     makeVideoFromLesson = function(){
+      const snap = edSnapshotManual();
       mk.apply(this, arguments);
       try {
         if((state.scenes || []).length){
+          edApplyManual(snap);
           edResequence(false);
           buildTimeline();
           scenesToJSON();
