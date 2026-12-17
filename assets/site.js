@@ -146,13 +146,13 @@
     }).join('');
 
     app.innerHTML =
-      '<section class="hero"><div class="wrap"><div class="hero-grid"><div>' +
-      '<p class="kicker"><i></i>منصة تعليم اللغة العربية — إعداد أ. محمد عاطف</p>' +
+      '<section class="hero-cover"><div class="wrap"><div class="hero-cover-grid">' +
+      '<div class="hero-cover-art"><img src="img/atef-cover-2027.jpg" alt="العاطف العربي — اللغة العربية، إعدادي وثانوي ٢٠٢٧ — إعداد أ. محمد عاطف"></div>' +
+      '<div class="hero-cover-side">' +
       '<h1>منصة العاطف<span class="pt">.</span></h1>' +
-      '<p class="lead">كل دروس النحو والنصوص والقراءة والإملاء في مكان واحد: مذكرات PDF لكل درس، فيديوهات الشرح، بنك أسئلة بيتصحح فورًا، وامتحانات كاملة بنموذج الإجابة.</p>' +
+      '<p class="lead">كل دروس النحو والقراءة والإملاء في مكان واحد: مذكرات PDF، فيديوهات شرح، بنك أسئلة بنموذج الإجابة.</p>' +
       '<div class="hero-actions"><a class="btn btn-crimson" href="courses.html">ابدأ المذاكرة ←</a><a class="btn btn-light" href="bank.html">جرّب بنك الأسئلة</a></div>' +
-      '</div><div class="portrait"><img src="img/atef.jpg" alt="الأستاذ محمد عاطف"><span class="chip">أ. محمد عاطف</span>' +
-      '<span class="sq"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span></div></div></div></section>' +
+      '</div></div></div></section>' +
       '<section class="stats-band"><div class="wrap"><div class="stats">' +
       '<div class="stat"><b>' + num(cs.length) + '</b><span>كورسات</span></div>' +
       '<div class="stat"><b>' + num((D.lessons || []).length) + '</b><span>درس ومذكرة</span></div>' +
