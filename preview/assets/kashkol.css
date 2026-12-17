@@ -360,3 +360,26 @@ html,body{overflow-x:clip;max-width:100%}
 @media(max-width:880px){
   .pdf-frame{height:min(62vh,520px) !important;width:100% !important}
 }
+
+/* ============================================================
+   صورة أ. محمد عاطف في الهيرو (دائرة الثيم)
+   ============================================================ */
+.hero-cover-art{
+  width:min(380px,100%);aspect-ratio:1/1;border-radius:50%;
+  background:radial-gradient(circle at 50% 28%, #eef4ff 0%, #dbe8ff 72%, #cfe0ff 100%);
+  border:3px solid var(--blue);
+  box-shadow:0 26px 44px -30px rgba(15,37,64,.65),
+             inset 0 0 0 9px #fff,
+             inset 0 0 0 11px rgba(29,78,216,.30);
+  display:flex;align-items:flex-start;justify-content:center;
+  overflow:hidden;margin-inline:auto;padding:0;
+}
+.hero-cover-art img.hero-portrait{
+  border:0 !important;border-radius:0 !important;box-shadow:none !important;
+  width:110% !important;height:auto !important;max-width:none !important;max-height:none !important;
+  margin-top:3% !important;margin-bottom:0 !important;display:block;
+}
+@media(max-width:880px){
+  .hero-cover-art{width:min(250px,62vw);border-width:2px}
+  .hero-cover-art img.hero-portrait{width:112% !important;margin-top:6% !important}
+}

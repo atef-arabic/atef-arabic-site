@@ -32,7 +32,19 @@
     return origFetch(input, init);
   };
 
+  /* صورة الهيرو في المعاينة: صورة أ. محمد عاطف بدل الغلاف */
+  function swapHero(root) {
+    var imgs = root.querySelectorAll('img[src*="atef-cover-2027b"]');
+    for (var i = 0; i < imgs.length; i++) {
+      var im = imgs[i];
+      im.setAttribute('src', 'assets/hero-portrait.webp');
+      im.setAttribute('alt', 'أ. محمد عاطف — منصة العاطف');
+      im.className += ' hero-portrait';
+    }
+  }
+
   function fixSrcs(root) {
+    swapHero(root);
     var els = root.querySelectorAll('img[src^="img/"], img[src^="media/"], video[src^="media/"], source[src^="media/"], a[href^="media/"], iframe[src^="media/"]');
     for (var i = 0; i < els.length; i++) {
       var el = els[i];
