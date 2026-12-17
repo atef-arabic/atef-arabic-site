@@ -231,6 +231,13 @@ textarea#json:focus{outline:2px solid rgba(15,118,110,.35);outline-offset:0}
 .st-cell:hover{border-color:var(--brand);background:#f2fbf9}
 .st-cell svg{width:44px;height:44px}
 .st-cell span{font-size:11.5px;font-weight:700;color:#3c4a5c;text-align:center;line-height:1.3}
+
+/* ---------- حقول اللوحة البسيطة ---------- */
+.field-mini{display:flex;flex-direction:column;gap:6px}
+.field-mini .lab{font-size:13px;font-weight:800;color:var(--muted)}
+.tpl-block{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.tpl-block .lab{font-size:13px;font-weight:800;color:var(--muted)}
+.tpl-btns{display:flex;flex-wrap:wrap;gap:8px}
 /* ============================================================
    استوديو العاطف — جلد «الورق والحِبر» فوق واجهة الأداة
    (الألوان والخطوط بس؛ كل منطق الأداة زي ما هو)
@@ -290,12 +297,6 @@ input[type=range]::-moz-range-track{background:#e8dfd0}
 .sitefoot a:hover{color:var(--brand)}
 .sitefoot .lnk a{margin-inline-start:14px}
 @media (max-width:760px){.sitefoot{padding:12px 14px 14px}.sitefoot .fw{font-size:12.5px;gap:6px}}
-
-/* استوديو العاطف: صف «خط المحتوى» و«شكل الصفحة» — كل لافتة فوق القائمة بتاعتها
-   (مؤقت لحد ما المحرك يغلّف كل لافتة مع قائمتها) */
-#pane-lesson .row:has(> #bodyFontSel){flex-direction:column;align-items:stretch;gap:4px}
-#pane-lesson .row:has(> #bodyFontSel) > .lab{align-self:flex-start;margin-top:6px}
-#pane-lesson .row:has(> #bodyFontSel) > select{flex:0 0 auto;width:100%}
 
 </style>
 </head>
@@ -393,21 +394,25 @@ input[type=range]::-moz-range-track{background:#e8dfd0}
 ولو عايز سهم اكتب في أول السطر ←"></textarea>
           </div>
           <button class="btn primary big-cta" id="btnMakeVideo" type="button">اعمل الفيديو</button>
-          <div class="row" style="gap:10px;margin:6px 0 10px;flex-wrap:wrap">
-            <span class="lab" style="font-size:13px;font-weight:800;color:var(--muted)">خط المحتوى</span>
-            <select class="inp" id="bodyFontSel" style="flex:1;min-width:150px">
-              <option value="Noto Naskh Arabic">Naskh — أوضح للقراءة</option>
-              <option value="Aref Ruqaa">عارف رقعة — أقرب لخط الإيد</option>
-            </select>
-            <span class="lab" style="font-size:13px;font-weight:800;color:var(--muted)">شكل الصفحة</span>
-            <select class="inp" id="boardSel" style="flex:1;min-width:150px">
-              <option value="ruled">ورق مسطر</option>
-              <option value="paper">ورق كراسة</option>
-              <option value="grid">ورق مربعات</option>
-              <option value="graph">مخطط هندسي</option>
-              <option value="plain">سبورة بيضا</option>
-              <option value="chalk">سبورة خضرا</option>
-            </select>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:8px 0 12px">
+            <div class="field-mini">
+              <span class="lab">خط المحتوى</span>
+              <select class="inp" id="bodyFontSel" style="width:100%">
+                <option value="Noto Naskh Arabic">Naskh — أوضح للقراءة</option>
+                <option value="Aref Ruqaa">عارف رقعة — أقرب لخط الإيد</option>
+              </select>
+            </div>
+            <div class="field-mini">
+              <span class="lab">شكل الصفحة</span>
+              <select class="inp" id="boardSel" style="width:100%">
+                <option value="ruled">ورق مسطر</option>
+                <option value="paper">ورق كراسة</option>
+                <option value="grid">ورق مربعات</option>
+                <option value="graph">مخطط هندسي</option>
+                <option value="plain">سبورة بيضا</option>
+                <option value="chalk">سبورة خضرا</option>
+              </select>
+            </div>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:10px 0 14px">
             <div style="display:flex;flex-direction:column;gap:8px">
@@ -426,14 +431,16 @@ input[type=range]::-moz-range-track{background:#e8dfd0}
             <button class="btn qbtn" id="qFont" type="button">غيّر الخط</button>
             <button class="btn qbtn ghost" id="qClear" type="button">امسح السبورة</button>
           </div>
-          <div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap" id="tplRow">
-            <span class="lab" style="font-size:13px;font-weight:800;color:var(--muted);width:100%">قوالب كتابة</span>
+          <div class="tpl-block" id="tplRow">
+            <span class="lab">قوالب كتابة</span>
+            <div class="tpl-btns">
             <button class="btn small" type="button" data-tpl="lesson">عنوان درس</button>
             <button class="btn small" type="button" data-tpl="rule">قاعدة</button>
             <button class="btn small" type="button" data-tpl="example">مثال</button>
             <button class="btn small" type="button" data-tpl="irab">إعراب</button>
             <button class="btn small" type="button" data-tpl="summary">ملخص</button>
-            <button class="btn small" type="button" data-tpl="poem">بيت شعر</button>
+              <button class="btn small" type="button" data-tpl="poem">بيت شعر</button>
+            </div>
           </div>
           <div class="card soft" id="lessonSummary">لسه مفيش درس. اكتب النص فوق وبعدين اضغط «اعمل الفيديو».</div>
         </section>
