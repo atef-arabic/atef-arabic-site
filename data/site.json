@@ -1737,7 +1737,7 @@
   {
    "id": "11",
    "title": "امتحان كتاب التقييمات - الوحدة الأولى",
-   "description": "امتحان شامل على الوحدة الأولى من كتاب التقييمات للصف الثالث الإعدادي (63 سؤالًا موضوعيًا)، ومعاه نموذج إجابة، والعناصر اللي خط اليد مش واضح فيها مسجّلة كبنود محتاجة تأكيد.",
+   "description": "امتحان شامل على الوحدة الأولى من كتاب التقييمات للصف الثالث الإعدادي (121 سؤالًا)، ومعاه نموذج إجابة، وشرح سبب كل إجابة منقولًا من حل الكراسة.",
    "courseId": "2",
    "section": "booklet",
    "unit": "1",
@@ -1751,7 +1751,7 @@
       "خطأ"
      ],
      "h": "d39177d497272d0d",
-     "x": "vzm8ca0AAbwRVYvk9kQBGlfO1FEPgE0TN+z4LdAxiRiwpx8ue/TW+HxV8DAJGE4rZaxRQ3okPTKqjYwnKTn1+RmPuBb7tpqb/nluvFLBTrVREaqneQT2WTy3QbKXoGQgjGfzWkJW6QhamzIFXPdttB0zCRgpq4mOuL4n2NQ="
+     "x": "rpr3Rgiy5ywot6HCyP1Yukv8Tg+wTvftFE2RV+oWZkweAFUK9aET87/+EG/XtSdl1xzxEs+2i6XCrlEvzDtT4SQ1Igrg+k1UJMwOmvvsYnGgbstsjAobWyCoM3QM1dezwKFq2ecZ567PV5QczDAUDSIQXMWrKsnPVYh8UGT7lLT9P0qNmlL9UM0ysCbpi7SuychbfmxlDx+kMsDGNmcsVC9MqJEciM9vMFX0MNdSqrGbkiqG+qEMToaewdB+KMC5fkLQ5r8iFSs="
     },
     {
      "text": "نص الاستماع: آداب التعامل مع الوالدين\n---\nيُعد حسن الاستماع إلى الوالدين من أهم آداب التعامل معهما.",
@@ -1761,7 +1761,7 @@
       "خطأ"
      ],
      "h": "85a3e5e4090456cd",
-     "x": "cZIGX9BStr6qqizEgDaUtEDLYrPPAYXu5MI5AuyxV4bRD8T9nV0P9LM4wDhnH5NdvayHMIp8dysI0uQcazSoJmHBnySXltxLM4kJoJoXaFndKuNjhRT+Wb3BaVCU8vOr+n+ASmkjDeYMYd9RohL+lh0FCwlUmQ=="
+     "x": "6L9Ti8V499rvIJYUsM7pr+GTNhOaA6bw+mn6J6a0A9Q3Vk6BD9+0buxen7SOtlMclLxrelCuAmNpgUlPoa5ama84mp3YeP8nz2IMFXIwtxdE8hUL0UeJZBw1Pk4eojiug70DyDCshd2Vdmhv2bMlcINBU51i45ofUbvePYATfokY+QGytwVDSbK+amcwLuZ10w=="
     },
     {
      "text": "نص الاستماع: آداب التعامل مع الوالدين\n---\nما المقصود بالأسلوب الراقي في التعامل مع الوالدين؟",
@@ -1772,7 +1772,7 @@
       "تجنب الحوار معهما"
      ],
      "h": "1d3a288ddb0c2b1f",
-     "x": "Z3WsOS7OD91oL102+Yks/D8ggjTiLesnTkLsUO0M4v5Tfruscz1UzZhVosoLYJnxXDW/IQxxZdsHAWZD6xmHR9Lk2wfBRCAKJh/MNb3ivdQzoBR8gqHDTqTafBHPKWDavdkwfDTbWUL1K50U3eYe59Toj74lXJNFwlAt48oIMZBF5wRM72S8sJ8jQE7sG0wtbp0YqdStNOW3SyWaJg=="
+     "x": "+nF83T1Ur1Z433gpox1ork4eSXfdGhy3PfU+ktdgbXpqpdQ3TPY1UNpjDlvbziB1va+Z1pVxFmn6kVhmX+zkJrHzD75IUDPE4nyr8U93ckj/KRVLPPLYWBjHIHbVU+fOZZlq9gNDkFAueigdKyQU2fGAz80QVtIHqzR++jhAw/b/7YZ+fc50haZsY3xj1exulRKrTDGqEE8gwJWt6dUfFJNwP/0gEaT94j8LEtfuqeycyUg3JOm98Bhdst100kWV0oUpYbYuRdQUCfxoA8zI7nvkCSV/qL9yE7XVD9bASPiZ+r4A0i90f2hjd2f9Ve64Tr3z8ukPl2reF8LnjRWIFaIG07+dpeSWy8F71HVJOaBqB5SlQQOp2g=="
     },
     {
      "text": "نص الاستماع: آداب التعامل مع الوالدين\n---\nمن أهم آداب التعامل مع الوالدين:",
@@ -1783,7 +1783,7 @@
       "مخالفتهما عند الاختلاف"
      ],
      "h": "c3c9241838315f79",
-     "x": "9/HPz2quUb1Dc67Iy+Zjm3O/pNy2mw4/pbpKNA2rEqt0K4vd9Dte0NwfR5NKu/NtV6do407lGUzifPTZILog+Jq+Jv9TLfz9UmCfNVfZf2oB5+UmcW7+DOr+X9jiywRvZ2/42fLbNr7LxC8rIW6Sc1bJnFweT3pZXkB2ahmReh4mhdyi6NUKTCgr9G3p7I4gIreABtBdp/se"
+     "x": "yJOYc5OUPCt3ktNSlgLvuFPyuXF8rTbPKQuQ5Yj/++Wi77WlpIY10FJsQjXA6z83mtaw2bMR8/OT/Ng6hxuthfvM1VZLPY4HtNZ6pCINI+7rZcyLBvV5KR36Hnr79WMislSG4fMMvDOOvKibqgCkII0fnxW6zDrXBBMGOW/ihKZauth/FTVLuQXQYBvrliD9oEckxpWVPclt2BnxHQFfSFj+a3y5PnQtwY1sVWMCnQB3svqQHKE9Av0aHKb0h9Ayga4EQQFqaUirDkYZYcLQZvocrDvQqbBtCQ=="
     },
     {
      "text": "نص الاستماع: آداب التعامل مع الوالدين\n---\nتهدف عاطفة الوالدين تجاه أبنائهما إلى:",
@@ -1815,7 +1815,7 @@
       "خطأ"
      ],
      "h": "235e656983491830",
-     "x": "MXdzVDWw76T8XjqGYB8ycH3rAm1ygNJwJ7isrLXnKRW4/+r5+8VdHSDxjh6lIlh7Z0YjysQ/pbpY9l77RiZuuG3wxOUDq99Nl/teIbCAWebsnAqobxm5e3yMbRKLjA4Q0GPlElnGxnllMHCl9uxo5+6MXhagf09HSe0xin13"
+     "x": "JR3icRNgkFDguYxDx9H20TrNA0xkJWaJOCOnzIgT0bPfbIjGN28McQkcFfxaJ2v6ydDbms9r7ozJCEdbhWCsb3XzDjoDfBJoZz2KV5gIdTMt2KsUB5o5d4WqRM2iDGQn1SaBa0p9VsbIpeDQxbu/HCZChtJVUXC/cSaYXH1VJkll53dfxB5lWHESSNrWg0BLYwNr9mc+MOFTEABgCYi3kzdbOJ3qKhR/ZrzdOfbXIuYe6rcZadYmYirqVuMxa6tI1CJ1urnB2880B5RM0HtrI4L4CLl1Cu3uV3vE"
     },
     {
      "text": "نص الاستماع: آداب التعامل مع الوالدين\n---\nقد يختلف الآباء والأمهات في أساليب التعبير عن مشاعرهم تجاه أبنائهم.",
@@ -1825,7 +1825,7 @@
       "خطأ"
      ],
      "h": "30864c091928686f",
-     "x": "k7RCBEfqIrFLAEhJIwZKXPI01Y3sm7QMs/cIQZ7rcZUpLvf7Z/qI2MZ3KCD0I5nFjhECX/bACSA5tnZzvLSEPz4SVVYK66e/yaH15zqAztlcljQx7dJhgUDDJJDy5Nnk+InXAfyue3yBcGmMWA=="
+     "x": "a/wlPeHKFNqrpo4o4qFaL0A14FHO3GumV2gVry+10TiLPIGEFNHcKYHgBudue7uSAvB7sFq+IPfamIQgQbiHeSMmls6ChMWsbQsDSum3s7AUFIBV/ZzpnqvrHwA8E9jJcw5DbwauqumWwIBCA8Oc7fdUiw0E0/1fnhcx6trKqxJEZJTJ+oaiL7t4OxP1M6i0s8xmhpSOoulVj+FAF+jzLhPjVAbHlLmQ97ePuY4p2t6yHeizRjQXOA3l9HwW8ush3u9TpzVVoG0iTwKmYQljjZO6+UB90zHlbL+PnqU6wj4jgwQZxOuCKVLg6nVpp4VV9pQgV1UCAxiDYinSmRtzGXok5sTVCP6gX8vL/LbW9VWa6RGTIu+rzZ3Ger49+ynIqGFZgX4BR7Ez60Y0PVRp4bDOmxxEBbrqNqSbk4MaFKSJHcrjSq/gSwW2"
     },
     {
      "text": "نص الاستماع: آداب التعامل مع الوالدين\n---\nتساعد المرونة على بناء علاقة أسرية قائمة على السكينة والتفاهم.",
@@ -1835,7 +1835,7 @@
       "خطأ"
      ],
      "h": "d4d351eb1707a4ac",
-     "x": "lqn49+EcVJGIPYmq0qwXdHvM0N/ujx1Vbq2SaIJTRv8mGYqCF20k2ig30hVCP53HAzRHtI9HUbegvOlEv6ENwc7L+Iy2XSCcWf0GIsJLhoaEYvJd9d5EiDR5jLIdoRFa1dUeU85awt3CF/rr1h8f+DXq8rMxXT4="
+     "x": "C+sJVRUuwjuCJaVjPLo7547Ug7ueAW+WHmEmVjn4lDGgtHOSRgLhgE0JLxJIXztTICU9Ds6yRcSSvPBNEZBLflhsKjtdzu13VlbqTD9bXlbnlzyL0cdtkFR+KDEfI+Gb8fMkpN/boIjTpCk8jiUFqbU3utH7E15F/u1NhPNvzEasJvAfpEbEQAHRR0ZsNQyP7aJ9dE0IuUsHEDDPEijhuWUivKvyCkBiO3Ib8PDy1JGMRC0Huw=="
     },
     {
      "text": "نص الاستماع: آداب التعامل مع الوالدين\n---\nتحلّي الشباب بالتفهم والمرونة مع الوالدين يجعل المنزل:",
@@ -1846,7 +1846,7 @@
       "بعيدًا عن الحوار"
      ],
      "h": "3a0b20834b79b671",
-     "x": "e5x5IuB42VIIZsHRkWlVVw7NgjYL0Cx9B7yciGDyxFahtaHYuYn0n+EGrBDtQzslr6V7Qbjr9pYd3Madf43qJyqrE/61NRln+B3TP1xvsvHzHaIK37qxoEG350oBR1iLuqHve5TSCI/gExBb5quhtC4+NHyi7PeKDl2lDIF/wkaqxUGJI1BpiJBJSAKl"
+     "x": "ZayrsD7B6eQPkFUGTdMUt+bGGXaLwPtJgqA7YCCZ5SXMo/sPcBjarQuvVZv9w6OA7FLXG4cOualst0dhUUUSpzPFAKgUUMXzZ8RhjLcJFoBYOlUM+IjU0uDlm23nLz/WT1oJNAFYFC1TPH7itlOh2HqIISGAmWeFhij3UGzhjz6BAums2t3rO1blLzEhnG2PKqMdWae7P7jev1w3/8d57vhJ7UpeEjA1ZMARQWc="
     },
     {
      "text": "نص الاستماع: آداب التعامل مع الوالدين\n---\nأهمية تقدير خبرة الوالدين والاعتراف بفضلهما أنها:",
@@ -1868,7 +1868,7 @@
       "الطلاب المجتهدين يحققوا النجاح"
      ],
      "h": "230ec7edc3158b8a",
-     "x": "3A/C/szqX1NVti9L77yD5UNZziNsT4TmELqRJwntBcoMjEObiRH3c6eNl+mLHKvY77GyAKizkK/RYm0H9YNNBGYFrtVDvgqQpvHnwfpiOc/w6ZhoclTfeZZVlkgkGavmqBKqCrAvFuZqsgb7lW51QzCGlSjGxsn9"
+     "x": "g/chV7JmNtaAhKPC16U8tFVwTlZJ8FzNSsk+htsXP5KRdDGV/JACt88rMAy8P/GLznkIew7DHFbBB4a9O9mAov8igWrdJT7qIsz1t+qRhBgQxE3SIWq2moMLcjSJhoZP8armohGSIyaZDSk6E62kY3xFJuVG9OakHDk4t0U="
     },
     {
      "text": "مراجعة على القواعد النحوية\n---\nعند تثنية جملة (المواطن يحافظ على ممتلكات وطنه) تصبح:",
@@ -1879,7 +1879,7 @@
       "المواطنين يحافظون على ممتلكات وطنهم"
      ],
      "h": "230caaaadaac4e5a",
-     "x": "45oC6ZFhSBZ9sM2ucBnrpp0OMNnwmRFrdKvGmSD+UuuxQW2iJrTxjhtCKl7VLQ0zCxqLOXMEyY+qc/hOfDf1tQ9BGy52hfAkt3dh407izKTDc4zkYH5qi7AKYPz+JruT/Hj0Ox7KwGnICmBL8vF4E1P2lAKtTD5T50LU6bE5J62CrOhrRA=="
+     "x": "WnXjsG4v3E97aIFEbLHGpq4tuuwgB6nCBX8Pa3swOv5hmiCKbO4y7Gr4GTSVNFeejErcCm9QjTtFIk+jIusnDDroNkH9X2KCfc+CNoZcFYpklV4bN+EAAc+mM8xFyi+Et1rWZhEgiuGA/aubP8pxIWLHwRhU9S6PYzgZT567n3zednf9eOZUsQ=="
     },
     {
      "text": "مراجعة على القواعد النحوية\n---\nفي جملة (يجتهد الطالب ويحقق النجاح) الفعل المتعدي هو:",
@@ -1890,7 +1890,7 @@
       "الطالب"
      ],
      "h": "5d3bd5abd9fd98b1",
-     "x": "09In029Tpaqp3x+enfd8Ss5xFhq4GxVSRXGWpY3whl6LyWDuDONckZA+Eclxu7MhoswqbZTgEWE8Z7NwuRXjngbrb+hUUe2yLA45kh/v4xUthEez3Aqq8wH0UA8zqdAvmsGlUOL90AON/+L+WOcZBYoNEIj66OU="
+     "x": "LseW2vOhNwahlFPkbL3/KAQVvVXTe5TrQX0KkR/LTtKuSY1aXtAN9uoQw1Z/8/mVt/LRNPGSbKqep3158vL8MacFanTabk5VfZ5UCA7V9LFqYVaS6M1He8bwaHPuP0pzLgfgPAaeHth8HpeuDMm9j1QaruphMiNw2YaZc2ljSyKxa0+0JJnzkpMdkFdDUJ2upBsjKl9F7/xio8vc6bwsXeIC0HZ7tiI/BLSOZ7tSc5edyHRhjlv1nTg="
     },
     {
      "text": "مراجعة على القواعد النحوية\n---\nكلمة (المتفوقون) جمع:",
@@ -1901,7 +1901,7 @@
       "مؤنث سالم"
      ],
      "h": "5830c41626aacde8",
-     "x": "yz2vY9YwJKVwLV/Gg9jQk+mW35VOnhrUeg0NdVUh4wCExJv898wnuTuB0neq0gkGp2zXhFC28efmOTgqDAUjjwJfuw6n58DD62N8Pl1o15AtcOtKcslkJVyt/vn+vwU="
+     "x": "paCZj5oLlHxYkS63Kjwc3rNQye+5sbBhziPBTnY/4b3zgV8XByzbAmiO2QZT/MrJ4JqjXhyoM8BZBiPEnEBJQZBor9PVaaxVG6nnlG2HB03RcirgBdx2KZT+YtFWzA7TrQ=="
     },
     {
      "text": "مراجعة على القواعد النحوية\n---\nفي جملة (عاد الطلاب مخلصين) إعراب كلمة (مخلصين):",
@@ -1912,7 +1912,7 @@
       "نعت مرفوع"
      ],
      "h": "029dfd77026bdcc4",
-     "x": "Z4np9uuOZeb0J3i9aGtmy2uuy7LCUCHXTS2C8SF5ved1d5CJgbJkxOOQD74m2n/g69jyyFgJ63ovafV8gHeBdGsO8AXxlPv06ABtAntmjc7h1pOMcTr5k7uMbriP2QschPkQQIXYZ1ApPXLVZztLJJrW"
+     "x": "JqMdBAjqc81ITwzgOqJmhjwbvoPjxQP34ZESnnvsk0BgAciNwCN86Q/kw2JWE53FarbIR3niNep7LOYY901MlXG2eW8icAwQGRuTI2xV9205CqooPBn76QhmNx/JbV1DcZS/CdhqDWYsDeZ+ZNVZwZNpLIIqwP8vrkGM9QYys2pkJVvClupt5vpsv8AZzb7c4VMnRjPzUwA="
     },
     {
      "text": "مراجعة على القواعد النحوية\n---\nفي جملة (متى يجتهد الطالب يفز) إعراب (يجتهد):",
@@ -1923,7 +1923,7 @@
       "فعل مضارع مرفوع"
      ],
      "h": "cc7639a4da67966c",
-     "x": "T9YRoqMBgGIiw+eTKKbjQw6XMyokjj957wc0KfI2gd1Dp7ni+0wJmHpsryEMwDS8/3sNSL4M2isdWowTN+Gi4Na61PVsAuEyTM9EuKLe/8deEKtWrwSVYX6g+JwUQrrBM3ZZBi9dxrfE/s4LPzg="
+     "x": "b1RyMRA/hw1dMkpg8Gqgs+NUMxsDFOjJaJaVCrOFCSSwICa8LupEAeXC5MUUBRiyMC24FgVSx+H1rvUxdp0XrAo8suPXhx/GZOdPVVEoWBAZnwguOuQxcfsYJ2ihyJgmMjqVh9TmJgpwXFRRWf4HMCNMms2cZAQhOKZOIf22SxsJKXJUCvZypW7WMXd3EMl8cmUWexWtmK5b3FELYw=="
     },
     {
      "text": "الإملاء: الهمزة المتوسطة\n---\nكُتبت الهمزة في كلمة (مؤمن) على الواو لأن:",
@@ -1934,7 +1934,7 @@
       "ما قبلها ساكن"
      ],
      "h": "9b82fb04e55020bf",
-     "x": "23uvwL2w3VLF+UjzG7oAhYNSKHJIy0vlQxumpLWhH21qxVjanHKbMIn7N9+MKI4G1wdhtXcBrd26VnFYDxWzD3ctJRUvB4UpLntSZVzBokW1zJVyGmO5OW7Hhd0t6ENzqBwRyXni3qLKbNRvoBfDxaU="
+     "x": "cdMnVIs03HB6WJU/hw4PqtZBvnpAqm6Ot8PfpJDYmbTiAexfJSaQFYzNh0uSNjU9ev55tQj0UtPgKCtGb2IkzycODns/PBsA/Dh2KM61Figut8Mt6H/lBs7Oa17M7/fikt6NNCRbPX8+XoxUbujlwo1B0kFhmK1zzs7gDg1LOwiQUKS8AXV2gGTrzt2c1yQ+N/rAxBaneX+C967CqE7t/2knxOif41Y7QhBHTdu0dirR"
     },
     {
      "text": "القراءة: نص (أغلى من الذهب)\n---\nمرادف كلمة (تتجلى):",
@@ -1945,7 +1945,7 @@
       "تضعف"
      ],
      "h": "60423fef3eb0e674",
-     "x": "7W7tF6QTDutGL9NYwfLYlt7hShiZYonrjhln+SG7aHBbzdMdPbFLQokz1UczoCLHoxFGVt8qNKWllS4RKvxKXQ=="
+     "x": "zy4gWhHDv3oSEmBJBCF3WJJJMzEg2aoqE4NJ2ZlfL8hCDcPsy6ybHeutyYTjgFNW2H/ST9OAQZ+qbIBX8MNNaQAbUUOx7WV/16Hmu//Jbrf/pdbgYbi31Do="
     },
     {
      "text": "القراءة: نص (أغلى من الذهب)\n---\nمضاد كلمة (الرحمة):",
@@ -1956,7 +1956,7 @@
       "الحنان"
      ],
      "h": "4a792b5aa3b00053",
-     "x": "9J3orBI6d23fulfuQdducdlbLAL/TuewIcHetCut4ccZ3PmnVvkf6jKp9bFB9e/e4egqQiQji+Zy+NzvSyXZ"
+     "x": "sJbZb69b479388J8T2EYjGDFhaEsXQP7RYSH8WmHqMcDFzM7ejcgVhSQBiRV8zFwuT59CQEFmI3I81Xmz3JDEPPpGIDtaS7t0F70WLauDKaYKg=="
     },
     {
      "text": "القراءة: نص (أغلى من الذهب)\n---\nالنجاح القائم على استغلال الآخرين نجاح حقيقي.",
@@ -1966,7 +1966,7 @@
       "خطأ"
      ],
      "h": "d421221e1544ed58",
-     "x": "Wc1Xoih8sZ9h94SHsUT5MaAWz00+baioGb6DqacE1kZkqOlQoxwA3ZuD6xdKdCF4L9FePdtEGZHDiBREBb6uKhrizdvCn0XLVNINCszHsAnOe8fFRm/LjiNzuEqAMw82rSUJE9AqbQPsVgr4V8jeenul09NW2izJaA6HB4isLnkP5UzyRLP2lCs4/ZhUki3EO5XpAZBUUtjDtVC30whK8CzazQVlA0p1QBLWLUChtZoqT8I="
+     "x": "rk6nv6vPZYjkEXofSeZiRiFeEinOumrc//e++U1Db4ETn6mxSzZzbayodUnhOcTXMb6mQQtyAG38HowysRNeZd91fiPrdQMu96JADqR6PSqNOgXSKNiglsGCfGiYLgxj+/LQZAyUAU6Oz4tW0gOJ4FM1CLDhbsBgQrtec6u45IZzTcIR+/4CpfeTkrgRY0iJim0I3D1/uAlZ6y1NZO3UQ7nsiOH6zwOWXJHEuS37ECZzNOV5sH7yNodajyqgjzYHLI7zVnwdIhbiwAEllQ9+HkLv0Pw="
     },
     {
      "text": "القراءة: نص (أغلى من الذهب)\n---\nتسهم القيم الأخلاقية في بناء شخصية الشباب على النزاهة.",
@@ -1976,7 +1976,7 @@
       "خطأ"
      ],
      "h": "85e1d4c1f22f4a00",
-     "x": "celCKCPEYE3L+QeRVuGLOCEWZkO3Y21yXKcxkQTDJOk/LPEq5RyIMQPYZJt7c9dKDjY/5A0wvlckgm3CLFPextY55XlTkgBCPgNkoVz6+Bfiwf1fgRinyAfsC/M84g7CfAFWbzudX4cEYQatXhHLM5v0ZwXntx1bQDgTiNVKhkZahu8GEVl5jw=="
+     "x": "uyY5PRo3RkVRXae/Ic6LgIuo8GAY5AnL0QOc1kKn3jPTcg+B/h98EeK7mIqJ0e62DlYab2U36owlY1w0mSFA6ZWxFDaLW0IV/MTrsHt8VjZmkDs93QtM98d4z3xoLTZukEJmjObe7V4jrXpWQLH7phj+ellpK71Fs7Fp9wYWBlJtJZ7Sry+ot5VMmpB2UOlprO3GJW+tAYn42yBRCiDYZzRBYil/7ZoSS6rmLrogJBqQjOk+uw9nSiMjP6DVobM0QP1M5loeDsU3QQ=="
     },
     {
      "text": "القراءة: نص (أغلى من الذهب)\n---\nالهدف الأسمى من الرياضة هو تحقيق الفوز فقط.",
@@ -1986,7 +1986,7 @@
       "خطأ"
      ],
      "h": "b848efbd48bb0571",
-     "x": "BAydvapbYrDOqGlQ8B+Kb1BomyrY52R/m+lfT6X8BsbhP1Q1pqRFeR68bNP0nSC6tFGpOlZqHyOdhi12K93FsNxccGPcetUn8o/0QYQCWsu52PwHSUa+LuxHELasSJbTes9ddEYrXAULmU/hgPheitxgx3nL5Z0GXKkZlhqqNDcDwLeYx+/YXRwGZ3sSIfP73bCbNKSespWW"
+     "x": "ki1jwNSsHIMd+v58+KdqwSJkN2bYKRApndye4aiV0DjsmT7WNcs5db/JlvmL3WKDXesNRXglbmqKoHEAXNb9zULy9liN+9Ej5zYDnoc1H1lMvhnkAziGTe+yowkqwYrWZVPqnGvKQBmD4bXf6fhIzmm+ppMCyMKDbAmlxQNmY7ptKtmmk/F9holNc95YcnO1vrBIr/IstkdSp45OTLZ8ffMlqcpeUrcXZDa6weF8bA6EdnypcP7WEI3i5dgps4w/ynjGCcwb4NW2fV+KgRjOttFxo2Io8yE87T29Ts3vNY7tuwYVjaDIh6Ab"
     },
     {
      "text": "القراءة: نص (أغلى من الذهب)\n---\nتؤكد سيرة محمد رشوان أن الأخلاق تبقى أكثر بريقًا من الذهب مع مرور الزمن.",
@@ -1996,7 +1996,7 @@
       "خطأ"
      ],
      "h": "59deaa40f8b34136",
-     "x": "06KnBD096tr/BalcsLwAFAzzKmWXdHs8bC6jhBz9IKNhTjYXKWVWZwJQT+YVK6jJS99stqNhEK9erOTW8GEvtuQYpap9THTkdO8Sn1DSBNpfqde8328fld0MOYiPuaM/hWILp7NuK2d6NtfNW7/U618S6z18qXyh2I75V7jFOouwbhifZ79wA+wN"
+     "x": "ZIucS4J426w+XDX4sKvDNBGSqA/oBmAac3gEIifFKxFxdRvNQG+lodKDvGiYd9T/GkCurwdHmXY0F5rqqM/gxX3FSgVg9xoSaW4LMkeo9eBJuzISKJB+0IovROnQAhPN/I02SPhh31Ycu9HNJvCB7CqQzWg7C4znmME2PGYTfkuvCws="
     },
     {
      "text": "القراءة: نص (الصداقة)\n---\nالصديق الوفي يحفظ أسرار صديقه ويخلص له.",
@@ -2006,7 +2006,7 @@
       "خطأ"
      ],
      "h": "46040b131e6ff1b8",
-     "x": "DKuC5nnEEbpKFxvRNtjODIBreZOgcaxab9lw3OYWZPVJvSNrQZvKXRatQT7B43CFJcu1u11nJg4RDZMFZ8nnzCII5WgIGyCNA74KQgg1h1N9n7nX+rJmXAbos/SG8EWdfxEYqp4wKnLHUfc5ymTVYULR2RGNM2Yil0/VcxY="
+     "x": "QRhhMwPJNR7/lMLBOSqZqMc3q5CJGD6tq4Pl1SlJ1j982ypDdzRcog4SJJC0l5KLtq9WOplAO5vzWqqIlkDch658d8lzI3xncDyrbNLgEUnNupK/Qaui6yNeS31mAvXSkXaQ+FAXMf7+X+tNS850puLlFLJGO7f2+/6mg9TuYMERZ7KLlGnaDC1yiwgIwCa+IYdTLWXd3veAkul6rAe2l6v3Ibhko7+N5bDxPPvN6YFEruM5"
     },
     {
      "text": "القراءة: نص (الصداقة)\n---\nالإنسان الحكيم لا يحتاج إلى استشارة الآخرين.",
@@ -2016,7 +2016,7 @@
       "خطأ"
      ],
      "h": "c11675e2cf19b63d",
-     "x": "KCuLf1RGnPO9gRXYHPha865BRpuV78/d11t+k3vHtjeqJj7Y+JF+DGRBSzgIkcdOFk68voNG/U/5JwbrydbsHoMROn2qy1i7efrCuRzdrSlQccGk6FI1/2Rfz6dtGQ0+vvW7M7sZlSQTwCyppNaVNEFMbZOuvgtZRjd62a79QUg5ouqSTXCn7EELYsUh+fSc2uXFYRL9papffNh8vw=="
+     "x": "6spBpiwMCPlp60QIQEBNYQ6pswEyhyhCPm0r9oeoV3w/Vrmw55ZVToHHBqg+FIE36uudaaZy6mu431cAo0mRPH4igRi3S8qR0V0Ag74pIewHfILbyhAFuv1K7AQ0oGOh3NoBK2xHp+EO0iJxSHDDZc7M2m8ThVz7+8ZWB1ggaA0nXo4xdmjQItJCrETs+4+dN1JcNxVtzcCYlpGxv1Io7DPeuJQcSHT6Md7GRl47FGocNYtIPQUTUfuEt8sTD6qeSrNa5Wc59+DlOZiP6MXKvxJ7jCn4k4MDMQzLGX9m1yS27Gk/dUt9d9tf0229zoo2/opnMV/b9BfgjYv8ITNWpZzoAQ=="
     },
     {
      "text": "القراءة: نص (الصداقة)\n---\nالنصيحة الصادقة من حقوق الصداقة.",
@@ -2026,7 +2026,7 @@
       "خطأ"
      ],
      "h": "ce1972cb1b65811a",
-     "x": "yw0qSUQ0urOLW8snaMRSwFr4iFtxq8vAy4Axb21lMHZ4+6OxvkI1ksXlB8RiNEqQimRPXnNZ1kPDVq8MRaYCnNCfp39XGvqk65icoQEHh/68UXummeEQ2A+IVk+4XCXBATsEh7qqr0hXP8eQgY/AfDvZOew="
+     "x": "ymkNJYllwiTQ57PRcHqr30GFaQ4fdk8nQXQVZUA4PjwjtpJYwsE+l/JtrzzvVbzgF+WxqAVBYf6QUvBNLquscE2zGW1HnfrwE91/HZw6uORKi3ZpxtZUWYd/aLN4O/G/OO4lwyCiIoFxUK4jEW4uAK/VmE2zpTc03/fKbYD89qT+7zYIxqr/i8T5lDQo8JhYgtXbza/LUP45hfMqzw=="
     },
     {
      "text": "القراءة: نص (الصداقة)\n---\nدعا الكاتب إلى اختيار الأصدقاء الذين يتصفون بالإخلاص.",
@@ -2036,7 +2036,7 @@
       "خطأ"
      ],
      "h": "d6a125e937bae8df",
-     "x": "JFjDIozWHLYCMtYDoOyNrgmN1RwkCN+xlI7Sz3rIha+8/dT3dHfQYpCO1jfWhOCDd2Tl/xxKi9DhiEK216ZqVnz/DDQJu3Vb3yRPjV8edPGULhSrnaqPiab+LiEYPUQef70KS7TG4gO4IS3Rq6z/97eqN/USAg=="
+     "x": "Ll8ldEe0H2hevmb7y30ithloYxQ3Qp1qXnMSPlfoUzBE47r/AK3e/jrKzRDCFrP8dgBIfSfMVGbG76ADSW9WOTZwcmMQkGWAIAYC9LCYxkgoyFX0oa4hyxPURLgh+3ew36ElwPF90sakVekSnUF5Qyp5j+/qQPou7WwRSGHcMkdOG6XWBCDXG8Dw/bk1pmvcE7/Oyx97u7byCN1PJKcMy9PNOMioMwrGtInCSFzMMPra9JnOKFTueapU2lyzBNQoD0n1LB2posXhc1OnXf82O90iFuPBtmzUFC/2c0T6DwSRRunKOnXdNGk7WGs="
     },
     {
      "text": "القراءة: نص (الصداقة)\n---\nمضاد كلمة (الإخلاص) كما ورد في نص (الصداقة):",
@@ -2047,18 +2047,18 @@
       "الجفاء"
      ],
      "h": "ac275b545d85e7ba",
-     "x": "ZzRdUyfE4DfQ9gTzwCtPHOoaKCaUDGtj2KiMXvIMC4UD5GGwyIwdX2Q7Zgj1Rhm9flPIxQiNP8z4KdXDiJid"
+     "x": "rbz59YABfhnktNkHJysfBALNlhr3jkAJvOQJ3drrMD6G7Qcw6yxYT8yKRr5RQ9JTqedo6Aurtl8jsIU6mCckb2euZMlBp9Pw3+kGtFD0eid1FFf50w8P4iTrAk1wCqatd4ys"
     },
     {
-     "text": "القراءة: نص (الصداقة)\n---\nمفرد كلمة (خلصائصه) كما ورد في نص (الصداقة):",
+     "text": "القراءة: نص (الصداقة)\n---\nمفرد كلمة (خلصائه) كما ورد في نص (الصداقة):",
      "type": "mcq",
      "options": [
-      "خليصة",
+      "خليصه",
       "خاصة",
       "خلوص"
      ],
-     "h": "23db0acc33cba348",
-     "x": "/lUkkDyC8P3CaWUFFgNCqwm1hHdiCNwZAx/6RcdPbBtnsseGUX/9mgWzGoJ45Nqw0gQHUJXie0rzamDCq9M="
+     "h": "35f2ac763af5bb99",
+     "x": "m2Ndsdv9VSU9UZDnyqGDFmv2xOt5T4CsRI/tVOdDKCuP1q0xxCerki83VkJEn41sFpiUW5SJhwnAM+dm32G+TIpRDvl/ZxgAQV9692GefNU="
     },
     {
      "text": "الإملاء: الألف اللينة\n---\nأصل الألف اللينة في الفعل (سعى) ياء.",
@@ -2068,7 +2068,7 @@
       "خطأ"
      ],
      "h": "b5a0e389e8c5d8c0",
-     "x": "ONoL+Suf7dmUxZiwlpYQO/QVNFHoGgMtTjXFzNjh2mE/ze1wg+FhamM2XVqGuV2ulfspk7wtOfbcpAAXkoXmsqvmr80/p7abslDHHonqwO4RSuAXJ3bGLGw0/jlKfuD7kHn2CZFdGueldTbh8d3+"
+     "x": "ZeIorIwgeweToZJUjNA4At/NWMirymFMPmvzxLaN1qRCyLo0lTSb1162trb5l2kKbT4Ich1ybca2xbnmXjm7eG8uTLlOh8LvhykVpY6E9Hi0Ol9nvTy/7ljgPxtd0bwmVgLQHQF9Nmht9SkpAbBx5uBKkO/bmHGryu8hLims0Hmsgbz8/9OejGIvE/2kYwPaEgsz4dyA1D+9QoR5hSFTGiUdI3p1ZlVG"
     },
     {
      "text": "الإملاء: الألف اللينة\n---\nأصل الألف اللينة في الاسم (فتى) ياء.",
@@ -2078,7 +2078,7 @@
       "خطأ"
      ],
      "h": "dbb328e6437b9598",
-     "x": "EqV7iwpLnSwU1WJTMMftI+y7gYLqWDJdFRKeUrQ71ss5CPBtGC6ntx1Joj3bQ8qze4OGT6egyWGmACwkNRXXmx8qVGUxD34R8UO81yL7/RQQM5B5PTQW1z+TmWUZcOn1xvo="
+     "x": "d2uzGyiWPPZSI9MfyUIcgTBD12QCTyOv+6VcuzrEhr1de0YgnsatLwA6bIkYVeelAbrOKlo2rzcjEPOjCrTU2gLxKMd5p+0JAwf2HEsMT7zreFkRRy06Lj5Jfs2va1nNt/lOJHUCQ43qGYC0Mx8XOBGS8wlBukoLUwodVVrbPXGO7aAi8b3O/ig0O/Y="
     },
     {
      "text": "القراءة: نص (الصداقة)\n---\nالصديق الوفي يساند صديقه وقت الشدة.",
@@ -2088,7 +2088,7 @@
       "خطأ"
      ],
      "h": "115c6d5fd69f5cce",
-     "x": "ri8pctFgFl+4NMfRg8LjJ6LVu5IxFiO2DhR0cUj8CS5gi+NO402xbSHnIp5HjRpMdHaPz9JfJNQlut7X0+F0jSZgZaXzDL6dCqt37R0YEl1mWOw78l63I42ai3abaThx5ZxyyJ5u87XnE9wdqDE="
+     "x": "//R9sILwJTXDpJwkHNQ5lOSM2hLIFr7Vw1vS6NGM+eA9CQ7Ebx6Ox0p1I5l7AQkRonKpT1PZ8dLWL5BD6/KgyaCKEDfiJwjd9Mmy1AESspdgxoNATCinprZfsggsTCTlvlhF0kpmf43F4z/N2rlHZBP1Vf3BW6tgjyOcm2VSP9511xgUK2wS77JUMoPa1TnNN2h8"
     },
     {
      "text": "القراءة: نص (الصداقة)\n---\nيقتصر دور الصديق على تقديم النصيحة فقط.",
@@ -2098,7 +2098,7 @@
       "خطأ"
      ],
      "h": "7c5d5277f13bbcb3",
-     "x": "3vvHCu9moLIxFx05Zq1GqV4v4ZFUG9vSXQnseJVEu7Q3S384V3x6h9NCVxQPerAX6/GDtT2rW0k6QKctmTpFuaWpCmauGpUvwLa5hKv485mKGP0FYr0hGdtiALrbjwBpoQwOZIUNYgSJmPq8JD1lpMSz43gTrg=="
+     "x": "YULzb0Yh0Cnz6eA/RkX89i0idWEWIqwlSpIXr0iuG6luLbFl3yYcFP5IKbHuTEByuRs+BOR+dQtQj9itWGSjWyHRUBp9xQeHc30Rp0wYlLO8flrUwd+h1hZkwk+UoQU8eXugxtxVMlQH2dlZHOfuWOs9YElnDRls/X1FXz0OEKPMsiuYjQ5uAsK+pWavztAZzrH/EN7hmf0gsQ7VDwfL2mNYxbQf98LblNDt7l4RZZll6mc4cgHfIDnsDKVkSW5dVOrYwOqy"
     },
     {
      "text": "القراءة: نص (الصداقة)\n---\nحفظ الغيبة من صفات الصديق المخلص.",
@@ -2108,7 +2108,7 @@
       "خطأ"
      ],
      "h": "3680b408d6a34470",
-     "x": "xmprVv4rx9PKJgrHHSc1Kt6nuPlcGjG1X9coc3r8KNYfykMjAQtjevxmPd+pzVi0sSVXZuPKOtKVnTrjZf1QJ+sF0KkenTHgJkuBWHSJl5/rrE7/VIB0tw=="
+     "x": "HwmpnjSB0Ps1wq/vJohSJRxqbPYVPFeUJt7meVSVtLEIFahsnOy6DgPqx781JHNWyz8wp/wA8kSLQo9I4SF6ro6nXKE2P5g5LQpeOcq8Kl2HBFz+nXtCjVs+bGlXV2GCht61pFkW5N/61r7aiTxfGPl0RgrmfbhpveiEKsAf5KgUKne8wbNdNryCG0w3xqtCaCG5T10GrE0="
     },
     {
      "text": "القراءة: نص (الصداقة)\n---\nالوفاء يظهر في أوقات الرخاء فقط.",
@@ -2118,7 +2118,7 @@
       "خطأ"
      ],
      "h": "8d11436830354943",
-     "x": "Jja7z8vGJB2wZZiYNOobbD45LBu5+ffFI2O02Um+8of866osRTsoJyovtELi+J/dEu64oc7mvC202v/vL29VqFE0u+zIrykdavDZOIlllReF2f4dTc28FbojlZX8cmQVHaxJllm67e82g6ND"
+     "x": "bibzvy+J5DJSHzKZLO0kj3yA6CpYYe2zD7eahFgQUBlDOYc2+wSrTvATgTuaXUGXusDZThPiX2nEFNgNaxElFsFrchfDgv5ERb4GdrGKxfZJXdVEcU3YmFQdyWVUW+dKyOT83W5zu8AXeBXYBbtnXHuYxCo8D0BMFkitKHptz6gYhYQ="
     },
     {
      "text": "القراءة: نص (الصداقة)\n---\nالفكرة الرئيسة في نص (الصداقة) هي:",
@@ -2129,7 +2129,7 @@
       "فضل الوالدين على الأبناء"
      ],
      "h": "4681d35861168f31",
-     "x": "c2YUnSf0gcH5CsjjNsMOP5THMUTW2uLqF8t1IJnO6pgJkENL2IUYJ62QiJz9ZGMwes3S8K78zbEtwveHMU+eGi6jrUaixpoYiI8ndhkeb085uOE4zIvvPtlBhJAKNd1g01MJa2w5FGM8vD8l9A=="
+     "x": "ReXRBV7L0Ti+aEHsuq0MDyYsjIFpb5cGymG2tBf0uIOKJ8KhMsAwEOMzlwL1RCpFSKY8stKcvbXp8IzS4B9qkg9BrI9Om9Mwe80/JrSvvZgyToffux/jrgCzkJUy3xp45TtWxIvuXeAFt0MGrz8J9w0FLvdaEBVHsgOBK0E+SQ=="
     },
     {
      "text": "القواعد: اسم المفعول\n---\nالكتاب ......... بعناية. (الفعل: حفظ)",
@@ -2140,7 +2140,7 @@
       "محافظ"
      ],
      "h": "afe44b5327862b18",
-     "x": "hETZU6+VWFmqbCoKwVckzjL5Ud1PoybJcJk9LFbI1vv2oC3+gascdQma2rlFQv8UU1ctypTbkgeJdrhFxlcmG0+CmokdeQeKjwg="
+     "x": "5dqU32Y6Bwn+/mcJN6EDHFVUBcawDR/jyOvS0q7Opw73KaDcMqj+1Fc4V8+18+3R64T0WR7WHinQa63/1nlDBtlSv63zudrvWQWF/Xik8Q1IOB7ZOuCxEpqlv4ANKROFAIXKja29RB5U5xY+qx54Onpqery7pCKaCRChHp2qEJwyWispYbXix1+0tT63HSM7mgtXbpY7estrDiwxHv8UXLDSOUgWTD5D"
     },
     {
      "text": "القواعد: اسم المفعول\n---\nالمشروع ......... في موعده. (الفعل: أنجز)",
@@ -2151,7 +2151,7 @@
       "إنجاز"
      ],
      "h": "c4a21cd857a1fd7a",
-     "x": "eo9CXmwZ07KeF29eDIgM6DRf38JjhdHu+EpMi3bE4A7HS0XMYW2RJ9yAz/NMePaZdMoXUMtlmQtQBklBWy2eNnXKE5hmROVgQmhRyQ81"
+     "x": "yol4p+RTPboZdfnuyDCe9gYkFPncB1JO8Odr7r+OI2PhcVfHKpyBLqZ9ONnJwdBuBEUSYkKCe7rA1HaJRH8Fm5dZNsyRXsod96HD6HkXsZZS2B4K4gF0UY3dthIwDdIVf/SkPBMhHsKoLTjUTtEqPK/bV7zvWyN/IUuWliIbae64nAZtsojJKKpj1gpO0QHRv4GjUVBjaczIThFclLspA0uzY60Wb8uXvZFy32tgddriPfhmiIK1UTXIP1BQVdy7wcRD3WcdxJoc"
     },
     {
      "text": "القواعد: اسم المفعول\n---\nالرسالة ......... إلى المدير. (الفعل: أرسل)",
@@ -2162,7 +2162,7 @@
       "مراسِلة"
      ],
      "h": "7d34809d250c20d3",
-     "x": "OdmuCd0eIW/3FxuMAIpDecNKh9D7TjLybzLajbqiATQszWdImfD+2tex9yR0GY0qFmTy3r7+DG9Pz7gExCsvvOrbSbGccj9qHcIAQC/q"
+     "x": "oDu7TGp/CNfL3aI2GXs5K8FWGtDAgtkByme4dslsxLhDAqXUyw0nnUg8aVjvqoi+uKK/9yAS1Qpvi8QIs4O+kraui6Ir2T8RYpBrYsyNUKvOsqAaxNlsHA9YX+uTMyPfk4rTHwlEylHOFYuhE6BrKLNLgqTHBnvR1/fds7hnT617kCpSJYzFM5Q="
     },
     {
      "text": "القواعد: اسم المفعول\n---\nالحق ......... بين الناس. (الفعل: عرف)",
@@ -2173,7 +2173,7 @@
       "معرفة"
      ],
      "h": "4fbbaf2cca853106",
-     "x": "q4qTvT1DojH8fz1wT2jyie1vR6PYbuU2szZCFluSWKcv/Z6fE836cMhvCMVmHJ9iIXOg4BiMIvSwCNav08/vshsprBi3sB+gX1I="
+     "x": "dM0WH8aOV/Ujgef8TEPUs4STDIyrKE4n8RuplIw+FcN6r8Mhl2MLq1JaJAR8tR4hv4/alsl7syluUev1bhkguVowgMbqrjJZ/iZeakd5CLZNNyhPpfndP/Sp4YS+6ejM99/jJkcgiAnWMPV3pNpdlc+T526e1EID38GF6wGYhMVt7nqP"
     },
     {
      "text": "القواعد: اسم المفعول\n---\nفي جملة (الطالب المكرَم محبوب بين زملائه) اسم المفعول المشتق من فعل ثلاثي هو:",
@@ -2184,7 +2184,7 @@
       "الطالب"
      ],
      "h": "1b7a7b7175d939e5",
-     "x": "fUcuCg1hP+DUH1+6OYt5p7Dm+aorq1O6o8zicVdZg+oAI/Jqmzhgctknbw9qWpeBXJ6sAqRodZmGEMFl8FNuRFLBvw8uYSVm+lnAyFebZaA="
+     "x": "autANbQovwHarhMdCexqHjFAZe94+vdUDhIR7AJQVKBYf20cFspjEwL79gMjxd5sgOONOppSq+RMSBktwPLsEd0SCv5mT9Rsyxp2sl81RtI27xXV4hxH6yqUgHOEixNv6OR2+RF8LV5iqRV+DSotfWSqV9eA8uoJRTPcXzSImtPmK4ogZ15G8kBgdxv2NcU03xh/FrIuYBfzXpLCzMFKnp5hCQbenbDopYPFFS8="
     },
     {
      "text": "القواعد: اسم المفعول\n---\nفي جملة (العمل المتقَن أساس النجاح) اسم المفعول المشتق من فعل غير ثلاثي هو:",
@@ -2195,7 +2195,7 @@
       "العمل"
      ],
      "h": "921f8629bd8fd63d",
-     "x": "HXPBWmAxUXptET6i8LpapUCJEY6v6rRFE0unnHMhXcuh89TSyX9SEMl7dE1BJQT3rqqH8wpVhJMYKQ9NRlY90h7UsxydF1OZ1R3m+tsH/+cSTsAgS/T48xiqCw=="
+     "x": "M1eHpWfTN3oEH/C3pLrXqr5GzFPKLypmte3qbr9KlIN3nSf0u5Ai2G2K20yMV73MMpYnSNFrreZKvCvqQcaDh0HUWfsVl3wecZkweYkXBmETe8tVEVyBPG8JDotlrZmW2nnJvxTY6qpT+4yZ3vFet2sF3NpLuA=="
     },
     {
      "text": "القواعد: اسم المفعول\n---\nفي جملة (المدرسة المحاطة بالأشجار جميلة) اسم المفعول المشتق من فعل غير ثلاثي هو:",
@@ -2206,7 +2206,7 @@
       "الأشجار"
      ],
      "h": "56044d37950c2860",
-     "x": "QldE7k6D54AEVI+o94tbRf+6pPzUSo9oNFEraHuyBgQ2yGL/4MZZnK5D9rI7amLZC3+5qt55q8iN80mlN3gB+EPHVSe4qv9/tIfY6cq465g11gIGAQqtFd2oxg=="
+     "x": "t0/L3rhaSDf85t6/PkPz3Scp+ZFzheqMsIcQm3WToo4t535dZ7aQqrirxr3X2nND6NRvUtuv4eE54IYdt0gECRb+uz7H3mtWSxp+7DdsGuOEMoh0XktVv6asveueSpG9XDpbvuqq6aO/l5YINUFIhIaL7R4="
     },
     {
      "text": "النص الشعري: تحية للشباب\n---\nيرى الشاعر أن الشباب أصحاب مآثر عظيمة تستحق التقدير.",
@@ -2216,7 +2216,7 @@
       "خطأ"
      ],
      "h": "4cabaabf153ea4ac",
-     "x": "0yFoBpAm7wmgaeTowBtQ0mtcsKmdCPA8VvBYrP0ujBi5HrjOFrZe7CR0tzzsz2rig0QVjuWCi03Ug5aSCxJstiI1YLZscCpL8tn+LofOLxQHCVyzJTT6ICX2LA=="
+     "x": "02H3bzvw2RhnV6I9PpI2lYPTX51IcNlwvIOgGpmxfBpo1EF2jI59gKhEvhVrWZQGHdeP06ZO6wdYt6x9zxpmFfcocEr9TNY3fh2t9jjevbPZnzsz4ZsebzYTr/4RRaZRmTQbKado9treEajnDSLMUJsWLWjLG5WtkdMx68rDlgGIKFJG5ud+Gsn5tEERajAE4T5c1fVGkWEcwg=="
     },
     {
      "text": "النص الشعري: تحية للشباب\n---\nيرى الشاعر أن الشباب في حاجة إلى كثرة المديح والثناء.",
@@ -2226,7 +2226,7 @@
       "خطأ"
      ],
      "h": "ab8cdddc40decda0",
-     "x": "kbHKeLlH39uV3Mr6Mq2aT/Y0mz6ET6qh6cJJn0AVlE4C++qxdu7bLMiGptn32XrD1CcnYlPgy56eVdd0+TBMbGlbo5XBMtBDKezod2VTEVC+kPwRZLVQDw4O1oYRtrWB7Te76r33VN8="
+     "x": "S2nMTkcFqz7xg02dmYT4qYG66RcCpiY988b+rfewfFSx3lifsqgVTXpkt8NYfcBvYuJkcSPnpj0jBhsUHykYVQXCHYjr0RCOnN/Ztg4lIMJ2khfbANIqhc43tqTtCSq/Yt4dW+evYepq/Zr37KcMcBU+6M8OGuyi08+Vz9e5ibeSoaDqkuJWr0N88dqTpLXjBkxUHkzWzm/zugop1DXOEyjKhTezwvsvzjbkfNeRLn7vsn4wrnhoq+LGYCXWmg=="
     },
     {
      "text": "النص الشعري: تحية للشباب\n---\nتدعو الأبيات إلى تقدير الشباب والاعتزاز بجهودهم.",
@@ -2236,7 +2236,7 @@
       "خطأ"
      ],
      "h": "b88aae5e9c45a445",
-     "x": "4KrTreTZHoHa6GF/1otatuTE/CKZnjdWTn6gQaorByMP5b1RXeHUtIcE/+xN5jdL09ThcaoWCAX6t4WO5ejV/3yHhMtnJyrUKmpy711UPem8YvBVgciejB8tvi+Y"
+     "x": "0e/RKCmTEmR3V8S5bbOFS12dQ5I5n/V0+U9A39T1MviyOWR/QcdPLzkp90yuZYFbvi/fSys0nA3w/Vsbq2o9u9CZBOZtnnjBwgfIgOgC3uDpgdtvrjOov+QqcMb0F0aPWm/NuwTrJITpWCzPDOrsoUTdr9JJAidCUNfOZJfwYifxW49g2ETKVvM2da9UV9nr5w=="
     },
     {
      "text": "النص الشعري: تحية للشباب\n---\nمرادف كلمة (مآثر) كما وردت في النص:",
@@ -2247,7 +2247,7 @@
       "أمجاد"
      ],
      "h": "c64711a269059d2c",
-     "x": "SbbfqlYw+5k1MeUfABY+Wx1XKtIlLhUUgWzgCsbwGL8GClsI+TMh33XnGsnTw+6+Fbv7WC7TVU7+bp+hGSEwyF4wjtuxFnCoDTo="
+     "x": "xnY8Hxi6oQY5bvGmANzQ0Bj6RCHrPKDAuL3kZ5h5tYtImzUcbS5mllxBpizLcxyL0L7+jIjS1V1G04DjIph6oLMhTKPu78Gs7Yif/JQo3yb1MRA5weqd9mrMOR8cGZ/Z0yr+yvnk92FqWgYFfCx7v34dGQLXWvOucrQPrqJOZZJ19Fxs7DY8cFawQ7ELEwg="
     },
     {
      "text": "النص الشعري: تحية للشباب\n---\nمفرد كلمة (هامات) كما وردت في النص:",
@@ -2258,7 +2258,7 @@
       "همة"
      ],
      "h": "da4a978850b0243f",
-     "x": "exTOkBZ/jaKH/WNu7ShXWaUAPTIiyoZ8+TbU+QxIu2vU7XD4Uk4hODiarVpYfFzyUcl+Pm4ZH6X8c7F7AuM="
+     "x": "bt+SCBAHinn0f56vJV/v1jXKqSeC1isGEbdxsoa7BV0sOgLxHxyMeFUeydvSntz0yxGgGP/4vDQBGVmCoM001iZKyqLMfQz2dTuCObR3PQS3/W3ocwbVcUirwfvMFM1tXB7Vd6mU9kypJeitmsZ31EBVi4LYyGV64A=="
     },
     {
      "text": "النص الشعري: تحية للشباب\n---\nيمدح الشاعر الشباب لأنهم خدموا أوطانهم بإخلاص دون منّ أو تفاخر.",
@@ -2268,7 +2268,7 @@
       "خطأ"
      ],
      "h": "ca900cd852aeb14b",
-     "x": "1exewtVrHt/SDmCLDlaSdAgij4fpGGEUOqb0PZUxyf857Vq14cJEHsbrnBhya2+iPRmPxujjvIREIA5BOEib5Zau4GzXautIr36zT7QreQwTkyEzYRkp6QDunEYEdGx/"
+     "x": "yVeyxyS/EeHRZB6HKs0V6IvpDlyYWPjsc/8DQ6csn9AyIOmWAuVfLBeYGgI0kaDgKon6TrDEbDdei/IB0cY4F8aE6Y8ucOJRlkwTaR6DjN4ul8JBdJJ9yUiPicFUX99b8mWhHme4npIrMnLsc27VT85CO7IQGL4lvh6hYYubobz8viVR2s3T19+8zFS5"
     },
     {
      "text": "النص الشعري: تحية للشباب\n---\nيرى الشاعر أن الشباب غير قادرين على تحمل مسؤولية المستقبل.",
@@ -2278,7 +2278,7 @@
       "خطأ"
      ],
      "h": "e37c2ada1d89afea",
-     "x": "grF2UrajxRqE3CSycTHt25GajJNVTdySlDygkY0714y5dPwZfKbo/x+QhjazCBI6eph1v1CQQos2lTkAksRxacl9Y1wDp0QbVSMOBoQpkj9Mfw0ACsgSQTF27CcSTvpF9KtYR241Xti+upI+bmY="
+     "x": "UFCc5F69UFslCOS4VkqQmXV+tfpVs/oTYv87H/C87t9nDwWGYh3yJUjgmdHfL8KlYdlpsElpftA59piQc2zgNq0bQYYMDb941JS2tVG8bHpS/rI4fCzN8qjvkQP+xXAnmZ3ssaaqzvmzCTIB+P/A6OTO9PcbYOQWmlztmGJlCEz+2MMhAsMLEs309+rlGjRSd8IICwG668D8A74N7OtwrVnwG3IIcZlT9RA="
     },
     {
      "text": "النص الشعري: تحية للشباب\n---\nيدعو الشاعر الشباب إلى بناء الحضارة على أسس قوية.",
@@ -2288,7 +2288,7 @@
       "خطأ"
      ],
      "h": "02ac00bc806459c1",
-     "x": "K6CMppSUnaMicv1hw2Ed5lvr1Dm0ZxhZGNOTYXp/LgqOZNSVg7nKuuKACrmJK7Fjszu3q/6213A7thZLoYnR9L6JvQZ9OTQNRmDJbk789/kI42vDWhLWc36Mw0AzhYwDT68om+S6O91KjxuO/g=="
+     "x": "1quHMNFCqnKzFcmaZdj5AjveiN2MTZv4XWCAOD1JJiijGeqz5wTmqyT4IMORutq3p8IacLyDwRzAwsIC9c5bWm+/8YtvdfmpOw0YSGD+kR/VsEJMXfjUFSrp83qtSqWGTtZ0DhO8gd6BwPMAuLX+UE2BFmwzc9rirtEX5KJMGBPNk515wXPq/u8MC/mrGiwGSVVXM7Y="
     },
     {
      "text": "النص الشعري: تحية للشباب\n---\nتعبر الأبيات عن الثقة في قدرة الشباب على قيادة المستقبل.",
@@ -2298,7 +2298,7 @@
       "خطأ"
      ],
      "h": "7842cc8dc8ac8896",
-     "x": "Tjj0OmAGTtUPJcRILGiAN2YUOFuBSEQoAG1Sf9g4W+cWXv4ThMadQCLb7bPPCmp+ozqPfKYb6NxHjj4mGHYxKNiqwmkriRg07BCsbMv7r9itx3JIW/it2Qn3aed6Bfg8oWFHJFBRtk7JLNfb0arrUaN6"
+     "x": "s6rOMvclSoQT96oNzZhCmgc7jcUCQVY4FqxZQVKtDPMEzWeZgsZ8Al2IhZ0uwGCQ4bcNlpyJ5jXI8ZUfN5r+0wGvDUprPANVXQNsgVzXmbadKr4jVism3BQVFW6yLximQVkzAIqmGOq4QUX1GoqiWTwIKj+bauVpTx5NF7dL"
     },
     {
      "text": "النص الشعري: تحية للشباب\n---\nمرادف كلمة (باذخ) كما وردت في النص:",
@@ -2309,7 +2309,7 @@
       "قريب"
      ],
      "h": "4542ebb7f441807d",
-     "x": "xZ78lmEvSSHuYFT9T0O3+f51ENFSSFrXfzOLofAKHQonBm6gwf0CYgD8Ii/YEdv1RY5qopwkJKxh4Qv00fs600QR+ko="
+     "x": "w8Yok1lC/6QlQrHknaJ772ZjQuOS0zG1hGZuxu+8eVet83qHDEP3G7C7v1cyxXAuL+M5q/sblrSigyyR5sp43ECAJfWT5jtkYXv8Kyq37l1HDoEJd7syM2+bTpDC3cICnDOcIC5BmGJ5WRSORjGsDw=="
     },
     {
      "text": "النص الشعري: تحية للشباب\n---\nمفرد كلمة (حناجر) كما وردت في النص:",
@@ -2331,7 +2331,7 @@
       "سألهم"
      ],
      "h": "cc1ac025eed150dc",
-     "x": "6Cb1D8pbwuQF0KCIMx8me+XThB+5IYG2oWu2FAjwAUVlV9Ha3th2d3zubVRTgDK6ZrFy+0WSAiAVyW3pi6QJ9gkkY5sdaA=="
+     "x": "djZ4k08aQtA7+0VrSsR9Zq3PFM5Y+o7PdmCpaIp35VmYx0O9ncT97NpyzfN7aIm8oVoSN7iv5OaIwg1dnUOjTWH5hBANcDDhq9RYi4nrRrBVsIx9+1/1xf0zh4z44fGottcoi/zL1RUZkEV3"
     },
     {
      "text": "النص الشعري: تحية للشباب\n---\nالواجب الذي يدعو الشاعر الشباب إلى القيام به تجاه وطنهم:",
@@ -2342,7 +2342,7 @@
       "السفر خارج الوطن"
      ],
      "h": "76e2991b9f808280",
-     "x": "4GqNYTMceEKkQFPqg8b0mo6kAhO8hSH0BC4bq3zQEzI4+92Gv6IeXTApHr9PgrVqznSiBPuURV214+HzV7+y8K9bYYPqB9Hsvx6JqOb5V/0EyLpffDQCFO5AgvzDCJzJ7foUDYo6lN7cyM9WJmxYAP72ukVKWIKqRF+D"
+     "x": "AFHxwlGM04/8+sMHxYOIKS3iFO5M7Vtcg2KvP7IVVRM3AwepIMF79usDJshYY2tOwgXFL7x1vr0XdUZIulVojKWL1BQUXV/6//g2Cr0NRy49uN5AJvKHqTmRrHs0Ar5NHAWVUHNWjK0ZTxNshciCT23IXZlRX1BbPDVeNy9t4xjBPClX+Y4c57qv/Zzqzrg+gbu2NXsQq8kGHHFifcXsnOZ1WpKUEenjiNCA+BpJkBMxCA=="
     },
     {
      "text": "النص الشعري: تحية للشباب\n---\nجمع كلمة (روحه) كما وردت في النص:",
@@ -2375,7 +2375,7 @@
       "التمني"
      ],
      "h": "de864a5fb3ee4668",
-     "x": "Qv5fAG2XSjpPoh+LPBNm/Lkxj13uXz0vHGYeCHKIghZHvow0oF1Agkcj6DV3ap0rcdJtCjYog+VWQvkIjaXQyiZJpIRhSG+ngYVf6f7AnJLWkfmGNvZ+9W5kuA=="
+     "x": "oCReQijeMTpXlu1scGcqDouVBTHv3QDVpwm+xE8CgSaueFUwoAXfbe8axrhe4CLgGztBeOIOuCfALezk1AB2meMjFd3+tpjOYlj+/8NzMD5IVslJiKhU2UtFiwUYRO7V/bnSb3uzJzj2t32qO29Iu288sMddDEnBKf+bQrDHXkqM55bksPMk2toVq/ErRWxKfLQ="
     },
     {
      "text": "مراجعة عامة: اسم الفاعل واسم المفعول\n---\nاسم الفاعل من الفعل (اجتهد) هو:",
@@ -2386,7 +2386,7 @@
       "المنجَز"
      ],
      "h": "42487760f4a83c35",
-     "x": "CcTgLqM9/x7WR8MUk23qDZm8wdnC+yBn7OFkATYOFP0etwTFWLitb+TWpDav/Gg/fSb1C8j2fGTX+bvorLlUttewPulVE7/SaL+eYIp0H0cQOaKAvMK0Osm+mQO/qKo="
+     "x": "BBUPGulAtq2kLDWxiJNMuOEkE6BiNd1l8FtlYd9QizYuRxkFfTa/IVhY5fIs+Vm4kGZ/8XZjrneX9dGgXYpOqVdEhGtx+4kKzKvGuwH7FAOIf8BONrxGJxpFTTtoro1QLfk0X5YAopWlOoby2DA8rMXpUgglhpQEGNGmqPMNx+WiGPV8OIcG3gc="
     },
     {
      "text": "مراجعة عامة: اسم الفاعل واسم المفعول\n---\nاسم المفعول من فعل غير ثلاثي في فقرة (الطالب المجتهد محبوب بين معلميه) هو:",
@@ -2397,7 +2397,7 @@
       "الجاد"
      ],
      "h": "507e9bdb7928f0b6",
-     "x": "IGCSQ+mVIwx94cAgTwCNOwdZwA4dc9qsHY2WS+62zNHwqtYICZ1yorUY+huP7kc0LrpUuzTX903yyDNzzJeVqRReT5ieYfqQx40Q756JfHrQ6He4Yud/x6woBNQcuAxoyeuwFdrh7mgwaDbBr0RNJ36N8l9JlU0="
+     "x": "mdGlwMwo2/DOk26Xxq2UFofJ9mOvCIIHoNE+qIUJp0sFGu4YLaiPz2YZvIWxoiH5hgWY82VbtNWasi+qYCbaFNb4EQxf3hoHsxNgN7xJS6XfZATcuSyvpapLk8rX59RZM9/OhCJRDPE6UAjZ20vouMDxw1ui4TeHjW+CqK+CoY+W4fCGUD5cFxsqpQ1LmGxmhg=="
     },
     {
      "text": "مراجعة عامة: اسم الفاعل واسم المفعول\n---\nفي جملة (الطالب المجتهد محبوب) إعراب كلمة (محبوب):",
@@ -2408,7 +2408,419 @@
       "مفعول به منصوب"
      ],
      "h": "787e54b119b6221d",
-     "x": "Y4bUu4JK4h+9cz5sqQ/uo6bx1U08usunz/FRGw5R2Bpy5wUNavgkH0mR1aCVHbbttfDnwuUguJHClIX/tRKNXHpvdtTowYzFEYsPeEjtg+HSzK/DIP7g05o="
+     "x": "Dfm8K5asiOzAuYk3CCMU6f2RjdxjE1jJ5Fl/h9IKPNRcGPb0cgVyw6lJDaUZnezhEmgfr/WbjBwawhxcxBGy0wTpHvif4KI09pzcJeJEyzr0YH9WyiQYsFLsJ8Jy1p8aDVczB3JCezg7Oyq82Ts3+Q6GFQVGJTEttLpm7UH0/aeYVn/U"
+    },
+    {
+     "text": "آداب التعامل مع الوالدين\n---\nينبغي أن يرفض الأبناء آراء والديهم إذا اختلفت مع آرائهم.",
+     "type": "tf",
+     "options": [
+      "صح",
+      "خطأ"
+     ],
+     "h": "f553b2646e9e8c27",
+     "x": "IaR9b3ECXe85+CJFwbkrwHFRRn17F1WYWWwGZ2CJHuFqFFa5HjSsyCVJ29KM9tEZTw6Hj3rrcckhd0nWLnzDlOYO2XGaggx8wTymw+15WKcG9KTwZW0wzQyCgTcHtjf6sPBtpWF8k3P+k4e/bBTuKeeq7HY9EdnunKFh10wq0Hw1QWZYOrwgWXNBuopdUU3IV5H/d+IG2VhkEsvabdXem5hb1sqr91k5P99u4lf1"
+    },
+    {
+     "text": "آداب التعامل مع الوالدين\n---\nتختلف طرائق التعبير عن حب الوالدين لأبنائهم من أسرة إلى أخرى.",
+     "type": "tf",
+     "options": [
+      "صح",
+      "خطأ"
+     ],
+     "h": "3852f777703acb45",
+     "x": "pGiIAqLQ5jDdBW9m/u6ebqkp0kqF+ORTzK4Y3zw9mcMa2EPHARdlQodudIra4Jg76foKHWH0C/MN3Hdp+1VM7kO21gV8WZuM7/p/bUAC5PqIDqUMxY82gYm6xDkGC9sCfQF/exrUNk3WQHaSIM3lw6BEn9ZtHbQWO1EEtDpacHnEsueN4JMGCg1OTU5GX2C2EawapO94oYJbv3mHsiH9hHIt1sPJzXsuD30VLw=="
+    },
+    {
+     "text": "آداب التعامل مع الوالدين\n---\nلماذا ينبغي على الأبناء الإنصات إلى والديهم قبل الرد عليهما؟",
+     "type": "essay",
+     "options": [],
+     "h": "492177fff3df909b",
+     "x": "RSswjqDQuqbz/mTbMDBd6kC1rPDGzjNxs+v6wMnw4XqnieQWe1N0b/ZG8cKqIoaFT5ZFa/26zfh0MP3KDN17XfcUDLXyzx4Hko5Rl2SnCepT+mF+E3m+BmNgs4p2akNuZPMqf/Qhl9gbtvnB+D6O7pehVGcJtrWHbDpdTGa5HYGe+8TWcpCmx1QEDDzMY/vuaiOVFb1sV0CAETE="
+    },
+    {
+     "text": "آداب التعامل مع الوالدين\n---\nعلل: اختلاف أساليب الوالدين في التعبير عن مشاعرهما تجاه أبنائهم.",
+     "type": "essay",
+     "options": [],
+     "h": "5f097347ec710d5f",
+     "x": "+Fvtyg/rNIglCCkfh40XtChSKLzwcW5vnGId/OJcC3HDOJRfZaJSP7V3eYDbTQ7c8fvt86w9pGJ6fiN+jN2jCFRvRu+iEC15JU4qgMRubAc2oFwrJHjjXCxzmLNO+yTPsb172QVh/GYmFvwaiBzB17INk2oYgZH099AV8/iX4f2pHN2lUYfTT5xMRHdT5BFBSrn8pESw1hf6fcWZJxAhBUXnuJsRyi9MwL8aoIPJNodBDuZs1Ncrx7bWIibTcpfSSJM3ksCu96ik5m0LelTVvnWGJDrFbYwwL2Hu1w1+ktJxsZIhCETYd/dR3ZvAAWRNYPYiRNvrygO9oY51wyOH7WUK4nkYMQZTpjiWm3mbkimbJMAoI8pYaNv7O3y/0TsPwiQWj46gjlRmfjUEkxKD9agaFkg="
+    },
+    {
+     "text": "آداب التعامل مع الوالدين\n---\nعلل: تُعد عاطفة الوالدين من أسمى المشاعر الإنسانية.",
+     "type": "essay",
+     "options": [],
+     "h": "104b3b2576bbe177",
+     "x": "zJnEONlqnTPp2KSlfYiQL1ldgy/4dl06SZNcO/JXCfRcZjY8vkofLipCqE9skSg9Ez5ZGLGBApvVJRoD0IglVGMkAWi9gHtOMttEIGL6meM0SXB1SuE3s73nHmQ9unNdX9p8HSVoGQyCzCkZb8snJ3PkmF6R7qpB4UG7A0CMGuhNB/gWvGUrkFeP52Djs3k7fICegNJFGDvxEkD9anjKFupQCWKgSsKj9CLcJT29ZWE+Iw=="
+    },
+    {
+     "text": "آداب التعامل مع الوالدين\n---\nما أهمية تحلي الشباب بالتفهم والمرونة مع الوالدين؟",
+     "type": "essay",
+     "options": [],
+     "h": "432c6713eba751e3",
+     "x": "QuD8MnR3QCcV8Cj47QENGzJbqCEQOMKX13tCehoY6Mo+ZAT9J2P4FLRwV+kjG3H4Zy/AJ9UnCDRH61iyVbo4EdsU17yjDC9wPC3Nd8e8ro+GDivh1G6iSHXm/s6vMo0NnZi+5xja68d1DG4LAoiP0QG59YAyonRwk0p+cd8kKOH9mQNNjYtn7FUUtKJAkufi+sDr9vcHcz9nc/LpCzRK60bqTv/kn37TIMzgknMsQWK+MCqhwSERJ47qUaPkj0YysIk6DqgF4kBY"
+    },
+    {
+     "text": "مراجعة على القواعد النحوية\n---\nاستخرج من فقرة (متى يحرص الطالب المجتهد...) فعلًا لازمًا وآخر متعديًا.",
+     "type": "essay",
+     "options": [],
+     "h": "b0717e6f753a43ea",
+     "x": "RAsHQAjaAzCvB6rr71Hosb76FT6gUkL6dHzr2+7qlO3j3c1SpQztlYFw1+OcnqsbOL46WGskH/8HuhUgkWPehw0okodThQ49/+3vB/jb2rBIJAA1RQb4iR6GH4gohXVfmz6OlFPpwFZcVkSWpuGcn4Ec52PvLJztyBJZDwTE1y1LealyC2StkLnspQhsG27QDQwpXsyxMQyVpn/c4fVTRp/aK0EZHg=="
+    },
+    {
+     "text": "مراجعة على القواعد النحوية\n---\nأعرب كلمات: الطالبُ، ثقةَ، كثيرةً في فقرة (متى يحرص الطالب المجتهد...).",
+     "type": "essay",
+     "options": [],
+     "h": "52d21969215d6bf9",
+     "x": "6/0YzIjpJClADFMmo6zkO2L2gSTlq/8saBZwUbFcEDpasWkIQVzc8hSc/JOfjAQHOx0V74OQ2gemLTiiHfzn/dMBC7DUEK8ifFVB7uFTG+IXzH9+BVH8524RPaxMim+5IBUNrooXBCFKVNDzChLpo4z6tnrnKpX3NLZm2S1oTy+NzbnQLmyPgoel9qcNAU3tseSYdTWmOQlV6tpVdRxMbu1vzJX477PkYxalUyli3GF212HH/Dh9TfqnGf2ucA9yh7PcEFbS"
+    },
+    {
+     "text": "مراجعة على القواعد النحوية\n---\nحدد أسلوب الشرط وفعل الشرط وجوابه في: (متى يؤدِّ واجباته يحظَ بتقدير).",
+     "type": "essay",
+     "options": [],
+     "h": "afed4dc7a20a3f68",
+     "x": "q7xe02jsUNtS7L7XKA03pMUp6QL5V2TmSLPl/9X74TNOBqRdHMNl0VGoUFdZxsbU6eJfG1KayxjfV8w4LxVgPGNVfHmFmdeE2n4c4vOmfZswsjQQqU5bhxhguVKS7soIE9hQljGkhdwSshLRTDXRMix2LbtZJaoKX5i80YMZjzyVzFrXWNLqy0f1"
+    },
+    {
+     "text": "مراجعة على القواعد النحوية\n---\nاستخرج الحال من فقرة (متى يحافظ المواطن...) وبيّن علامة إعرابه.",
+     "type": "essay",
+     "options": [],
+     "h": "2eb99995e368258d",
+     "x": "MA6Oscq9KUGeJtma/i8hIOK+F0plSA9zfDec2E2AtOAkZZLAXSnkYqV3jx7XvNx2ymMb4OU+5wzIqQYAfS8wbDIWHKnMJMsyFvrG8t/MEMOoactgBzbj1iQSF9cJfFXvTkBgtGXIf4KcynSylWdEAzcsfpdoxANu27PbBpLWcuQFviLGkaApquFaJg=="
+    },
+    {
+     "text": "مراجعة على القواعد النحوية\n---\nثنِّ الجملة: الطالب المجتهد يحقق النجاح.",
+     "type": "essay",
+     "options": [],
+     "h": "a3b1529bd2638c52",
+     "x": "yNxa5CUxPWHNQ/B7gh+oPFaHrGfvlUuSR6PxnGxhRtyCsDTfgdnwl+CFZXKj+IJgNqB4NRe8W8zpa4+F5Vz+77nbOqjRZKDKHNrwlTBXNc27lDvqiWwhesQzIUY="
+    },
+    {
+     "text": "مراجعة على القواعد النحوية\n---\nاجمع الجملة: المواطن يحافظ على ممتلكات وطنه.",
+     "type": "essay",
+     "options": [],
+     "h": "fbf1aa5e5f154152",
+     "x": "/SlH3aq7lBAoB2PRZhfXJOaLdWjeoVe4QdJYP9anhKCkoT6BOTbYdVw1ZsjjtFsWFWD6zuNmFDsB+W/ZtCBGPHPmxvB0lMDY/9CR5+IlKb24+PFPuNYgOhi8BFJoUes="
+    },
+    {
+     "text": "مراجعة على القواعد النحوية\n---\nما نوع جمع (العلماء) وجمع (المتفوقون)؟",
+     "type": "essay",
+     "options": [],
+     "h": "18318e617c725cae",
+     "x": "Bim+9Ce8NZaFd2oQ4YNajE7Hw77NM/2VZEv4Sdpk3J1vkRzRL17Ns3WETPegldUImSgMGYIBN1xnL1cOOW6d8PfGxsDICXkgNJ0UDr+NPtRowyluD7f7wG8TNv0mmwdE51Oz6ElXVsVsojdh"
+    },
+    {
+     "text": "مراجعة على القواعد النحوية\n---\nلماذا كُتبت الهمزة المتطرفة في كلمة (تباطؤ) على الواو؟",
+     "type": "essay",
+     "options": [],
+     "h": "011977439054f6f3",
+     "x": "nFibKdS+guZpZ8WfYU97vDRkuaj+WH4SW7Zb2/x2zVDIxHfHL+lbmaCgZ/XReBqOE6xI6RC9VbmVCSxVTcg="
+    },
+    {
+     "text": "القراءة: نص (أغلى من الذهب)\n---\nما مضاد كلمة (نجح)؟",
+     "type": "essay",
+     "options": [],
+     "h": "2a1cae068e893fcc",
+     "x": "uMwsYne8Y9C+8c4I1Pa1CalQscR92HtROGmty4tp6FfvktnIsZ+idWSepXOUOw=="
+    },
+    {
+     "text": "القراءة: نص (أغلى من الذهب)\n---\nما جمع كلمة (السياج)؟",
+     "type": "essay",
+     "options": [],
+     "h": "d8a45b5d86b41df8",
+     "x": "158hBvGZo1Oq2jRtTL9nAzFwKiVclgNhopc9f8WnDgsZB7msxO7onAl5BjxvxHjt+XEN4POAQT2f1GDwONk="
+    },
+    {
+     "text": "القراءة: نص (أغلى من الذهب)\n---\nما مرادف كلمة (قادته)؟",
+     "type": "essay",
+     "options": [],
+     "h": "5d6ab9b9b50375c9",
+     "x": "a1aUwgdzkaGuvJXhHLGs7kAcKkY1f/z2yCGACfbfnqSqSvRvNERJrXNaydr9AiDUS0kGuA=="
+    },
+    {
+     "text": "القواعد: اسم الفاعل\n---\nاختر: المؤمن (.....) للخير دائمًا.",
+     "type": "essay",
+     "options": [],
+     "h": "e95e8af8b97a0074",
+     "x": "pARWOVl+7Kka1RUhD+oQ5qfUPUQasQTFYXcgujQI6Hpyub/y20CuCoWoTNZfh7t4zGzI2V9oZsK+E4lCTvzzTCzGufSSDNVYx3l6cUazWAD/s1AIv3lqQJoAoOdX9g=="
+    },
+    {
+     "text": "القواعد: اسم الفاعل\n---\nاختر: أنت (.....) يد العون للمحتاجين.",
+     "type": "essay",
+     "options": [],
+     "h": "d0a51598e2301e69",
+     "x": "3csOqkw9UazgbD+ROQ1k3zz1Drawdj+kojMwOZ1Bb8qtyE/0k3Zcfc7CDdmOdIFwWCIGOVOTlTuLwjZ/sq1OHfYvIO+Vc6eJxGgzm64Kged6qznbinZdNNxCIsWH"
+    },
+    {
+     "text": "القواعد: اسم الفاعل\n---\nاختر: المعلم (.....) شرح الدرس.",
+     "type": "essay",
+     "options": [],
+     "h": "b29675fe959bde37",
+     "x": "4GqULZc/URkeVDqc4OxKlxfOSmSLsNxVn1139BPP85PibugcDJuaYpPG0gDxlnqpJuzDcc0FZoYVjN6PDDed5DZ1xtOUgxGI/jcB9qGPqy1ALkZeMbX+Gh+OIcmbEHwQqQcWBxUh3u2jKkN/4U7CoiFxIx0cF56yTVLd"
+    },
+    {
+     "text": "القواعد: اسم الفاعل\n---\nاختر: الحق (.....) لأصحابه.",
+     "type": "essay",
+     "options": [],
+     "h": "e96caa1c06e14128",
+     "x": "kE6pr3sm1HaOmbk0Qun98gtwIOv4nQG0uN/l47ROM0g7hmpm59Kv75TB0cN1Gzi1eA0jD4OKSkAFQk5FEPrUVOxxaPUMLjxpNO4qYBkSUP8="
+    },
+    {
+     "text": "القواعد: اسم الفاعل\n---\nمثّل في جملة مفيدة لاسم فاعل من فعل ثلاثي أجوف.",
+     "type": "essay",
+     "options": [],
+     "h": "d021ddf311e4b7d4",
+     "x": "VfSN/YdWTcItUKchEHud/IFUoiof380Jy0PmG21swwS4QZcikDzNVAYphrlyGFtwS5NR/TTzfNWzyaFseD0imuFF1LNf/HGG175FOyVCMgZhIHr/mjn8R5XdBknPJUKiHLxuAS9dkxtNO4dihBOaX2ACJEFLfM/aQ8kFA2ft7it/4A=="
+    },
+    {
+     "text": "القواعد: اسم الفاعل\n---\nمثّل في جملة مفيدة لاسم فاعل جاء جمع تكسير.",
+     "type": "essay",
+     "options": [],
+     "h": "ad99aba69d70fa25",
+     "x": "Mikd8UaZvFZYQ1mFt+eKLld8DuVIbNOJhdUPdQDWyMcayMcivVoiWGO+jA4zyO6cUVtbqMH0aolqz8AOk3JCNK55E0J+xGkH/G9dARsPc9pYPQS3wGW+lhPADpLaNtYw2/L+K1A+v0YrRKC5MGT2ELfoNICVVqP62g=="
+    },
+    {
+     "text": "القواعد: اسم الفاعل\n---\nمثّل في جملة مفيدة لاسم فاعل من فعل خماسي.",
+     "type": "essay",
+     "options": [],
+     "h": "51b1057aecd46fe7",
+     "x": "VPa2eD1l/Yme/ZmMxW1X/Ebwb0uoniJvrtANsVHxSArTePtqFPMm/eeLSeyi6jguXNQmmcug7J1WZZ5G7i1geaaEHEbLEo0osa32TCGUJP/iel11Je6AJsL97/LQIAVGL+m6FllRru7IBSGR"
+    },
+    {
+     "text": "القواعد: اسم الفاعل\n---\nاستخرج من فقرة (إن الطالب المجد...) أسماء الفاعل وبيّن أفعالها.",
+     "type": "essay",
+     "options": [],
+     "h": "9688815469461d2e",
+     "x": "a+dtf11WydPAjmg530mSyk4I9qMfO/yXUSwofhv+x2w4lni3fxo446ol2JBkF0KFMKpUSzULvzlHqzslhWIQ53fiA8rxyXWKRVA8OK/C8bdjE/8wYvRm4Cldy0VmHCP07DjtqQEGfA2KJOTzOLFKJ9uYETyIpUDQqxi1dxPwRXtRr+mtMqM9nnlGbbL4fXVPrvAU5X0a55hI2CP+/lUxJpM+bcUEx4zdlGmsyDThMrCh9civRa7xodRC6re4x36lUmyskgieH1EpcfwlYHY8Q9cHSn3wa6eWAz7VLL2HlqKCqIbpj5fgFpFGnyfcBACb7ZGSJHIjc5DISvLUvoCnhrbhrPQhx/aBYP8/4xn0enKkOEkpP+RyKJ0oBCSEzA=="
+    },
+    {
+     "text": "القواعد: اسم الفاعل\n---\nاستخرج من مجموعة (أ): اسم فاعل من فعل ثلاثي وآخر من غير ثلاثي، وأعرب (المعلمَ، الغدِ، مستمعاً).",
+     "type": "essay",
+     "options": [],
+     "h": "5babf1715cda7584",
+     "x": "MMUP8nlhzUMVHB6RiliuBnvbj0YSEy69SeDMmipN+9UOKrQGXePXZJRJq7rJ2k6nyUzJ9yUoQWirOU6pt+tAf6glpdXPnLxQdM+3/AX0YTouFoVn6U0wi5dXdyBN+3YjHlAg1618cajITsylh2UYFcqr+RRjEqMiShs44vq+RBMQ+gXrU5u67IglrZJWs8zOUI57eXNcalX7yILJySbIR2MzLudveHQaPuLr8OomyyeE9kdCckE+DTKJLV+E+KAJhcSzEA4d0KUy9Z5VyB7owPbKxWoGAjJhvGkiskPsI7BLzlK93c2fOOnvPc0h5dYukG0YvCygMdQFvuc14b1ebeN+a6U0BSi/H4enq+HUODJJ36lKhnaGCngE/kC8+9DDIEYxej5RpK9uY5eIFAPel15vDiKhmPibkR3PthQC0zn7rYG0LwzXkKJPguHuFVCTI3uGtUkK/fBMZHF8OJ6tvwUVRubZ51QEfgylwJcZFDlaHeGm1V6ANI9NCf0wiP4xJOlra+3CQcPm8rAzEYQirqGkP8nk7hBKRLNDmigi8bvbBda+bc6lddv3JiZC6jAaCknrMnmpFqHPqtrfk5PXAKFD5M8IuiM7EovWCEq7Tz66Ws+vC7bmEuQifGnH3r3CumX2KyMG/k44FLYy9XAqgv6cwX3VeiqcDqAMlAcFPWErMZBNFEPihU61/shTTgg5PEmTS/zIITT1GjkLZ4fcTKs+aQWh1A=="
+    },
+    {
+     "text": "القواعد: اسم الفاعل\n---\nاستخرج من مجموعة (ب): اسم فاعل من فعل ثلاثي وآخر من غير ثلاثي، وأعرب (الصادقَ، مبتعدٌ، ساعياً).",
+     "type": "essay",
+     "options": [],
+     "h": "7b0d914dd56d9d78",
+     "x": "fvpdit25Yr7T+gW84jIq4CW+ywhQOeFi1bOL8voYl09/yVrDi8SQshY0jv0AL1n4jEwROlxBJJgZxD3iho/uiHpapON60adMXMWzmQeCDE0ixFhiUHTb4eVSHAS6wuG6Ao9xX33Uta8elWQRZlVDgyJIxrHGL6/lnIfRdvUznWGOeV2PLizhvDe0IWY4Pi8B8oNp66B/CzQzxjmAORrmOhKNn7c2qFrPUfBMXKu4+t2+ZQ7G+DRml7kplqp6msxevZfwBIF18Q/EArj7BFGPdouTBMl5VpmX02pa5d/POkjnWa2IC0MEL2nRGeU0mx+4x5Hji+n99/uwvY2HoWICOTqcIFULXGyHqVff/tBo6Yr5X/bPeVUPob4VaM+fV4vFz+W15X5LVwOTMr/oudCZX+lBMKyPRszXK0AqMlyr40FxnqR33ph04dtJbtcbBE0eH6ukUPJAOVAuDC2MticutjibdyXfEBsptX6iUFsAHUNixsFZ0fHVKyaiGdaHF6qXzea5Dx+Sffi+ux1/YHW8Khh9RmpBooEIgdWEBNB4PfXog5NN3y1TWFO0bWRFABf4Xgwg5d171S6adIucjpyeyUEEigO6b+Xx8QSYC7ugi0dYGrs="
+    },
+    {
+     "text": "القواعد: اسم الفاعل\n---\nاستخرج من مجموعة (ج) أسماء الفاعل، وأعرب (الجنديُّ، حارساً).",
+     "type": "essay",
+     "options": [],
+     "h": "6f9c98e00127e451",
+     "x": "51bX2UkruRO/vNopHiae1+jUxG3H9GuEtHeLBmLGrXBVj5oozHAkyObPQ/jCUU4wUq8iFciP9VJpIrfpm+6Uhu+QQcTfBKSOwmM65Xyw/PkS1HElB6F1nF55p/ETXhzj5kFnfnFKkDG36BcRn7a8dtHDATsU6/VJaRHXIo2AimNOrbWX8fyfeXiUJxapwkvCfIIDS7mln/lNFmllqhluOfcAIfWpTkriwDMJXd/XTDpJ1A0Vpiz9JaAGypKlr2EiRnbFrj79Q/HTUCSHDM4T5bqF6PenEYkCwO76X32jG3aDCrDh6ERDAHdMLIf4mEHgizPd6A/HzUxMk+PaxI5bGFlIVujU/BGEKDUGT+3bi2r3ewOO9J6DxNiiEu6n0pnSimcF8sDk6GZ7M2mpcBY3F7hjADSG9gKmN/M1B0lUgdU/LCgF95zBVjKZb8VyZf3aK4terR2Ewo+dgwaZ8vTGhi/quVlYtVuqLC4UAfHLe0WcW8e4zTygEaodOWxLI+RIIc1RtOEx8kxwwq+MP3fl76oO0Brk4bDeHMhxBXS+n/Bu5tz9kbgv7roxKHQCz28pQQ1cdnMAf60CJ/FojwRnAfx7liXW3uFgDKN68ouITldj1yvCpOy8x6SqGNj1Ck/ZCck0pyveeviV4j0DdbA4nNOt3GgqYdwRAApbi0EBgCneZWI="
+    },
+    {
+     "text": "القراءة: نص (الصداقة)\n---\nما مرادف كلمة (حصيفاً)؟",
+     "type": "essay",
+     "options": [],
+     "h": "4f0ff80d2824e793",
+     "x": "/Pg0YXwaLJx1I+if1lRZrIe6v2JK5mfzLOCmBu7dJ/Lcoj+29wNSs3Zr7NXNnj0mBWiPWW876SwtOyxnWwshUj3DAA9ly2/cPuQkVQ=="
+    },
+    {
+     "text": "القراءة: نص (الصداقة)\n---\nما مضاد كلمة (الضراء)؟",
+     "type": "essay",
+     "options": [],
+     "h": "faf388d9926d1740",
+     "x": "lhYNC8dlXvYdcbhS3cV72ks8wZmbzDNz1EIEZRjdi4SyiGMReBmorKkGzvN+KsO/GcTHTmxA8NU="
+    },
+    {
+     "text": "القراءة: نص (الصداقة)\n---\nما مرادف كلمة (العسرة)؟",
+     "type": "essay",
+     "options": [],
+     "h": "4e8aefa218aaf02f",
+     "x": "5IFExGc3uhTzCyPiaxUHe+tJLzyruoFp6Oo8uQhX7UcB4yh04LUvJ75hhd1L1+3ZdRasyg=="
+    },
+    {
+     "text": "القواعد: اسم المفعول\n---\nمثّل في جملة مفيدة لاسم مفعول من فعل ثلاثي.",
+     "type": "essay",
+     "options": [],
+     "h": "c7271323db6c6962",
+     "x": "BriVKWO/3ROfwcnXmALRazYLHMb8ZcrfKlYtKylUoe+lkX49OZWhWfVdY7RdGjscUyFw9kRealoEOVYNhdcBcp+Vp8NGCSZSu7MdK5yYDIIRCkKy"
+    },
+    {
+     "text": "القواعد: اسم المفعول\n---\nمثّل في جملة مفيدة لاسم مفعول من فعل خماسي.",
+     "type": "essay",
+     "options": [],
+     "h": "ca451e1e2b0046f9",
+     "x": "eo7LJRpIkm88f1hkwclWoKPFlhQqjkzonGiz2SIi/kObJBTDIyLWhUnXV7GulKScfO8MeTAqFydeXU+5BdZAcMduvVZPdvXe5X9oun4UVzF6Z54xq/H9Z897K3laj+rS8K2XKR9vZOdzAYi6RQLjcWYeyCsAeLAo3wT/0UyC3sTTv4leqSQ="
+    },
+    {
+     "text": "القواعد: اسم المفعول\n---\nاستخرج من فقرة الأداء الصفي اسم مفعول من فعل ثلاثي وآخر من غير ثلاثي مع ذكر فعلهما.",
+     "type": "essay",
+     "options": [],
+     "h": "c733b07acda0f25b",
+     "x": "s4DJieqRduWkuVbW1TrCu5HF17u1pSm6bI7AFmpUQ8ZwWA4VEBWf5OTCvTnegCFgAC+4pXrD1TndZ8rm2tOwIXFQkWLdZvRia2+5F0D3nh5x5yD5iSpcKV2VLX+DoEBnzZum0wws5a+19o3jhqAeCHv/xDRcw4FjRtNDoyMMx10P4eigiSZaaKnH1VQPpX0WnRO7g4jmm6hrf+v/6XoGZGyYDZCPbyMkOY3Dti9WdAHAWKLPjcS2vMZMquSVW/9n5m7fGL8V+Y/sbB3uxtUbDOUApDHI7tPbKWKJblgo"
+    },
+    {
+     "text": "الإملاء: الألف اللينة\n---\nلماذا رُسمت ألف (دعا، نما، سما، رجا، بدا، شكا) قائمة طويلة؟",
+     "type": "essay",
+     "options": [],
+     "h": "9bca4648f350ba56",
+     "x": "bKMM37p0MCOwbW7A3FdkU/UFWTlZbkYmBqJAieh+KaF4Zq99wt4XLNPhVcR7caZ/Rc9LZ9nqumhVsO36OruuKCePl4/EDr6UHg6YjK41XLZb/w7U36ZLsTfA3aisfD17nBuJtLalZ0eQSTy85JHa832GNAEkv4lPEgCIYPqsm6rLOnbFPxCRNFKnPUeh5aVIVmcHPX/MLYGYsm5iNLdh2LIs0QA/H1DaP1+REFHOP0OKkGo="
+    },
+    {
+     "text": "الإملاء: الألف اللينة\n---\nلماذا رُسمت ألف (سعى، مضى، بنى، قضى) مقصورة على صورة الياء؟",
+     "type": "essay",
+     "options": [],
+     "h": "e86aab1be9241831",
+     "x": "spWwlyrDeHNS2LT52SoEr5fvhTTTVehaYx9rM2Go37gbEpIABAp4yeOF6ATuBT2s4PtsEcAGpFMAXn2LwIRAgCdpB1F42MbFnMPXJlnko7ZwKU66gwB6JzaLEBe977Wwsn9+0R1NUbY7f8W26fOPICkoDHw70yoyF0PQI3wThOILoN7SvumKC/0GxqTpUqgkP8J1q0sTNAXkKmc9g3NKxRmh9SDiBBGcB9CgcGWjwb4fe6IdSf4AJL7F"
+    },
+    {
+     "text": "الإملاء: الألف اللينة\n---\nلماذا رُسمت ألف (الرُّبا، العُلا، عصا) قائمة طويلة؟",
+     "type": "essay",
+     "options": [],
+     "h": "8f9d8345df7b9e6c",
+     "x": "pOe+1EZiJnQZWT/4gkjXsRgL66XeEQbiLSKuQ2KZEvW1tbQ4B65amUU0qz6H0wCdLMYGyjd/no/ccktL7GA7h4Z+sqkieGqnLHxjipXtOKy1uzba/3GmID3MYxcEBO7AQL6aFLsAqfzmakJedwyxpwaXg+8vD2CgwqpoeZSlekFGpWCU9s6+DJbvLBiSjXV5Xp3NwahlhOe/cGGJlpiM9YHi/A=="
+    },
+    {
+     "text": "الإملاء: الألف اللينة\n---\nلماذا رُسمت ألف (هُدى، نَدى، فتى، المُنى) مقصورة على صورة الياء؟",
+     "type": "essay",
+     "options": [],
+     "h": "d37b8872fcb9c6fb",
+     "x": "69PTmArLeoGI6I7p1ud2sH2Ez/yOzFWyHwlZexalo2vPvugnFzGgPhiMhHzr0+zP8J/BgM0eoNMkc0vxJjX2diG8PgXq9vsCEf4VUivFkmg+tFb4x3ZZUGEqJFSq9Mz9QLu59Q7u6dBcvSVG1di5peXKiqVVmvAZye88fMsUdnnBF1stDz2BDdC2uA=="
+    },
+    {
+     "text": "الإملاء: الألف اللينة\n---\nلماذا رُسمت ألف (تجلّى، ألقى، تمنّى، يرقى، لبّى) مقصورة على صورة الياء؟",
+     "type": "essay",
+     "options": [],
+     "h": "5096475e78cd2711",
+     "x": "ymGuf1C9IpCLHAzpRSU00VjQOGLI8WZGuiJtKvMabidJuGAez3dmMTPbc9sVL8jQwojeiFK+F4eX2Pi258lS3Z2QhjOwxAiulmNz1WVeztyliuOk8xEmgaQNULijWJCL+J1GqJiGSDXtm1Tn6dI0AFJAcbCynG9oqzMWfH2TZBrj+hT+eNoggc9uqggX9BIj"
+    },
+    {
+     "text": "الإملاء: الألف اللينة\n---\nلماذا رُسمت ألف (أبهى، المجرى، أعلى، الأقصى) مقصورة على صورة الياء؟",
+     "type": "essay",
+     "options": [],
+     "h": "46719dca39a79a47",
+     "x": "A8ce1KJp2rP6mEZMF2B3WvFlYhkj5E8Ec3pXDBPqFqSDipZPNF9/oMaCBCyThbJ6TilxbuuYSIGRnxyHu4wfieQm0d6IyBgezts/RCQ+yNDIKY1sFXX/SvpABC73nokmaJFaT0dgugZyqkdDFFxN"
+    },
+    {
+     "text": "الإملاء: الألف اللينة\n---\nاختر: ارتفعت جدران البيت و(.....) البناء.",
+     "type": "essay",
+     "options": [],
+     "h": "dd9de10825430e75",
+     "x": "hySJvYaYLG6pbuvyBNljwTdAL46kMvlvh0y2C6efmdyaeUE="
+    },
+    {
+     "text": "الإملاء: الألف اللينة\n---\nاختر: كان (.....) شجاعًا يدافع عن الحق.",
+     "type": "essay",
+     "options": [],
+     "h": "1ed94903445af70e",
+     "x": "A7xpylppJOWMuPG8peG27wtg8ovTPhSNrjqyLpMZSO30kkHpoQ=="
+    },
+    {
+     "text": "الإملاء: الألف اللينة\n---\nاختر: لم (.....) الطالب فضل معلميه.",
+     "type": "essay",
+     "options": [],
+     "h": "d4f4209c330808fa",
+     "x": "ssv94RJnbQsj6vAt3G6tQ5YsLeYqJgpQNFFhAhNfBZimxqcR8XgXEIyVe4UvBEGe3RDSv14mUoEiYwrJf+oZRrFkpph5qWsVLV/wG93UGvc958jzwOaxp67h9APGTOex/KL/xc8knq0tOXUTeOwI1tgXyumVNvL75UE="
+    },
+    {
+     "text": "الإملاء: الألف اللينة\n---\nاختر: حمل الراعي (.....) وهو يسير في الحقل.",
+     "type": "essay",
+     "options": [],
+     "h": "0612e701afd42739",
+     "x": "S3EHTFQ8nQcafolJVCNJ1SD83vFeRkWHRQv0Ujj1e0Uq4gU="
+    },
+    {
+     "text": "الإملاء: الألف اللينة\n---\nاختر: (.....) اللاعب إلى الفوز بفضل اجتهاده.",
+     "type": "essay",
+     "options": [],
+     "h": "fa861ae794c977a4",
+     "x": "OcNgT/X40UEkdRelPD4s6JRThCwZxe1RoZmBNTCY8V4hj3k="
+    },
+    {
+     "text": "النص الشعري: تحية للشباب\n---\nما مضاد كلمة (أتمّ)؟",
+     "type": "essay",
+     "options": [],
+     "h": "d9b43985ade1d151",
+     "x": "JMIBtdoveNIhHXUBjs7i0FyS8jFTjG5UhUufc1Qux6/EDT/TujIAdY03uR8lN6tX4q24H70HjZrqaNVqlRnb4iT2kPhRNXo3DmkzgyMWgKLZDZul"
+    },
+    {
+     "text": "النص الشعري: تحية للشباب\n---\nما مرادف كلمة (جيد)؟",
+     "type": "essay",
+     "options": [],
+     "h": "5ded621c26ffd57d",
+     "x": "4hNXDmkea/G8g06YgtODoI9Cz3hVN72TNJl9ssT5vFqBWnsOuIRM"
+    },
+    {
+     "text": "النص الشعري: تحية للشباب\n---\nما مضاد كلمة (وفود)؟",
+     "type": "essay",
+     "options": [],
+     "h": "fd9524d8eda486af",
+     "x": "ecZEWqhYeaaHDhR57+UtInE1iAOl5itpHs2h50LkhCJIGUDLPnHtMgliqtLajoznsUWwuE1ZPFcqSSOoqVvFJyOq2tBufBctOPgwlYXPEpEZ5HLIrvgruFgKt8xgsfxtqG6Nu9L7FyoADjcDo6ZV"
+    },
+    {
+     "text": "النص الشعري: تحية للشباب\n---\nما مرادف كلمة (منّوا)؟",
+     "type": "essay",
+     "options": [],
+     "h": "c95f37797fd6b7cc",
+     "x": "xbhS7QLBt/GX6hLyLS1dWMt/16NoUO3BIoTBoR/MxPEiYNvrwlHnvO7ArFw5OKJkXwr1gUh5e7U9ctIT1U4h8DST/kjB8TooIDDuJgF6YCrigqu5mzZVcQ=="
+    },
+    {
+     "text": "النص الشعري: تحية للشباب\n---\nاستخرج من الأبيات جناسًا وبيّن أثره.",
+     "type": "essay",
+     "options": [],
+     "h": "7d5198dda673b127",
+     "x": "9K8GEm3wOIOq/sE2QdWnfAbpEQGNfiT5W4tGHfb7V3or1S2zgbzjTuy/p3ibRWvn6kRYvReBs+jY6TTkQZNNeQliBWeymUFfy41CBquQXMbeUb9qEHKyTlqAouWgq2RVlP7SBky0ycs+OgmVPkymwX0OAl1NxyKdlbKsYTwwZt8BK/LSzz8rMBAG6pHQ1PkxiGk3Lk/B/BsVUF2qsHagSAwk6Mzx58nVWsEn6IkA6yiKBFjFBLRPfMQKA+10IMQUSvUHT7xAEUbvrtRIUkol26qmapc27wpjYlIm51fRFENISfHEKJJu"
+    },
+    {
+     "text": "النص الشعري: تحية للشباب\n---\nاستخرج من الأبيات تصويرًا جميلًا وبيّن دلالته.",
+     "type": "essay",
+     "options": [],
+     "h": "2cc23cae19d22edd",
+     "x": "ovU17QFFzHnMAmrOJY6UIozlRgXgiYC6juWtJhIvHQMKhksRNaGdREZvjiYVONwKD+NwfDao61/OQVpAS8izuQUiMzjxfQspP2YaI/6urgbKHLbHI4B2ySs6SzWffJiw42tYDqgECLlWNb8dGKUmu92MZ6hB8vnlp64n6n6beIiMYd2qk5VE3tLlhQttonBgdJsTu8rB6oZvDMwTuwfGclZYK7bh6V+qQ38bJQ4JmSLuyZW39ODxHN5fgVIUI96e22l39M6Lrk6iFBT1Zt3M83YlsG/+4vA5e9KjJlHSRdL290dnkVKVz+NM2wFuogl852RsM2eqddScVPwTjv7KnQ9jsn+CyTBpcOyct0nfi1Kddj+ry3Yv2EBC2thn/l99qfP89uKmJrUQkpTN2ZD9SzxWB3Ui+x9G8tqOl2XHKKzhgehVhF/bs3iLhATBd2tt0gtmTb+hFDziwg=="
+    },
+    {
+     "text": "النص الشعري: تحية للشباب\n---\nاستخرج من الأبيات تشبيهًا وحدد أركانه.",
+     "type": "essay",
+     "options": [],
+     "h": "9c78435d7c5f3123",
+     "x": "TPBH8j8q4lGp5Uu/e2mcONmenCL1fitjsopztzEvhCDQQPfOPUIU2JYOCHhdUwhM46zfvN4KwvUMCcEcaORk+P67OLG7/bi+2m6R+AJMroEoRWxSmwJ1SHPlYT9c+2oxCsulgGrudw2lVGom8k9JyHMY3ttjLES/PEXcjGErjQ5N+SWJC7QAxBapqlxnTsmSS1Oiv+XdCRDaV5FwoaTqeumBk2Owu3PnJR/HJluKUvZqdgBrYXi1SqwF+CofF/G68he4VHrmsV+aPeRerRvRACjmI24+p8k2u43RPn97f5rr8s76cRjTd6txcO5AuZR3L+fYYaiWWfhF24PtnfY2efQTH+CL61I="
+    },
+    {
+     "text": "مراجعة عامة على الوحدة الأولى\n---\nاذكر طريقة عملية يعبر بها الوالدين عن حبهم لأبنائهم.",
+     "type": "essay",
+     "options": [],
+     "h": "ea0bc4d1c1bbbc72",
+     "x": "dIChAHI5jvGOARDbuQL8l3MRb1xhahGI3ZvkTEqEw5LFP3RUlMBC2ER46v41Jf9f5b1VEbWDQP+vC8t/bBRiAAa5LJqWs0KcqcgE6824TWiG/ykrh8Rcj5LWuzH8G5+PK3dH/ODEuhuXhzLCm4dpUj5z+Ta4Rmh4mcVmjIwfmqOBAyPyTxB/v9YTYogQcO8z4lmXByQ3dwBqGE6QnTlNbslLWxDOq+kOs0mt6sSxI/k="
+    },
+    {
+     "text": "مراجعة عامة على الوحدة الأولى\n---\nما أثر فهم الأبناء لنية الوالدين؟",
+     "type": "essay",
+     "options": [],
+     "h": "1610090fa4071d03",
+     "x": "fcjd6FCxgIGd6gQMGPAJfMb3fuRBbt7iPJ2SBQUvdiGwtrauVqZGk5cg6e3juUe+kRLL8mQedJPPFk7d8TBrsqmZ9PWfPYg43Hr1rhtg7fT4j/XmjkGBocdV7cwYOUr6tQd27y8nhzff4M+iyWtQuJ8BHN4/dfaE9PzYL1OCzPk3cU1zbbihm1Xx2TM="
+    },
+    {
+     "text": "مراجعة عامة على الوحدة الأولى\n---\nما مرادف (النبيل) ومضاد (القويم) ومفرد (الأوسمة)؟",
+     "type": "essay",
+     "options": [],
+     "h": "ff725243c79593aa",
+     "x": "hkIpCy5F/2z0tJSgU8u5iRetnMT0cxhygKrIqxKTGcuCMkYXPQba9Hrlh2x2iLffL6wfGq7IcMLnk9moI0KAE6EPxp7qfRPELxIDDuvaPEIQceDJHfS8hJ0XQndFC05FS2jHWRADlz7j4vVI4o2YvhLlz+cGZ1iYMZwAlFm29Hcli28w7OZSIn7fZfQcP7l3cl2N+ce+itQ8KX6gTXRIuqzv8YBC9NwnbjbfdA=="
+    },
+    {
+     "text": "مراجعة عامة على الوحدة الأولى\n---\nعلل: الربح الحقيقي هو ربح الذات والانتصار للمبادئ.",
+     "type": "essay",
+     "options": [],
+     "h": "377aa19239ae81a9",
+     "x": "U445r5CQPGk8ts/Q4rb4YZpYAYc1D3Uqa0IoWMCQGbg3B6+bYrjs7qqqGg6IBhlxMsV4rESubZVh7RtkkhKiaFYPyFP4z8VZjw4IFEGbS+vemBP8aLZPYnkopRLZEm2TotdrNaEkJudsbx/ikHgOom+MzOMm3zER5ylu8eO90Gb/mUFFYL4Tx8kXje2KbyaBI1ziTFKcJbqJWwV23X6WJBCv3x7fq6QQBIiligcC3s/PMn9VY5C+0Y8s0/18hy7bLvRwhw5kCw=="
+    },
+    {
+     "text": "مراجعة عامة على الوحدة الأولى\n---\nما مرادف (صيانة) ومضاد (الشدة) وجمع (متاع)؟",
+     "type": "essay",
+     "options": [],
+     "h": "309fee2f6e814152",
+     "x": "O9TcbRUOuq8LYaCB44I5UISOk84ISeae7xwnRvDtf6ZQ7gmvrHQhNkVJcot5Qv+utJ51V5iG6kS5eQzOhufdusX/HZFu+k2Y5Lal5KcpHJogdjMYhIZGBLwkWGpXyNQxN55m0xcV/aTmvWdMJQ3WiEu8YwrZZf+0o6uE6PNud/Ml8ZmCK6TpnUXyLZSXsDFGQPgJuw=="
+    },
+    {
+     "text": "مراجعة عامة على الوحدة الأولى\n---\nعلل: لم يقتصر وصف الصديق الوفي على تقديم النصيحة فقط.",
+     "type": "essay",
+     "options": [],
+     "h": "f30417176ec39736",
+     "x": "dhRnzNpp3RcCLKX6Bs9YBW4Wn0qrPo2YQC+Ofb8U1C7EEuvQA8o/1mTBn3mhY70+nZrOW/3lSXIIARB16XZJ3qDQBqOB+mIjZd3KtLjMXZSxDWgbUoL573YnMCRvgswaA3Oi1oDs+nFQxlKRoxYAK+usicpL3vJqP3mz6HnQnbwXqm5iQQOEWxMGbE9c93mLMCrH1+NAhOAcxB7rWiYTQop8obha6ud4jeczVtk9MwZ21sWF1AKJyRVQf1M4CmiPOwYFr40h/ymwp87PXkiZC7i+UI2uZKko3pd0H3ipmzza63GZHZXIAmDtXmM="
     }
    ]
   },
@@ -30483,22 +30895,6 @@
   },
   {
    "id": "1553",
-   "text": "نص الاستماع: آداب التعامل مع الوالدين\n---\nيقتصر احترام الوالدين على أوقات الاتفاق معهما.",
-   "type": "tf",
-   "options": [
-    "صح",
-    "خطأ"
-   ],
-   "stage": "prep",
-   "grade": "3",
-   "branch": "listening",
-   "term": 1,
-   "topic": null,
-   "h": "d39177d497272d0d",
-   "x": "iH0ZW3NfSK9v/+tUPOExWb5YgTl1YQ5VTap0eE853FM6a//9gGe6U8laBPkDX5M7BfOcMVGXuqGmjQ7BmJDHFp5MdRHgn7YXPkjGCZozSqP4J+7cf5E+DVI42B0WE3kmPtvbqJNPsI9rdXUcWWzUqmwgt3Vp3omny77nEo4="
-  },
-  {
-   "id": "1554",
    "text": "نص الاستماع: آداب التعامل مع الوالدين\n---\nيُعد حسن الاستماع إلى الوالدين من أهم آداب التعامل معهما.",
    "type": "tf",
    "options": [
@@ -30511,12 +30907,12 @@
    "term": 1,
    "topic": null,
    "h": "85a3e5e4090456cd",
-   "x": "pB7CMkGMKW3V7qHp6eufftklLHKnpNs9l65Rmu344/BPxTj/yXSTXdx9YgntYOyTj0zDmfE/bPzD5b/+3hxfCqcIqpeOOZsRcicxuSsDrmBJcIEmcUtRa0n+/E5MZmI1rpavFcDpoH+tvzxTAq3bt4N+g8YoAA=="
+   "x": "6L9Ti8V499rvIJYUsM7pr+GTNhOaA6bw+mn6J6a0A9Q3Vk6BD9+0buxen7SOtlMclLxrelCuAmNpgUlPoa5ama84mp3YeP8nz2IMFXIwtxdE8hUL0UeJZBw1Pk4eojiug70DyDCshd2Vdmhv2bMlcINBU51i45ofUbvePYATfokY+QGytwVDSbK+amcwLuZ10w=="
   },
   {
-   "id": "1555",
+   "id": "1554",
    "text": "نص الاستماع: آداب التعامل مع الوالدين\n---\nما المقصود بالأسلوب الراقي في التعامل مع الوالدين؟",
-   "type": "mcq",
+   "type": "tf",
    "options": [
     "إظهار الحب والاحترام والتقدير",
     "الإكثار من الهدايا المادية",
@@ -30528,10 +30924,10 @@
    "term": 1,
    "topic": null,
    "h": "1d3a288ddb0c2b1f",
-   "x": "RFnDSPQ3rSVlOxJR34fsOE8lClmW0rjm7m82nO9F5k8GfqORkqju00WHJT0/iJDBn+c6dUbUBag42rmITO2pbpKxoRo1LTsr3khpMdPWMPGccmVNSMz0V9QtSP2nhBBmPvv4kg5B6rf0UrBR4e1uQ2cO7uCc1sh51QuGL5tD1LX9bjnhhJ+oqGgb60cEn3TRG6tibtlfo8uKvNJLtA=="
+   "x": "+nF83T1Ur1Z433gpox1ork4eSXfdGhy3PfU+ktdgbXpqpdQ3TPY1UNpjDlvbziB1va+Z1pVxFmn6kVhmX+zkJrHzD75IUDPE4nyr8U93ckj/KRVLPPLYWBjHIHbVU+fOZZlq9gNDkFAueigdKyQU2fGAz80QVtIHqzR++jhAw/b/7YZ+fc50haZsY3xj1exulRKrTDGqEE8gwJWt6dUfFJNwP/0gEaT94j8LEtfuqeycyUg3JOm98Bhdst100kWV0oUpYbYuRdQUCfxoA8zI7nvkCSV/qL9yE7XVD9bASPiZ+r4A0i90f2hjd2f9Ve64Tr3z8ukPl2reF8LnjRWIFaIG07+dpeSWy8F71HVJOaBqB5SlQQOp2g=="
   },
   {
-   "id": "1556",
+   "id": "1555",
    "text": "نص الاستماع: آداب التعامل مع الوالدين\n---\nمن أهم آداب التعامل مع الوالدين:",
    "type": "mcq",
    "options": [
@@ -30545,10 +30941,10 @@
    "term": 1,
    "topic": null,
    "h": "c3c9241838315f79",
-   "x": "51/LbSh/mWI9N4HP/3ecOp07/DIxIN4K6PxTMP//4/OGeSYBGISwkXnuBaB+yFEg+nI0Y2ch05ZuLalxvXYOlFm9IPfkP7eSzRb/xtC7Opee0qChqSw5lecCewVAG+rpHZ+7MKy9i+mCKqNBMvyBZ4NB4wlwBe5olyE6i+uWjvnkBjUwe0HD6LBe4tkYSDqPP5vB6CAd9CGZ"
+   "x": "yJOYc5OUPCt3ktNSlgLvuFPyuXF8rTbPKQuQ5Yj/++Wi77WlpIY10FJsQjXA6z83mtaw2bMR8/OT/Ng6hxuthfvM1VZLPY4HtNZ6pCINI+7rZcyLBvV5KR36Hnr79WMislSG4fMMvDOOvKibqgCkII0fnxW6zDrXBBMGOW/ihKZauth/FTVLuQXQYBvrliD9oEckxpWVPclt2BnxHQFfSFj+a3y5PnQtwY1sVWMCnQB3svqQHKE9Av0aHKb0h9Ayga4EQQFqaUirDkYZYcLQZvocrDvQqbBtCQ=="
   },
   {
-   "id": "1557",
+   "id": "1556",
    "text": "نص الاستماع: آداب التعامل مع الوالدين\n---\nتهدف عاطفة الوالدين تجاه أبنائهما إلى:",
    "type": "mcq",
    "options": [
@@ -30562,10 +30958,10 @@
    "term": 1,
    "topic": null,
    "h": "2afd5a0b59e1c898",
-   "x": "YfKbTLu2LuDM5qNeT03Xsnu2RM81bMlN5L/a0UJW7oLYIHtxsedY20k4AQkbVaYXkvw+bDXb/ODu/X9VQ8day7gJvYhNCA/Xv/Y4IoN+8Sj5yxmYfmX/0UJnM5r2jZ/iXpFxnfh91QcBw1UEKsypWhmG/+t2Xrt3eze07iS8ScQe3/ocIJAHL/BSShqS0UpaF3LNW+wxJaxFGbo="
+   "x": "bC4l5pCqSWrF9e2aeoI/D780tWkglEeCZp/5Wvj6CL1wpmLnhGBaRoff5HpYvlkgC/CS4NrR3UsA8FLsA1CmBZFpAGcPqVH8oKYFS0EIW3XKw1/imMZi2pcRhdU4XkG2rL+11JDDXaFhpMAITEboigclDOhMs712IFcFnCS0MN+sCbYlT0H84M/wS2DjVR/ELvF//tU6dsNqLIc="
   },
   {
-   "id": "1558",
+   "id": "1557",
    "text": "نص الاستماع: آداب التعامل مع الوالدين\n---\nتبني آداب التعامل مع الوالدين شخصية الشاب على أسس من:",
    "type": "mcq",
    "options": [
@@ -30579,12 +30975,12 @@
    "term": 1,
    "topic": null,
    "h": "5305bf9f0b776320",
-   "x": "cbxb+AV2blojcoLveSjb0JvAjoiPRWe1dr0DdSAGP5UaDROklFZ7QSuZKkoSZwsBTZlvYsGgHTNyonJLoaujshKS3MCz0bsaXoaI7ChGb0S4BugvMrN9EQJ8JoavPjSGmGOdgVI+zatE9oemJzfmxDwW0pH1Uw7MJUIv3Y7eg6+IyLWpvmmF"
+   "x": "xtV9ZqKvxNJP1cMjYF+t68LORolVXjclPLpupiAf0zVJKwNL5E103cajaFbb6BKMLQ/Z9L6u40KLr5cvvv528HpO+tog4KhNhyv+zl2gy9NacJUSoj4rGNIgsBduuuk0HO+5SR3zI7l4ce3jHwVv521cebipDAo7c/vmsVZX9zxAD/7cQLwT"
   },
   {
-   "id": "1559",
+   "id": "1558",
    "text": "نص الاستماع: آداب التعامل مع الوالدين\n---\nتختلف عاطفة الوالدين تجاه أبنائهم باختلاف الزمان والمكان.",
-   "type": "tf",
+   "type": "mcq",
    "options": [
     "صح",
     "خطأ"
@@ -30595,10 +30991,10 @@
    "term": 1,
    "topic": null,
    "h": "235e656983491830",
-   "x": "WVyKRM+zmjJUY1p2jds4Otl8RfeX9gx4EhM56dvHVSMoyO+D2HfFsWTS7Vfufn/QCt7bPgU7oRnz+S1JpB6MXh9FChwST8KXmQxpnTA8Vs+owqhwZpRE+B8Y0E1GyTRsFLRLSfnPzdTNsrjm7iRISBHKf4RR3Ke/7eh1U3To"
+   "x": "JR3icRNgkFDguYxDx9H20TrNA0xkJWaJOCOnzIgT0bPfbIjGN28McQkcFfxaJ2v6ydDbms9r7ozJCEdbhWCsb3XzDjoDfBJoZz2KV5gIdTMt2KsUB5o5d4WqRM2iDGQn1SaBa0p9VsbIpeDQxbu/HCZChtJVUXC/cSaYXH1VJkll53dfxB5lWHESSNrWg0BLYwNr9mc+MOFTEABgCYi3kzdbOJ3qKhR/ZrzdOfbXIuYe6rcZadYmYirqVuMxa6tI1CJ1urnB2880B5RM0HtrI4L4CLl1Cu3uV3vE"
   },
   {
-   "id": "1560",
+   "id": "1559",
    "text": "نص الاستماع: آداب التعامل مع الوالدين\n---\nقد يختلف الآباء والأمهات في أساليب التعبير عن مشاعرهم تجاه أبنائهم.",
    "type": "tf",
    "options": [
@@ -30611,10 +31007,10 @@
    "term": 1,
    "topic": null,
    "h": "30864c091928686f",
-   "x": "ZvYgCY5OnxKkf2UbsH55ZN57TsZkriBRXgU4PQ2oBpZ9NYY+i6go+sHlLGD/px1QMvSXSl2ng2l6tX/kmLqgXcHnIpbJh0nvCEPJQUpvOYw7vDIA3GH3n0Qau76pw+4ESlfJQBA8n/6Z814LnQ=="
+   "x": "a/wlPeHKFNqrpo4o4qFaL0A14FHO3GumV2gVry+10TiLPIGEFNHcKYHgBudue7uSAvB7sFq+IPfamIQgQbiHeSMmls6ChMWsbQsDSum3s7AUFIBV/ZzpnqvrHwA8E9jJcw5DbwauqumWwIBCA8Oc7fdUiw0E0/1fnhcx6trKqxJEZJTJ+oaiL7t4OxP1M6i0s8xmhpSOoulVj+FAF+jzLhPjVAbHlLmQ97ePuY4p2t6yHeizRjQXOA3l9HwW8ush3u9TpzVVoG0iTwKmYQljjZO6+UB90zHlbL+PnqU6wj4jgwQZxOuCKVLg6nVpp4VV9pQgV1UCAxiDYinSmRtzGXok5sTVCP6gX8vL/LbW9VWa6RGTIu+rzZ3Ger49+ynIqGFZgX4BR7Ez60Y0PVRp4bDOmxxEBbrqNqSbk4MaFKSJHcrjSq/gSwW2"
   },
   {
-   "id": "1561",
+   "id": "1560",
    "text": "نص الاستماع: آداب التعامل مع الوالدين\n---\nتساعد المرونة على بناء علاقة أسرية قائمة على السكينة والتفاهم.",
    "type": "tf",
    "options": [
@@ -30627,12 +31023,12 @@
    "term": 1,
    "topic": null,
    "h": "d4d351eb1707a4ac",
-   "x": "8ZVdZemGl+gT4nNt4IagBKnhb2eo8rNKehWMRm5XQU2L+Lh+KWTJ1AYKXM0slRYxD9AzxBPdayQCtFqoqPKqHGOc9l0ojP5PQS9d6I+RdMNid2grjXC/le59yjkycCcSk/Yk8Tp2uxTjfrZoVQQD2Nn7AFi9g7I="
+   "x": "C+sJVRUuwjuCJaVjPLo7547Ug7ueAW+WHmEmVjn4lDGgtHOSRgLhgE0JLxJIXztTICU9Ds6yRcSSvPBNEZBLflhsKjtdzu13VlbqTD9bXlbnlzyL0cdtkFR+KDEfI+Gb8fMkpN/boIjTpCk8jiUFqbU3utH7E15F/u1NhPNvzEasJvAfpEbEQAHRR0ZsNQyP7aJ9dE0IuUsHEDDPEijhuWUivKvyCkBiO3Ib8PDy1JGMRC0Huw=="
   },
   {
-   "id": "1562",
+   "id": "1561",
    "text": "نص الاستماع: آداب التعامل مع الوالدين\n---\nتحلّي الشباب بالتفهم والمرونة مع الوالدين يجعل المنزل:",
-   "type": "mcq",
+   "type": "tf",
    "options": [
     "بيئة آمنة تسودها السكينة",
     "مكانًا للخلاف الدائم",
@@ -30644,10 +31040,10 @@
    "term": 1,
    "topic": null,
    "h": "3a0b20834b79b671",
-   "x": "G4YqlS1ptDQlG8TJRYLUigH+0gzE2t0Rz/suhSrDFLFtpWezs2UsgXCxsX50lSS/UXLPlAq445i4OV3HC9mMrKPiQ61G/dDNaNeBKwriy4ZAKzxeR+xkOcBKu+8QW8q2oyFcApviI9j9YYNudfTc/kfBGSfAvAJAeAB2I0L7LNQJhICUUYZDK4a4lNtB"
+   "x": "ZayrsD7B6eQPkFUGTdMUt+bGGXaLwPtJgqA7YCCZ5SXMo/sPcBjarQuvVZv9w6OA7FLXG4cOualst0dhUUUSpzPFAKgUUMXzZ8RhjLcJFoBYOlUM+IjU0uDlm23nLz/WT1oJNAFYFC1TPH7itlOh2HqIISGAmWeFhij3UGzhjz6BAums2t3rO1blLzEhnG2PKqMdWae7P7jev1w3/8d57vhJ7UpeEjA1ZMARQWc="
   },
   {
-   "id": "1563",
+   "id": "1562",
    "text": "نص الاستماع: آداب التعامل مع الوالدين\n---\nأهمية تقدير خبرة الوالدين والاعتراف بفضلهما أنها:",
    "type": "mcq",
    "options": [
@@ -30661,10 +31057,10 @@
    "term": 1,
    "topic": null,
    "h": "6cc7c6e4918c80a2",
-   "x": "MtxCsindVa0+kTJm2YS1FV89/fS89Y5iOkWN4YhpZo75mmsWccqiNph1+hpUfkmJLVpRNZtYBVYNE4TIoNYxuEfK+udh3dQ7EMcZcEsksEEVayPgM5iS+JlpWP+kT3oaD66buGYy4gHbFjUW2k90of3DtHU5Xe9d3DjCuymn"
+   "x": "LVfU5YuLm5EJdGC1Vu121gy8XW5vjy2bTHk1lh3lLpqDYJyCD8S3JuIfqJzadb6XeS2d/jXlzWyqwe6gnz8uFLGC3j02GbUgxAf7AwQI1/oIcFy8ar7/TOsX7WwUBKI2tGmmfdNpm5GIYNslkSd9kTWX92fNNCK3PvJ6hdwr"
   },
   {
-   "id": "1564",
+   "id": "1563",
    "text": "مراجعة على القواعد النحوية\n---\nعند جمع جملة (الطالب المجتهد يحقق النجاح) تصبح:",
    "type": "mcq",
    "options": [
@@ -30674,14 +31070,14 @@
    ],
    "stage": "prep",
    "grade": "3",
-   "branch": "nahw",
+   "branch": "listening",
    "term": 1,
    "topic": null,
    "h": "230ec7edc3158b8a",
-   "x": "7ifjUnX7CX02XRmosfNGzPLNAwo23PCRMZ2UeT0AklelY7NR4L8MrGn3e8BihjCW16qE7ayMgwjPwQffDi1To/aaH8PSAwrN/NLU6QCczCy4Cg1kuerGeb069ErBRhWShmcpY/ZGkNk/eg4wJxRVGvbNoSQBV8wa"
+   "x": "g/chV7JmNtaAhKPC16U8tFVwTlZJ8FzNSsk+htsXP5KRdDGV/JACt88rMAy8P/GLznkIew7DHFbBB4a9O9mAov8igWrdJT7qIsz1t+qRhBgQxE3SIWq2moMLcjSJhoZP8armohGSIyaZDSk6E62kY3xFJuVG9OakHDk4t0U="
   },
   {
-   "id": "1565",
+   "id": "1564",
    "text": "مراجعة على القواعد النحوية\n---\nعند تثنية جملة (المواطن يحافظ على ممتلكات وطنه) تصبح:",
    "type": "mcq",
    "options": [
@@ -30695,10 +31091,10 @@
    "term": 1,
    "topic": null,
    "h": "230caaaadaac4e5a",
-   "x": "vAqE1tYB874dIF2QWBrTWqv0nO/bqSQPXyKibclLbfCh11FnwGUhxqn0fSQHT5Boh0ULd8ebm0GX8+kZafg+pGYjhxAmWnumVKZzzGftD6h+YkCiuntl/DW+rBxtHt9WJUsFa0D3RTwheNeF2o46OGZ2GyLP1OfbPCdj8x6Qf3laDOy9jQ=="
+   "x": "WnXjsG4v3E97aIFEbLHGpq4tuuwgB6nCBX8Pa3swOv5hmiCKbO4y7Gr4GTSVNFeejErcCm9QjTtFIk+jIusnDDroNkH9X2KCfc+CNoZcFYpklV4bN+EAAc+mM8xFyi+Et1rWZhEgiuGA/aubP8pxIWLHwRhU9S6PYzgZT567n3zednf9eOZUsQ=="
   },
   {
-   "id": "1566",
+   "id": "1565",
    "text": "مراجعة على القواعد النحوية\n---\nفي جملة (يجتهد الطالب ويحقق النجاح) الفعل المتعدي هو:",
    "type": "mcq",
    "options": [
@@ -30712,10 +31108,10 @@
    "term": 1,
    "topic": null,
    "h": "5d3bd5abd9fd98b1",
-   "x": "YiLSk3kpg588kU3ax2BTgHAwRXjesUVp1yNZe+dsFBaVpZJXvoC6asyuSNe69NaJAP3Kpv1EGPwj8+Jk7ZKlnzzrc6YGnqM6v0BZ9aPCuIDaQSx852HqfBQxTRFIE2sAB7tFlY+ThcEbpGgnaEYEz6IMKHzbIlU="
+   "x": "LseW2vOhNwahlFPkbL3/KAQVvVXTe5TrQX0KkR/LTtKuSY1aXtAN9uoQw1Z/8/mVt/LRNPGSbKqep3158vL8MacFanTabk5VfZ5UCA7V9LFqYVaS6M1He8bwaHPuP0pzLgfgPAaeHth8HpeuDMm9j1QaruphMiNw2YaZc2ljSyKxa0+0JJnzkpMdkFdDUJ2upBsjKl9F7/xio8vc6bwsXeIC0HZ7tiI/BLSOZ7tSc5edyHRhjlv1nTg="
   },
   {
-   "id": "1567",
+   "id": "1566",
    "text": "مراجعة على القواعد النحوية\n---\nكلمة (المتفوقون) جمع:",
    "type": "mcq",
    "options": [
@@ -30729,10 +31125,10 @@
    "term": 1,
    "topic": null,
    "h": "5830c41626aacde8",
-   "x": "IugybDKcvaHlT46OxYgpBQT5jcJK0tiyR69Mbxd49rY/05NQRtO4979IMTqZXLvswFBtlZCaMLNZLO3MM2y1jh9A34qiUBBab06ah2gm5N+kToL8+lgU8IGJaJuSdzM="
+   "x": "paCZj5oLlHxYkS63Kjwc3rNQye+5sbBhziPBTnY/4b3zgV8XByzbAmiO2QZT/MrJ4JqjXhyoM8BZBiPEnEBJQZBor9PVaaxVG6nnlG2HB03RcirgBdx2KZT+YtFWzA7TrQ=="
   },
   {
-   "id": "1568",
+   "id": "1567",
    "text": "مراجعة على القواعد النحوية\n---\nفي جملة (عاد الطلاب مخلصين) إعراب كلمة (مخلصين):",
    "type": "mcq",
    "options": [
@@ -30746,10 +31142,10 @@
    "term": 1,
    "topic": null,
    "h": "029dfd77026bdcc4",
-   "x": "3sZbB4GOh4YhbPtKZOO8yDf9PoEYm4DCP/4j9PIP77/hILNDpzSQ/jQSEmTgnevFFNP5faI5+mHZsgSGDrAtFazvEwi6Um2GQNm/tclJVjV9RJOay1F8lVwromT+OQd1kn0ZbhAOuJu/4TDPJwW5pyJm"
+   "x": "JqMdBAjqc81ITwzgOqJmhjwbvoPjxQP34ZESnnvsk0BgAciNwCN86Q/kw2JWE53FarbIR3niNep7LOYY901MlXG2eW8icAwQGRuTI2xV9205CqooPBn76QhmNx/JbV1DcZS/CdhqDWYsDeZ+ZNVZwZNpLIIqwP8vrkGM9QYys2pkJVvClupt5vpsv8AZzb7c4VMnRjPzUwA="
   },
   {
-   "id": "1569",
+   "id": "1568",
    "text": "مراجعة على القواعد النحوية\n---\nفي جملة (متى يجتهد الطالب يفز) إعراب (يجتهد):",
    "type": "mcq",
    "options": [
@@ -30763,10 +31159,10 @@
    "term": 1,
    "topic": null,
    "h": "cc7639a4da67966c",
-   "x": "JyYmxX9lEsfn+tUpDl/rdxCgOCvymkQ/RtMfmwVyaYT7KiIjJJ7W4K0pUgCw2ZIgvaORtywTZJGRPbR62/4kNUxCb7F0ekMKjADgZ3UagxewIzTg98NyMW6ggxnXmhbelB/k5TO5DM+X7AURr1U="
+   "x": "b1RyMRA/hw1dMkpg8Gqgs+NUMxsDFOjJaJaVCrOFCSSwICa8LupEAeXC5MUUBRiyMC24FgVSx+H1rvUxdp0XrAo8suPXhx/GZOdPVVEoWBAZnwguOuQxcfsYJ2ihyJgmMjqVh9TmJgpwXFRRWf4HMCNMms2cZAQhOKZOIf22SxsJKXJUCvZypW7WMXd3EMl8cmUWexWtmK5b3FELYw=="
   },
   {
-   "id": "1570",
+   "id": "1569",
    "text": "الإملاء: الهمزة المتوسطة\n---\nكُتبت الهمزة في كلمة (مؤمن) على الواو لأن:",
    "type": "mcq",
    "options": [
@@ -30776,14 +31172,14 @@
    ],
    "stage": "prep",
    "grade": "3",
-   "branch": "imlaa",
+   "branch": "nahw",
    "term": 1,
    "topic": null,
    "h": "9b82fb04e55020bf",
-   "x": "tITZlHARV7Cpxo1oNUeYsqG4WpFPYm084qfPeywaOVUebznHRFkd9FuB4ld6Ob43DUVZaX5x7at4Oo1hzP7pHGxtClnomOHdY1M2sPvtyh7BFwhxLVOIbXXAiBB7o+N5+fqTdMM84LfdQ78S7li+ew8="
+   "x": "cdMnVIs03HB6WJU/hw4PqtZBvnpAqm6Ot8PfpJDYmbTiAexfJSaQFYzNh0uSNjU9ev55tQj0UtPgKCtGb2IkzycODns/PBsA/Dh2KM61Figut8Mt6H/lBs7Oa17M7/fikt6NNCRbPX8+XoxUbujlwo1B0kFhmK1zzs7gDg1LOwiQUKS8AXV2gGTrzt2c1yQ+N/rAxBaneX+C967CqE7t/2knxOif41Y7QhBHTdu0dirR"
   },
   {
-   "id": "1571",
+   "id": "1570",
    "text": "القراءة: نص (أغلى من الذهب)\n---\nمرادف كلمة (تتجلى):",
    "type": "mcq",
    "options": [
@@ -30793,14 +31189,14 @@
    ],
    "stage": "prep",
    "grade": "3",
-   "branch": "nusus",
+   "branch": "imlaa",
    "term": 1,
    "topic": null,
    "h": "60423fef3eb0e674",
-   "x": "+APnqjyDaCR7toty7eeD2/4S7elvXMetRNLxvAGztFZAJ/Voq/QaQLIh3l1E+TullrXw7O0RzsvfsmYymf+uBA=="
+   "x": "zy4gWhHDv3oSEmBJBCF3WJJJMzEg2aoqE4NJ2ZlfL8hCDcPsy6ybHeutyYTjgFNW2H/ST9OAQZ+qbIBX8MNNaQAbUUOx7WV/16Hmu//Jbrf/pdbgYbi31Do="
   },
   {
-   "id": "1572",
+   "id": "1571",
    "text": "القراءة: نص (أغلى من الذهب)\n---\nمضاد كلمة (الرحمة):",
    "type": "mcq",
    "options": [
@@ -30814,27 +31210,26 @@
    "term": 1,
    "topic": null,
    "h": "4a792b5aa3b00053",
-   "x": "ZNcKiex5vW8QEHv+WK3w/6QiqDSSo9EteekFR/Q9Vdpo5Euw3RM4UiGOZIVPIpbF806HDx6189R62qDj+GFQ"
+   "x": "sJbZb69b479388J8T2EYjGDFhaEsXQP7RYSH8WmHqMcDFzM7ejcgVhSQBiRV8zFwuT59CQEFmI3I81Xmz3JDEPPpGIDtaS7t0F70WLauDKaYKg=="
   },
   {
-   "id": "1573",
-   "text": "النص الشعري: تحية للشباب\n---\nمرادف كلمة (حباهم) في قول الشاعر:",
+   "id": "1572",
+   "text": "القراءة: نص (أغلى من الذهب)\n---\nالنجاح القائم على استغلال الآخرين نجاح حقيقي.",
    "type": "mcq",
    "options": [
-    "منحهم",
-    "منعهم",
-    "سألهم"
+    "صح",
+    "خطأ"
    ],
    "stage": "prep",
    "grade": "3",
    "branch": "nusus",
    "term": 1,
    "topic": null,
-   "h": "cc1ac025eed150dc",
-   "x": "JSiPMX/0f8Mlgm8Wurbnouf510KL1qJrUicM6Rr4imzMYFmcoHkfuGeUx+AEAIhw3/B0BDkgfH+k/mAHIVYOZkUIP18f9g=="
+   "h": "d421221e1544ed58",
+   "x": "rk6nv6vPZYjkEXofSeZiRiFeEinOumrc//e++U1Db4ETn6mxSzZzbayodUnhOcTXMb6mQQtyAG38HowysRNeZd91fiPrdQMu96JADqR6PSqNOgXSKNiglsGCfGiYLgxj+/LQZAyUAU6Oz4tW0gOJ4FM1CLDhbsBgQrtec6u45IZzTcIR+/4CpfeTkrgRY0iJim0I3D1/uAlZ6y1NZO3UQ7nsiOH6zwOWXJHEuS37ECZzNOV5sH7yNodajyqgjzYHLI7zVnwdIhbiwAEllQ9+HkLv0Pw="
   },
   {
-   "id": "1574",
+   "id": "1573",
    "text": "النص الشعري: تحية للشباب\n---\nالواجب الذي يدعو الشاعر الشباب إلى القيام به تجاه وطنهم:",
    "type": "mcq",
    "options": [
@@ -30848,635 +31243,10 @@
    "term": 1,
    "topic": null,
    "h": "76e2991b9f808280",
-   "x": "OgmYC+YfX6qdzy8YlmHGEzIbGJzgikyrmUc544Hv08t/KfqArHfLG8ukKjifGXTNx+A3CTgC7QyPeeDWcORv+u7Y5fkmWHGSOZ2SIufI7TklJlPT+vR3/uuu/iaA6P6frQgFysikPy2zP5wz3iVvFx2md43WUwKnApbE"
+   "x": "AFHxwlGM04/8+sMHxYOIKS3iFO5M7Vtcg2KvP7IVVRM3AwepIMF79usDJshYY2tOwgXFL7x1vr0XdUZIulVojKWL1BQUXV/6//g2Cr0NRy49uN5AJvKHqTmRrHs0Ar5NHAWVUHNWjK0ZTxNshciCT23IXZlRX1BbPDVeNy9t4xjBPClX+Y4c57qv/Zzqzrg+gbu2NXsQq8kGHHFifcXsnOZ1WpKUEenjiNCA+BpJkBMxCA=="
   },
   {
-   "id": "1575",
-   "text": "مراجعة عامة: اسم الفاعل واسم المفعول\n---\nاسم الفاعل من الفعل (اجتهد) هو:",
-   "type": "mcq",
-   "options": [
-    "المجتهد",
-    "المحبوب",
-    "المنجَز"
-   ],
-   "stage": "prep",
-   "grade": "3",
-   "branch": "nahw",
-   "term": 1,
-   "topic": null,
-   "h": "42487760f4a83c35",
-   "x": "8+ptcUF0qhHc47CJ8IfExDhmRsu41Eaw7liAxWzDFaClAG5yW7YqTzAsdpCtivdWD5yKvW3twEOIicY5qh2YnzeqczN3XB3UqswT6T4OZNqxoCvBSgX4ZpdPNcoy15k="
-  },
-  {
-   "id": "1576",
-   "text": "مراجعة عامة: اسم الفاعل واسم المفعول\n---\nاسم المفعول من فعل غير ثلاثي في فقرة (الطالب المجتهد محبوب بين معلميه) هو:",
-   "type": "mcq",
-   "options": [
-    "المنجَز",
-    "محبوب",
-    "الجاد"
-   ],
-   "stage": "prep",
-   "grade": "3",
-   "branch": "nahw",
-   "term": 1,
-   "topic": null,
-   "h": "507e9bdb7928f0b6",
-   "x": "FyQnBd5hbCG2gbLMWvcplwK7uQ/CMl7oEs2fNuejkc9MEAFMo9SEAKLkxlKNpZEjlSGO/b4xVi9ytIKZg5eiUYruSllGIHjnHmqRPenYECJAQVf3wXGH0krH3gasRAB5rP0PdNGKSeY9QVApqcmjq+thmd/zNDg="
-  },
-  {
-   "id": "1577",
-   "text": "مراجعة عامة: اسم الفاعل واسم المفعول\n---\nفي جملة (الطالب المجتهد محبوب) إعراب كلمة (محبوب):",
-   "type": "mcq",
-   "options": [
-    "خبر مرفوع",
-    "فاعل مرفوع",
-    "مفعول به منصوب"
-   ],
-   "stage": "prep",
-   "grade": "3",
-   "branch": "nahw",
-   "term": 1,
-   "topic": null,
-   "h": "787e54b119b6221d",
-   "x": "fIDgFkhYG/wpKi5OWwVBTX4ZI75TunRDO89I7/fuw+Yg6eww5i+y90gyiAB/k01kGiP/KkmTUuWxfbh2ozcsIC1EBuMAnCKDE9Ic/Fuhy9dpin3A+7z0u2Y="
-  },
-  {
-   "id": "1578",
-   "text": "القراءة: نص (أغلى من الذهب)\n---\nالنجاح القائم على استغلال الآخرين نجاح حقيقي.",
-   "type": "tf",
-   "options": [
-    "صح",
-    "خطأ"
-   ],
-   "stage": "prep",
-   "grade": "3",
-   "branch": "nusus",
-   "term": 1,
-   "topic": null,
-   "h": "d421221e1544ed58",
-   "x": "QpS+hp8VBZj7rFmxpWMct2Lgg4M7u1MJnJG0Q2pLa1I3Adxk10nyLMLS/gQgAE81ZLI2psFTFKgzNo5Og1fRPQObqzwZYbL+trON1I2hMjz5vnri1eVePUe046rW7AaDRY3VOgZGCOQGvh4p1xTQlP2xRM5nhtU59WfjQRZdSKcOqcNE560QJidO3RalqmloikvQKApPHjZCklC5vW1z0r9vpcEEPI+oCQUu5VYK9XFmJVo="
-  },
-  {
-   "id": "1579",
-   "text": "القراءة: نص (أغلى من الذهب)\n---\nتسهم القيم الأخلاقية في بناء شخصية الشباب على النزاهة.",
-   "type": "tf",
-   "options": [
-    "صح",
-    "خطأ"
-   ],
-   "stage": "prep",
-   "grade": "3",
-   "branch": "nusus",
-   "term": 1,
-   "topic": null,
-   "h": "85e1d4c1f22f4a00",
-   "x": "LCH2tVAiqMcENmnlCDO3f9SMkMtta1klk8sHZ4Snp/MAXoj4O9c/cqfElBOa+/RVjLheblmLG0y4EWnK2sEWv29gMDpfbcuFFmh+1R06nem7eVn5lY4DW2tFNxQEdHq9KA9QKnyJ6ojUKTfgRqiKH2gbSbnjR27+FoDk04JfwLJoNcyMD3RDRQ=="
-  },
-  {
-   "id": "1580",
-   "text": "القراءة: نص (أغلى من الذهب)\n---\nالهدف الأسمى من الرياضة هو تحقيق الفوز فقط.",
-   "type": "tf",
-   "options": [
-    "صح",
-    "خطأ"
-   ],
-   "stage": "prep",
-   "grade": "3",
-   "branch": "nusus",
-   "term": 1,
-   "topic": null,
-   "h": "b848efbd48bb0571",
-   "x": "W0ApwdlhHv8/ZB8vxAylKVv/2uQQ/D7+HMGWjpG7exmu5oN8aK5yLE1HVfK7tg8Lcl29PA1DpXc8aq8fsP/xRR/s0MYSbXdj0h8w7FpyVhlBDf3nlA7xrQD/tly9QM6smblRkDxCct00DNNOvI++nEdGHofOMGa/kYG49s+5GjjJg6SDl1lHdmaQOSZIA447E4rG9Buve412"
-  },
-  {
-   "id": "1581",
-   "text": "القراءة: نص (أغلى من الذهب)\n---\nتؤكد سيرة محمد رشوان أن الأخلاق تبقى أكثر بريقًا من الذهب مع مرور الزمن.",
-   "type": "tf",
-   "options": [
-    "صح",
-    "خطأ"
-   ],
-   "stage": "prep",
-   "grade": "3",
-   "branch": "nusus",
-   "term": 1,
-   "topic": null,
-   "h": "59deaa40f8b34136",
-   "x": "QNxy2q/aEW9pwsadq0nu80un14cP1MhMq7NeWMBlzHGvEr2h6mGsBdcxw6+gCBgPeo2DmTuQe8XUuxH4kjSktYqGIEWF15kUVIIcwZvQvdxNjXq0gDyXIiDpwpM8H/v0Pes/nEkxAvd9eWhcwwcbuIpBPsU80hbqLK/P1+4KYLY/1+wLk9dEPART"
-  },
-  {
-   "id": "1582",
-   "text": "القراءة: نص (الصداقة)\n---\nالصديق الوفي يحفظ أسرار صديقه ويخلص له.",
-   "type": "tf",
-   "options": [
-    "صح",
-    "خطأ"
-   ],
-   "stage": "prep",
-   "grade": "3",
-   "branch": "nusus",
-   "term": 1,
-   "topic": null,
-   "h": "46040b131e6ff1b8",
-   "x": "ysz+YZLI/a9XLYJdpJid3tRoy1azk8KqRSFgCktym+Bqz8JdHc7AWz1NswTt/pa86wlgPqY08zxMXDbr624+8mcdiW43ZImo5kOttNVnkmUkx978NR2+KJzPbQ9hOE8UdXOopQZ0jKP1T9SR3w7+aHYBF5QjRMzHgJlhQX4="
-  },
-  {
-   "id": "1583",
-   "text": "القراءة: نص (الصداقة)\n---\nالإنسان الحكيم لا يحتاج إلى استشارة الآخرين.",
-   "type": "tf",
-   "options": [
-    "صح",
-    "خطأ"
-   ],
-   "stage": "prep",
-   "grade": "3",
-   "branch": "nusus",
-   "term": 1,
-   "topic": null,
-   "h": "c11675e2cf19b63d",
-   "x": "TmwTZ9zNquaLqYMMNCrDDkykIF87NySSyZeB6yEt8xrXZQhsMnAgtJik3z02WquRXr0lV7sa0GkpOjxC9kdp7AqaBzg2vYn+NWPCTc3Rtm0vtV0QtEaxexJuIv2x9obs/5ITT3KYAU1Rbx3wUnvEZNnRU0kWjN+F26S79AvOsgDE80LVa/vLKh+Y/6Ewxf8InZNlZThOIhdy5qyGbg=="
-  },
-  {
-   "id": "1584",
-   "text": "القراءة: نص (الصداقة)\n---\nالنصيحة الصادقة من حقوق الصداقة.",
-   "type": "tf",
-   "options": [
-    "صح",
-    "خطأ"
-   ],
-   "stage": "prep",
-   "grade": "3",
-   "branch": "nusus",
-   "term": 1,
-   "topic": null,
-   "h": "ce1972cb1b65811a",
-   "x": "CerSUbkAA4dt6RJvTjiZn9FRe55UaYtzWeVoc148IMCMPapKKCpBqUy7VLUVIDbW9lfHQ+ZovI8e31+AbiHDH5sPeeD5SgQ2VikNRyNwzY4mTzEVN6/+MhpirXnoYnRF+upO9j/hW1by20WGiN31BvGp0eI="
-  },
-  {
-   "id": "1585",
-   "text": "القراءة: نص (الصداقة)\n---\nدعا الكاتب إلى اختيار الأصدقاء الذين يتصفون بالإخلاص.",
-   "type": "tf",
-   "options": [
-    "صح",
-    "خطأ"
-   ],
-   "stage": "prep",
-   "grade": "3",
-   "branch": "nusus",
-   "term": 1,
-   "topic": null,
-   "h": "d6a125e937bae8df",
-   "x": "Uw2RU/rXYBWCiybia5Xy1vUq5XyFniI9SM1aj5kji3TlZXv4fAk2ivrh6tg8m3IQmxj6tRW66yQmUxOBAKjU5Q/O/3KigFezjMnbbx63+c9bwVjOuqPrzrxD1LiAINvOKtfFc4fDBsI6LbG8HLIRT4CUYgirCw=="
-  },
-  {
-   "id": "1586",
-   "text": "القراءة: نص (الصداقة)\n---\nمضاد كلمة (الإخلاص) كما ورد في نص (الصداقة):",
-   "type": "mcq",
-   "options": [
-    "الغدر",
-    "الكذب",
-    "الجفاء"
-   ],
-   "stage": "prep",
-   "grade": "3",
-   "branch": "nusus",
-   "term": 1,
-   "topic": null,
-   "h": "ac275b545d85e7ba",
-   "x": "eAHFrSSRrRK3HvayNdMWo4nfdl0B1OlQW6suuXouNbl/Llt04vI7RlkYvn0w8FPvBcUQOOKYQBEzTClYZPDR"
-  },
-  {
-   "id": "1587",
-   "text": "القراءة: نص (الصداقة)\n---\nمفرد كلمة (خلصائصه) كما ورد في نص (الصداقة):",
-   "type": "mcq",
-   "options": [
-    "خليصة",
-    "خاصة",
-    "خلوص"
-   ],
-   "stage": "prep",
-   "grade": "3",
-   "branch": "nusus",
-   "term": 1,
-   "topic": null,
-   "h": "23db0acc33cba348",
-   "x": "w6PXVqSylrlU1wVRSR53W9/IhF1yLEPj9zU6082nsHp8Svcugn2NEMDj+A6Y798eq4YZ/mwCMMfdZlAlooA="
-  },
-  {
-   "id": "1588",
-   "text": "الإملاء: الألف اللينة\n---\nأصل الألف اللينة في الفعل (سعى) ياء.",
-   "type": "tf",
-   "options": [
-    "صح",
-    "خطأ"
-   ],
-   "stage": "prep",
-   "grade": "3",
-   "branch": "imlaa",
-   "term": 1,
-   "topic": null,
-   "h": "b5a0e389e8c5d8c0",
-   "x": "EAMu/q44UcyHdH/Ud9hUt3K1Q7YYZexSV8WWLQXhTSGm/nfR7td9V0HNnDzbO1SXm7CNkVBBe16kcx6MKUym64j9d4lIMuayRn4rRTlaaRx3D2cCx0JUJSS2an1IGo6oVrqSn5KqQfjGdOrATao+"
-  },
-  {
-   "id": "1589",
-   "text": "الإملاء: الألف اللينة\n---\nأصل الألف اللينة في الاسم (فتى) ياء.",
-   "type": "tf",
-   "options": [
-    "صح",
-    "خطأ"
-   ],
-   "stage": "prep",
-   "grade": "3",
-   "branch": "imlaa",
-   "term": 1,
-   "topic": null,
-   "h": "dbb328e6437b9598",
-   "x": "tVOZm3obSLRHhqs/D7IR7cbh+o7ao/MtX94qSC5Ts7rXSzMDoauQEHVMAqSIq2d8PMPh8wKr0wpnYuMVBwTbg9CyTQ2IP1PAuqLulcOdH1BivC59CM6XqQa7VuysCT2v8ik="
-  },
-  {
-   "id": "1590",
-   "text": "القراءة: نص (الصداقة)\n---\nالصديق الوفي يساند صديقه وقت الشدة.",
-   "type": "tf",
-   "options": [
-    "صح",
-    "خطأ"
-   ],
-   "stage": "prep",
-   "grade": "3",
-   "branch": "nusus",
-   "term": 1,
-   "topic": null,
-   "h": "115c6d5fd69f5cce",
-   "x": "JXuadr4b/6BC9yJ3pPFUM3fFduDfIh4cHxGp68AC/G003CjCfPPE4oNvNm+46f7mPcq1DXHjuNerE7bmSxnfhbt8dmr9nM6hwApNtnRYg92hZwlPS2BbR2nn8LsTYQVMe5xAC/PjnF3/UP9UiyU="
-  },
-  {
-   "id": "1591",
-   "text": "القراءة: نص (الصداقة)\n---\nيقتصر دور الصديق على تقديم النصيحة فقط.",
-   "type": "tf",
-   "options": [
-    "صح",
-    "خطأ"
-   ],
-   "stage": "prep",
-   "grade": "3",
-   "branch": "nusus",
-   "term": 1,
-   "topic": null,
-   "h": "7c5d5277f13bbcb3",
-   "x": "j4/ATb2nIB7hIJbzWA7D0Dv3xM1CZxVRtQSirv8y4nbem7FPo6xBrCoNAGjeJgGZRrWnfP53YhpyO/o/TmhgQF/k1JBw+szB3/gA52LyokEfh3EXIUBWlHURFI/I31LqtR5FNIHG6tWbrHF7q+cu+R0vXGl/zg=="
-  },
-  {
-   "id": "1592",
-   "text": "القراءة: نص (الصداقة)\n---\nحفظ الغيبة من صفات الصديق المخلص.",
-   "type": "tf",
-   "options": [
-    "صح",
-    "خطأ"
-   ],
-   "stage": "prep",
-   "grade": "3",
-   "branch": "nusus",
-   "term": 1,
-   "topic": null,
-   "h": "3680b408d6a34470",
-   "x": "XotD5O3RcOGf5yFBfhUYV4Rh7b+yNlI3DKVsHU4NgxIVgHlkCdWxwlJ1zhWJmubRjeLgtCkCDg8xSF+kt9KYASOEunKacF+qRKcUUn32Qhj3U+iYC6zoDQ=="
-  },
-  {
-   "id": "1593",
-   "text": "القراءة: نص (الصداقة)\n---\nالوفاء يظهر في أوقات الرخاء فقط.",
-   "type": "tf",
-   "options": [
-    "صح",
-    "خطأ"
-   ],
-   "stage": "prep",
-   "grade": "3",
-   "branch": "nusus",
-   "term": 1,
-   "topic": null,
-   "h": "8d11436830354943",
-   "x": "mHd/11FfF+yVqYjyIdu4x58YYzl8M82sUPo1sY95YWCKN0TdnaAthy5Jf7vsLl9OUObramPpzGjoRLvmpBiXY+6D/9VwFsbgnVBhn2w9qvEjCAnva0UfSrOTSaQrfQtf+W2yb3GYvfrPaD6g"
-  },
-  {
-   "id": "1594",
-   "text": "القراءة: نص (الصداقة)\n---\nالفكرة الرئيسة في نص (الصداقة) هي:",
-   "type": "mcq",
-   "options": [
-    "واجبات الصديق الوفي",
-    "أثر المال في اختيار الأصدقاء",
-    "فضل الوالدين على الأبناء"
-   ],
-   "stage": "prep",
-   "grade": "3",
-   "branch": "nusus",
-   "term": 1,
-   "topic": null,
-   "h": "4681d35861168f31",
-   "x": "dnXAUgbMvZx+4nINmgWDca8YGtJeP7TR+6DCFQ4SK5lMaq4/3G51Z0WT7Z5SDe/7aFJ0ymlmYKDhhb8xU3cvSslZakjsMnhbAvnIvv/u8edZOzKFWYA1O6IrizfNiRDaK0oHBk1v05RiGE26LA=="
-  },
-  {
-   "id": "1595",
-   "text": "القواعد: اسم المفعول\n---\nالكتاب ......... بعناية. (الفعل: حفظ)",
-   "type": "mcq",
-   "options": [
-    "محفوظ",
-    "حافظ",
-    "محافظ"
-   ],
-   "stage": "prep",
-   "grade": "3",
-   "branch": "nahw",
-   "term": 1,
-   "topic": null,
-   "h": "afe44b5327862b18",
-   "x": "91ON2wJu1GvDsnQu87NOM9JUMXDPpCQHmFcDMCSeyADYF0/aXLIcIqFFOHAAhpKrt99DlB23Q1SwaHrLrwWk+l+cy1tmlRb8mng="
-  },
-  {
-   "id": "1596",
-   "text": "القواعد: اسم المفعول\n---\nالمشروع ......... في موعده. (الفعل: أنجز)",
-   "type": "mcq",
-   "options": [
-    "مُنجَز",
-    "مُنجِز",
-    "إنجاز"
-   ],
-   "stage": "prep",
-   "grade": "3",
-   "branch": "nahw",
-   "term": 1,
-   "topic": null,
-   "h": "c4a21cd857a1fd7a",
-   "x": "FY/W9nVMSXBJmsxemHesk9q5B4AyIF77O/J5f9MIuQbqjnZD152o96oevbeuVYTQg9g/N8cRiRjVfC1/TacYmrtlooYL7nICDGhkSIP7"
-  },
-  {
-   "id": "1597",
-   "text": "القواعد: اسم المفعول\n---\nالرسالة ......... إلى المدير. (الفعل: أرسل)",
-   "type": "mcq",
-   "options": [
-    "مرسَلة",
-    "مرسِلة",
-    "مراسِلة"
-   ],
-   "stage": "prep",
-   "grade": "3",
-   "branch": "nahw",
-   "term": 1,
-   "topic": null,
-   "h": "7d34809d250c20d3",
-   "x": "tx4mofzjMy5eMsxQedC/4wNAFHktodkxoVGG7nerrGGaz6uBmLu18D5SJ5DsYb4UTN9u6Ht0sgwNBoIQxDqc395eUEbv1CPHoMDT1DhN"
-  },
-  {
-   "id": "1598",
-   "text": "القواعد: اسم المفعول\n---\nالحق ......... بين الناس. (الفعل: عرف)",
-   "type": "mcq",
-   "options": [
-    "معروف",
-    "عارف",
-    "معرفة"
-   ],
-   "stage": "prep",
-   "grade": "3",
-   "branch": "nahw",
-   "term": 1,
-   "topic": null,
-   "h": "4fbbaf2cca853106",
-   "x": "+Dhcoxv+hrYs/K5YSPsR+HbTpV6ZCYQT7UKvOVHcxQPj5DhDn+/AUpLP+sdSsjzfNYxHl+JQ9AgKnsJ+ZirovEWmrfTibwKbHu4="
-  },
-  {
-   "id": "1599",
-   "text": "القواعد: اسم المفعول\n---\nفي جملة (الطالب المكرَم محبوب بين زملائه) اسم المفعول المشتق من فعل ثلاثي هو:",
-   "type": "mcq",
-   "options": [
-    "محبوب",
-    "المكرَم",
-    "الطالب"
-   ],
-   "stage": "prep",
-   "grade": "3",
-   "branch": "nahw",
-   "term": 1,
-   "topic": null,
-   "h": "1b7a7b7175d939e5",
-   "x": "WMczWX+O77R3Q4v2NYsiZYowU84QKdAxPaQC+wTPwxUj2qrnxb+Z/eSPetqOuPT3hpC1EXgc6Tyy4w17ZjVZnjeXzsN5y9tRySrKdaiJaKU="
-  },
-  {
-   "id": "1600",
-   "text": "القواعد: اسم المفعول\n---\nفي جملة (العمل المتقَن أساس النجاح) اسم المفعول المشتق من فعل غير ثلاثي هو:",
-   "type": "mcq",
-   "options": [
-    "المتقَن",
-    "أساس",
-    "العمل"
-   ],
-   "stage": "prep",
-   "grade": "3",
-   "branch": "nahw",
-   "term": 1,
-   "topic": null,
-   "h": "921f8629bd8fd63d",
-   "x": "1+HVTGITyGOL2t8AWrK9WIw4FLFcrugTJIfUAQ0/rSAdVT4mcC9nx2vO12Wjk9VK4TxNExXXNBsJBV0XCL+55jYczQIW0tCnhoA+VX7miouO+PGNc29vtpteBA=="
-  },
-  {
-   "id": "1601",
-   "text": "القواعد: اسم المفعول\n---\nفي جملة (المدرسة المحاطة بالأشجار جميلة) اسم المفعول المشتق من فعل غير ثلاثي هو:",
-   "type": "mcq",
-   "options": [
-    "المحاطة",
-    "المدرسة",
-    "الأشجار"
-   ],
-   "stage": "prep",
-   "grade": "3",
-   "branch": "nahw",
-   "term": 1,
-   "topic": null,
-   "h": "56044d37950c2860",
-   "x": "elJOVakceG9EKsiK9QvIg8DG0VC+o0hxAQMH3nZZlV0g78uwaRG6rtkToWKTmX7ZcMM7Amx/6HNTCJv9TpwAVWSOBu0r4qO0AXNPAwi6ox6NNKwnZEL+3VELWg=="
-  },
-  {
-   "id": "1602",
-   "text": "النص الشعري: تحية للشباب\n---\nيرى الشاعر أن الشباب أصحاب مآثر عظيمة تستحق التقدير.",
-   "type": "tf",
-   "options": [
-    "صح",
-    "خطأ"
-   ],
-   "stage": "prep",
-   "grade": "3",
-   "branch": "nusus",
-   "term": 1,
-   "topic": null,
-   "h": "4cabaabf153ea4ac",
-   "x": "nNIlCSnf+qnXR2WKKPBQDHVqrB5XHSgCBC4ru78vMib0u0qxMxBAy0n6VrBR/L/0wk4Ah+9S840w5EuppaXBYlyLlqLQIHsQXv94+QeNUN6jLcE79esKlJs/sA=="
-  },
-  {
-   "id": "1603",
-   "text": "النص الشعري: تحية للشباب\n---\nيرى الشاعر أن الشباب في حاجة إلى كثرة المديح والثناء.",
-   "type": "tf",
-   "options": [
-    "صح",
-    "خطأ"
-   ],
-   "stage": "prep",
-   "grade": "3",
-   "branch": "nusus",
-   "term": 1,
-   "topic": null,
-   "h": "ab8cdddc40decda0",
-   "x": "zFMVkK2sOHAPoekO/JGL0qg5wyuLNwQ8dh1+aVXJTwq8otkGSonYP5S9LktaVlqrAt70KcEs1/x5cKEgRv3z+Yo5bKPiPUBB5myfGdT6d0AhLVeBMl+qd6N9hn0HGOMznpf2gACzVmI="
-  },
-  {
-   "id": "1604",
-   "text": "النص الشعري: تحية للشباب\n---\nتدعو الأبيات إلى تقدير الشباب والاعتزاز بجهودهم.",
-   "type": "tf",
-   "options": [
-    "صح",
-    "خطأ"
-   ],
-   "stage": "prep",
-   "grade": "3",
-   "branch": "nusus",
-   "term": 1,
-   "topic": null,
-   "h": "b88aae5e9c45a445",
-   "x": "yX6sW0yV7alBgNetsZD3lLU3xlYnlHia0kJnXE9yUCOZbVX+4DIZRCduLPm/0zXMLrD3UIxTwvoHXik0fgd1qDZjlfaVkBemwGJZMAeBzb6fCpO0FDoRNO5Zf/TN"
-  },
-  {
-   "id": "1605",
-   "text": "النص الشعري: تحية للشباب\n---\nمرادف كلمة (مآثر) كما وردت في النص:",
-   "type": "mcq",
-   "options": [
-    "مكارم",
-    "مصائب",
-    "أمجاد"
-   ],
-   "stage": "prep",
-   "grade": "3",
-   "branch": "nusus",
-   "term": 1,
-   "topic": null,
-   "h": "c64711a269059d2c",
-   "x": "Jw/xj03Lrn8iL+mm4Ipk/Bw2CB/EowJlrEMyAZsiBuhqPu2ZRr3XdJWe/UBwvxoXhQSmeheOSAtJ7oZQd5ldiDGQs32W7l6R8XQ="
-  },
-  {
-   "id": "1606",
-   "text": "النص الشعري: تحية للشباب\n---\nمفرد كلمة (هامات) كما وردت في النص:",
-   "type": "mcq",
-   "options": [
-    "هامة",
-    "هام",
-    "همة"
-   ],
-   "stage": "prep",
-   "grade": "3",
-   "branch": "nusus",
-   "term": 1,
-   "topic": null,
-   "h": "da4a978850b0243f",
-   "x": "YsVTl8YV3p+5NE5fNBvKCGtXgL8YR/OMCNDDpLIkwzA/4Kd757JHuKL5vK4FbRFSFZHxexj5exhKLLP8SYM="
-  },
-  {
-   "id": "1607",
-   "text": "النص الشعري: تحية للشباب\n---\nيمدح الشاعر الشباب لأنهم خدموا أوطانهم بإخلاص دون منّ أو تفاخر.",
-   "type": "tf",
-   "options": [
-    "صح",
-    "خطأ"
-   ],
-   "stage": "prep",
-   "grade": "3",
-   "branch": "nusus",
-   "term": 1,
-   "topic": null,
-   "h": "ca900cd852aeb14b",
-   "x": "gcniuRUBXZSIf9AQg0Xh2VdlYGL19i/jya0GRCMwdW+f9JToGGOSJL6EhIgOVC1g8Hi6D/bUUX+WVg1MDzQheItbys/FAFu7GEmAH2/Vnet2JaIHpic6DEb9VOAXWQtp"
-  },
-  {
-   "id": "1608",
-   "text": "النص الشعري: تحية للشباب\n---\nيرى الشاعر أن الشباب غير قادرين على تحمل مسؤولية المستقبل.",
-   "type": "tf",
-   "options": [
-    "صح",
-    "خطأ"
-   ],
-   "stage": "prep",
-   "grade": "3",
-   "branch": "nusus",
-   "term": 1,
-   "topic": null,
-   "h": "e37c2ada1d89afea",
-   "x": "iwO+aUMSY4KZ3hvhDKjcHaqW2+O0JZ4ExDmsZUEyjS1d/YU08YBf0oV/tbz5GhJScRjArldcU8i9FFJr0uvifKSVcOom064NdrRWPnkhsIsEPVu3qcimNvUewVQeeoT4uv/XM5TyH17VlcpQt4U="
-  },
-  {
-   "id": "1609",
-   "text": "النص الشعري: تحية للشباب\n---\nيدعو الشاعر الشباب إلى بناء الحضارة على أسس قوية.",
-   "type": "tf",
-   "options": [
-    "صح",
-    "خطأ"
-   ],
-   "stage": "prep",
-   "grade": "3",
-   "branch": "nusus",
-   "term": 1,
-   "topic": null,
-   "h": "02ac00bc806459c1",
-   "x": "E0Udf6UpZbRTZCeOF4oNXCFdBUMf+jFzy13SPy9XdlRofb7sYk58d3qhV9JkA3Z3pjaCYOxHOSyDrjGH0ZAKT0pLtYOrtgxs/GwAHZ40Kv7zm0h/eWakQ5zhmdTRafp4asCdoVdtNQP8C4ZdMg=="
-  },
-  {
-   "id": "1610",
-   "text": "النص الشعري: تحية للشباب\n---\nتعبر الأبيات عن الثقة في قدرة الشباب على قيادة المستقبل.",
-   "type": "tf",
-   "options": [
-    "صح",
-    "خطأ"
-   ],
-   "stage": "prep",
-   "grade": "3",
-   "branch": "nusus",
-   "term": 1,
-   "topic": null,
-   "h": "7842cc8dc8ac8896",
-   "x": "bC056lUXwtTUx0ZFnwFo3ygZ221RsrH1PyMVDmFcFidDraifgHCXiLTiKWZC4arbJGRekQTnEWB5l2Hg86i5FWi2m5uJfCQpA09aL5yrsQlxHVtk9Fvnd/AO88eIMJDdGDS6lFbIZaDzYRl4pEG+tmKU"
-  },
-  {
-   "id": "1611",
-   "text": "النص الشعري: تحية للشباب\n---\nمرادف كلمة (باذخ) كما وردت في النص:",
-   "type": "mcq",
-   "options": [
-    "شامخ",
-    "هزيل",
-    "قريب"
-   ],
-   "stage": "prep",
-   "grade": "3",
-   "branch": "nusus",
-   "term": 1,
-   "topic": null,
-   "h": "4542ebb7f441807d",
-   "x": "3XbptwSMLBAUvmjprfGernYeriRr4bvEyGDYA5rqFDlbRoGqIs8cICaQiCn0MUpEdaojvIqC9L2Bi+x2ZOXDYuX4XU8="
-  },
-  {
-   "id": "1612",
-   "text": "النص الشعري: تحية للشباب\n---\nمفرد كلمة (حناجر) كما وردت في النص:",
-   "type": "mcq",
-   "options": [
-    "حنجرة",
-    "حنجور",
-    "حاجر"
-   ],
-   "stage": "prep",
-   "grade": "3",
-   "branch": "nusus",
-   "term": 1,
-   "topic": null,
-   "h": "b9c5a944ae28cc84",
-   "x": "uDUKi9yL6whVCN9q8pS7sM8tj8kht8CI4JeCnaKhBw3ryaObAg13nnHhKMfVbQ16D6DCyGl+U00zuyPpGD3DAQ=="
-  },
-  {
-   "id": "1613",
+   "id": "1574",
    "text": "النص الشعري: تحية للشباب\n---\nجمع كلمة (روحه) كما وردت في النص:",
    "type": "mcq",
    "options": [
@@ -31490,10 +31260,635 @@
    "term": 1,
    "topic": null,
    "h": "be595ecb8c285bac",
-   "x": "HyXsIDSXk7L61692SFdHZC9opjmWY8OYF780+k3xMD86TjctgIoXXpbkCu0QLBJ/c8e1FE/h+6ZAZ1b3Rkl4nG1fwV2cvLI112i4aLUIEqqrMO+xi/CT"
+   "x": "ADzBGJjN+QUDd7rDRwoOBWJDPMtNzOwEZWUM0DvCQ8ij6IXlLDVYPi8n51K6CYaWwVHq1PeA0ta3hU4ZJcJXs2ZBM9jz7vJH1jeTP0lENWnbZL2iogya"
   },
   {
-   "id": "1614",
+   "id": "1575",
+   "text": "مراجعة عامة: اسم الفاعل واسم المفعول\n---\nاسم المفعول من فعل غير ثلاثي في فقرة (الطالب المجتهد محبوب بين معلميه) هو:",
+   "type": "mcq",
+   "options": [
+    "المنجَز",
+    "محبوب",
+    "الجاد"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nahw",
+   "term": 1,
+   "topic": null,
+   "h": "507e9bdb7928f0b6",
+   "x": "mdGlwMwo2/DOk26Xxq2UFofJ9mOvCIIHoNE+qIUJp0sFGu4YLaiPz2YZvIWxoiH5hgWY82VbtNWasi+qYCbaFNb4EQxf3hoHsxNgN7xJS6XfZATcuSyvpapLk8rX59RZM9/OhCJRDPE6UAjZ20vouMDxw1ui4TeHjW+CqK+CoY+W4fCGUD5cFxsqpQ1LmGxmhg=="
+  },
+  {
+   "id": "1576",
+   "text": "مراجعة عامة: اسم الفاعل واسم المفعول\n---\nفي جملة (الطالب المجتهد محبوب) إعراب كلمة (محبوب):",
+   "type": "mcq",
+   "options": [
+    "خبر مرفوع",
+    "فاعل مرفوع",
+    "مفعول به منصوب"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nahw",
+   "term": 1,
+   "topic": null,
+   "h": "787e54b119b6221d",
+   "x": "Dfm8K5asiOzAuYk3CCMU6f2RjdxjE1jJ5Fl/h9IKPNRcGPb0cgVyw6lJDaUZnezhEmgfr/WbjBwawhxcxBGy0wTpHvif4KI09pzcJeJEyzr0YH9WyiQYsFLsJ8Jy1p8aDVczB3JCezg7Oyq82Ts3+Q6GFQVGJTEttLpm7UH0/aeYVn/U"
+  },
+  {
+   "id": "1577",
+   "text": "نص الاستماع: آداب التعامل مع الوالدين\n---\nيقتصر احترام الوالدين على أوقات الاتفاق معهما.",
+   "type": "mcq",
+   "options": [
+    "صح",
+    "خطأ"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nahw",
+   "term": 1,
+   "topic": null,
+   "h": "d39177d497272d0d",
+   "x": "rpr3Rgiy5ywot6HCyP1Yukv8Tg+wTvftFE2RV+oWZkweAFUK9aET87/+EG/XtSdl1xzxEs+2i6XCrlEvzDtT4SQ1Igrg+k1UJMwOmvvsYnGgbstsjAobWyCoM3QM1dezwKFq2ecZ567PV5QczDAUDSIQXMWrKsnPVYh8UGT7lLT9P0qNmlL9UM0ysCbpi7SuychbfmxlDx+kMsDGNmcsVC9MqJEciM9vMFX0MNdSqrGbkiqG+qEMToaewdB+KMC5fkLQ5r8iFSs="
+  },
+  {
+   "id": "1578",
+   "text": "القراءة: نص (أغلى من الذهب)\n---\nتسهم القيم الأخلاقية في بناء شخصية الشباب على النزاهة.",
+   "type": "tf",
+   "options": [
+    "صح",
+    "خطأ"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nusus",
+   "term": 1,
+   "topic": null,
+   "h": "85e1d4c1f22f4a00",
+   "x": "uyY5PRo3RkVRXae/Ic6LgIuo8GAY5AnL0QOc1kKn3jPTcg+B/h98EeK7mIqJ0e62DlYab2U36owlY1w0mSFA6ZWxFDaLW0IV/MTrsHt8VjZmkDs93QtM98d4z3xoLTZukEJmjObe7V4jrXpWQLH7phj+ellpK71Fs7Fp9wYWBlJtJZ7Sry+ot5VMmpB2UOlprO3GJW+tAYn42yBRCiDYZzRBYil/7ZoSS6rmLrogJBqQjOk+uw9nSiMjP6DVobM0QP1M5loeDsU3QQ=="
+  },
+  {
+   "id": "1579",
+   "text": "القراءة: نص (أغلى من الذهب)\n---\nالهدف الأسمى من الرياضة هو تحقيق الفوز فقط.",
+   "type": "tf",
+   "options": [
+    "صح",
+    "خطأ"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nusus",
+   "term": 1,
+   "topic": null,
+   "h": "b848efbd48bb0571",
+   "x": "ki1jwNSsHIMd+v58+KdqwSJkN2bYKRApndye4aiV0DjsmT7WNcs5db/JlvmL3WKDXesNRXglbmqKoHEAXNb9zULy9liN+9Ej5zYDnoc1H1lMvhnkAziGTe+yowkqwYrWZVPqnGvKQBmD4bXf6fhIzmm+ppMCyMKDbAmlxQNmY7ptKtmmk/F9holNc95YcnO1vrBIr/IstkdSp45OTLZ8ffMlqcpeUrcXZDa6weF8bA6EdnypcP7WEI3i5dgps4w/ynjGCcwb4NW2fV+KgRjOttFxo2Io8yE87T29Ts3vNY7tuwYVjaDIh6Ab"
+  },
+  {
+   "id": "1580",
+   "text": "القراءة: نص (أغلى من الذهب)\n---\nتؤكد سيرة محمد رشوان أن الأخلاق تبقى أكثر بريقًا من الذهب مع مرور الزمن.",
+   "type": "tf",
+   "options": [
+    "صح",
+    "خطأ"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nusus",
+   "term": 1,
+   "topic": null,
+   "h": "59deaa40f8b34136",
+   "x": "ZIucS4J426w+XDX4sKvDNBGSqA/oBmAac3gEIifFKxFxdRvNQG+lodKDvGiYd9T/GkCurwdHmXY0F5rqqM/gxX3FSgVg9xoSaW4LMkeo9eBJuzISKJB+0IovROnQAhPN/I02SPhh31Ycu9HNJvCB7CqQzWg7C4znmME2PGYTfkuvCws="
+  },
+  {
+   "id": "1581",
+   "text": "القراءة: نص (الصداقة)\n---\nالصديق الوفي يحفظ أسرار صديقه ويخلص له.",
+   "type": "tf",
+   "options": [
+    "صح",
+    "خطأ"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nusus",
+   "term": 1,
+   "topic": null,
+   "h": "46040b131e6ff1b8",
+   "x": "QRhhMwPJNR7/lMLBOSqZqMc3q5CJGD6tq4Pl1SlJ1j982ypDdzRcog4SJJC0l5KLtq9WOplAO5vzWqqIlkDch658d8lzI3xncDyrbNLgEUnNupK/Qaui6yNeS31mAvXSkXaQ+FAXMf7+X+tNS850puLlFLJGO7f2+/6mg9TuYMERZ7KLlGnaDC1yiwgIwCa+IYdTLWXd3veAkul6rAe2l6v3Ibhko7+N5bDxPPvN6YFEruM5"
+  },
+  {
+   "id": "1582",
+   "text": "القراءة: نص (الصداقة)\n---\nالإنسان الحكيم لا يحتاج إلى استشارة الآخرين.",
+   "type": "tf",
+   "options": [
+    "صح",
+    "خطأ"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nusus",
+   "term": 1,
+   "topic": null,
+   "h": "c11675e2cf19b63d",
+   "x": "6spBpiwMCPlp60QIQEBNYQ6pswEyhyhCPm0r9oeoV3w/Vrmw55ZVToHHBqg+FIE36uudaaZy6mu431cAo0mRPH4igRi3S8qR0V0Ag74pIewHfILbyhAFuv1K7AQ0oGOh3NoBK2xHp+EO0iJxSHDDZc7M2m8ThVz7+8ZWB1ggaA0nXo4xdmjQItJCrETs+4+dN1JcNxVtzcCYlpGxv1Io7DPeuJQcSHT6Md7GRl47FGocNYtIPQUTUfuEt8sTD6qeSrNa5Wc59+DlOZiP6MXKvxJ7jCn4k4MDMQzLGX9m1yS27Gk/dUt9d9tf0229zoo2/opnMV/b9BfgjYv8ITNWpZzoAQ=="
+  },
+  {
+   "id": "1583",
+   "text": "القراءة: نص (الصداقة)\n---\nالنصيحة الصادقة من حقوق الصداقة.",
+   "type": "tf",
+   "options": [
+    "صح",
+    "خطأ"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nusus",
+   "term": 1,
+   "topic": null,
+   "h": "ce1972cb1b65811a",
+   "x": "ymkNJYllwiTQ57PRcHqr30GFaQ4fdk8nQXQVZUA4PjwjtpJYwsE+l/JtrzzvVbzgF+WxqAVBYf6QUvBNLquscE2zGW1HnfrwE91/HZw6uORKi3ZpxtZUWYd/aLN4O/G/OO4lwyCiIoFxUK4jEW4uAK/VmE2zpTc03/fKbYD89qT+7zYIxqr/i8T5lDQo8JhYgtXbza/LUP45hfMqzw=="
+  },
+  {
+   "id": "1584",
+   "text": "القراءة: نص (الصداقة)\n---\nدعا الكاتب إلى اختيار الأصدقاء الذين يتصفون بالإخلاص.",
+   "type": "tf",
+   "options": [
+    "صح",
+    "خطأ"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nusus",
+   "term": 1,
+   "topic": null,
+   "h": "d6a125e937bae8df",
+   "x": "Ll8ldEe0H2hevmb7y30ithloYxQ3Qp1qXnMSPlfoUzBE47r/AK3e/jrKzRDCFrP8dgBIfSfMVGbG76ADSW9WOTZwcmMQkGWAIAYC9LCYxkgoyFX0oa4hyxPURLgh+3ew36ElwPF90sakVekSnUF5Qyp5j+/qQPou7WwRSGHcMkdOG6XWBCDXG8Dw/bk1pmvcE7/Oyx97u7byCN1PJKcMy9PNOMioMwrGtInCSFzMMPra9JnOKFTueapU2lyzBNQoD0n1LB2posXhc1OnXf82O90iFuPBtmzUFC/2c0T6DwSRRunKOnXdNGk7WGs="
+  },
+  {
+   "id": "1585",
+   "text": "القراءة: نص (الصداقة)\n---\nمضاد كلمة (الإخلاص) كما ورد في نص (الصداقة):",
+   "type": "tf",
+   "options": [
+    "الغدر",
+    "الكذب",
+    "الجفاء"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nusus",
+   "term": 1,
+   "topic": null,
+   "h": "ac275b545d85e7ba",
+   "x": "rbz59YABfhnktNkHJysfBALNlhr3jkAJvOQJ3drrMD6G7Qcw6yxYT8yKRr5RQ9JTqedo6Aurtl8jsIU6mCckb2euZMlBp9Pw3+kGtFD0eid1FFf50w8P4iTrAk1wCqatd4ys"
+  },
+  {
+   "id": "1586",
+   "text": "القراءة: نص (الصداقة)\n---\nمفرد كلمة (خلصائه) كما ورد في نص (الصداقة):",
+   "type": "mcq",
+   "options": [
+    "خليصه",
+    "خاصة",
+    "خلوص"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nusus",
+   "term": 1,
+   "topic": null,
+   "h": "35f2ac763af5bb99",
+   "x": "m2Ndsdv9VSU9UZDnyqGDFmv2xOt5T4CsRI/tVOdDKCuP1q0xxCerki83VkJEn41sFpiUW5SJhwnAM+dm32G+TIpRDvl/ZxgAQV9692GefNU="
+  },
+  {
+   "id": "1587",
+   "text": "الإملاء: الألف اللينة\n---\nأصل الألف اللينة في الفعل (سعى) ياء.",
+   "type": "mcq",
+   "options": [
+    "صح",
+    "خطأ"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nusus",
+   "term": 1,
+   "topic": null,
+   "h": "b5a0e389e8c5d8c0",
+   "x": "ZeIorIwgeweToZJUjNA4At/NWMirymFMPmvzxLaN1qRCyLo0lTSb1162trb5l2kKbT4Ich1ybca2xbnmXjm7eG8uTLlOh8LvhykVpY6E9Hi0Ol9nvTy/7ljgPxtd0bwmVgLQHQF9Nmht9SkpAbBx5uBKkO/bmHGryu8hLims0Hmsgbz8/9OejGIvE/2kYwPaEgsz4dyA1D+9QoR5hSFTGiUdI3p1ZlVG"
+  },
+  {
+   "id": "1588",
+   "text": "الإملاء: الألف اللينة\n---\nأصل الألف اللينة في الاسم (فتى) ياء.",
+   "type": "tf",
+   "options": [
+    "صح",
+    "خطأ"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "imlaa",
+   "term": 1,
+   "topic": null,
+   "h": "dbb328e6437b9598",
+   "x": "d2uzGyiWPPZSI9MfyUIcgTBD12QCTyOv+6VcuzrEhr1de0YgnsatLwA6bIkYVeelAbrOKlo2rzcjEPOjCrTU2gLxKMd5p+0JAwf2HEsMT7zreFkRRy06Lj5Jfs2va1nNt/lOJHUCQ43qGYC0Mx8XOBGS8wlBukoLUwodVVrbPXGO7aAi8b3O/ig0O/Y="
+  },
+  {
+   "id": "1589",
+   "text": "القراءة: نص (الصداقة)\n---\nالصديق الوفي يساند صديقه وقت الشدة.",
+   "type": "tf",
+   "options": [
+    "صح",
+    "خطأ"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "imlaa",
+   "term": 1,
+   "topic": null,
+   "h": "115c6d5fd69f5cce",
+   "x": "//R9sILwJTXDpJwkHNQ5lOSM2hLIFr7Vw1vS6NGM+eA9CQ7Ebx6Ox0p1I5l7AQkRonKpT1PZ8dLWL5BD6/KgyaCKEDfiJwjd9Mmy1AESspdgxoNATCinprZfsggsTCTlvlhF0kpmf43F4z/N2rlHZBP1Vf3BW6tgjyOcm2VSP9511xgUK2wS77JUMoPa1TnNN2h8"
+  },
+  {
+   "id": "1590",
+   "text": "القراءة: نص (الصداقة)\n---\nيقتصر دور الصديق على تقديم النصيحة فقط.",
+   "type": "tf",
+   "options": [
+    "صح",
+    "خطأ"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nusus",
+   "term": 1,
+   "topic": null,
+   "h": "7c5d5277f13bbcb3",
+   "x": "YULzb0Yh0Cnz6eA/RkX89i0idWEWIqwlSpIXr0iuG6luLbFl3yYcFP5IKbHuTEByuRs+BOR+dQtQj9itWGSjWyHRUBp9xQeHc30Rp0wYlLO8flrUwd+h1hZkwk+UoQU8eXugxtxVMlQH2dlZHOfuWOs9YElnDRls/X1FXz0OEKPMsiuYjQ5uAsK+pWavztAZzrH/EN7hmf0gsQ7VDwfL2mNYxbQf98LblNDt7l4RZZll6mc4cgHfIDnsDKVkSW5dVOrYwOqy"
+  },
+  {
+   "id": "1591",
+   "text": "القراءة: نص (الصداقة)\n---\nحفظ الغيبة من صفات الصديق المخلص.",
+   "type": "tf",
+   "options": [
+    "صح",
+    "خطأ"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nusus",
+   "term": 1,
+   "topic": null,
+   "h": "3680b408d6a34470",
+   "x": "HwmpnjSB0Ps1wq/vJohSJRxqbPYVPFeUJt7meVSVtLEIFahsnOy6DgPqx781JHNWyz8wp/wA8kSLQo9I4SF6ro6nXKE2P5g5LQpeOcq8Kl2HBFz+nXtCjVs+bGlXV2GCht61pFkW5N/61r7aiTxfGPl0RgrmfbhpveiEKsAf5KgUKne8wbNdNryCG0w3xqtCaCG5T10GrE0="
+  },
+  {
+   "id": "1592",
+   "text": "القراءة: نص (الصداقة)\n---\nالوفاء يظهر في أوقات الرخاء فقط.",
+   "type": "tf",
+   "options": [
+    "صح",
+    "خطأ"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nusus",
+   "term": 1,
+   "topic": null,
+   "h": "8d11436830354943",
+   "x": "bibzvy+J5DJSHzKZLO0kj3yA6CpYYe2zD7eahFgQUBlDOYc2+wSrTvATgTuaXUGXusDZThPiX2nEFNgNaxElFsFrchfDgv5ERb4GdrGKxfZJXdVEcU3YmFQdyWVUW+dKyOT83W5zu8AXeBXYBbtnXHuYxCo8D0BMFkitKHptz6gYhYQ="
+  },
+  {
+   "id": "1593",
+   "text": "القراءة: نص (الصداقة)\n---\nالفكرة الرئيسة في نص (الصداقة) هي:",
+   "type": "tf",
+   "options": [
+    "واجبات الصديق الوفي",
+    "أثر المال في اختيار الأصدقاء",
+    "فضل الوالدين على الأبناء"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nusus",
+   "term": 1,
+   "topic": null,
+   "h": "4681d35861168f31",
+   "x": "ReXRBV7L0Ti+aEHsuq0MDyYsjIFpb5cGymG2tBf0uIOKJ8KhMsAwEOMzlwL1RCpFSKY8stKcvbXp8IzS4B9qkg9BrI9Om9Mwe80/JrSvvZgyToffux/jrgCzkJUy3xp45TtWxIvuXeAFt0MGrz8J9w0FLvdaEBVHsgOBK0E+SQ=="
+  },
+  {
+   "id": "1594",
+   "text": "القواعد: اسم المفعول\n---\nالكتاب ......... بعناية. (الفعل: حفظ)",
+   "type": "mcq",
+   "options": [
+    "محفوظ",
+    "حافظ",
+    "محافظ"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nusus",
+   "term": 1,
+   "topic": null,
+   "h": "afe44b5327862b18",
+   "x": "5dqU32Y6Bwn+/mcJN6EDHFVUBcawDR/jyOvS0q7Opw73KaDcMqj+1Fc4V8+18+3R64T0WR7WHinQa63/1nlDBtlSv63zudrvWQWF/Xik8Q1IOB7ZOuCxEpqlv4ANKROFAIXKja29RB5U5xY+qx54Onpqery7pCKaCRChHp2qEJwyWispYbXix1+0tT63HSM7mgtXbpY7estrDiwxHv8UXLDSOUgWTD5D"
+  },
+  {
+   "id": "1595",
+   "text": "القواعد: اسم المفعول\n---\nالمشروع ......... في موعده. (الفعل: أنجز)",
+   "type": "mcq",
+   "options": [
+    "مُنجَز",
+    "مُنجِز",
+    "إنجاز"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nahw",
+   "term": 1,
+   "topic": null,
+   "h": "c4a21cd857a1fd7a",
+   "x": "yol4p+RTPboZdfnuyDCe9gYkFPncB1JO8Odr7r+OI2PhcVfHKpyBLqZ9ONnJwdBuBEUSYkKCe7rA1HaJRH8Fm5dZNsyRXsod96HD6HkXsZZS2B4K4gF0UY3dthIwDdIVf/SkPBMhHsKoLTjUTtEqPK/bV7zvWyN/IUuWliIbae64nAZtsojJKKpj1gpO0QHRv4GjUVBjaczIThFclLspA0uzY60Wb8uXvZFy32tgddriPfhmiIK1UTXIP1BQVdy7wcRD3WcdxJoc"
+  },
+  {
+   "id": "1596",
+   "text": "القواعد: اسم المفعول\n---\nالرسالة ......... إلى المدير. (الفعل: أرسل)",
+   "type": "mcq",
+   "options": [
+    "مرسَلة",
+    "مرسِلة",
+    "مراسِلة"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nahw",
+   "term": 1,
+   "topic": null,
+   "h": "7d34809d250c20d3",
+   "x": "oDu7TGp/CNfL3aI2GXs5K8FWGtDAgtkByme4dslsxLhDAqXUyw0nnUg8aVjvqoi+uKK/9yAS1Qpvi8QIs4O+kraui6Ir2T8RYpBrYsyNUKvOsqAaxNlsHA9YX+uTMyPfk4rTHwlEylHOFYuhE6BrKLNLgqTHBnvR1/fds7hnT617kCpSJYzFM5Q="
+  },
+  {
+   "id": "1597",
+   "text": "القواعد: اسم المفعول\n---\nالحق ......... بين الناس. (الفعل: عرف)",
+   "type": "mcq",
+   "options": [
+    "معروف",
+    "عارف",
+    "معرفة"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nahw",
+   "term": 1,
+   "topic": null,
+   "h": "4fbbaf2cca853106",
+   "x": "dM0WH8aOV/Ujgef8TEPUs4STDIyrKE4n8RuplIw+FcN6r8Mhl2MLq1JaJAR8tR4hv4/alsl7syluUev1bhkguVowgMbqrjJZ/iZeakd5CLZNNyhPpfndP/Sp4YS+6ejM99/jJkcgiAnWMPV3pNpdlc+T526e1EID38GF6wGYhMVt7nqP"
+  },
+  {
+   "id": "1598",
+   "text": "القواعد: اسم المفعول\n---\nفي جملة (الطالب المكرَم محبوب بين زملائه) اسم المفعول المشتق من فعل ثلاثي هو:",
+   "type": "mcq",
+   "options": [
+    "محبوب",
+    "المكرَم",
+    "الطالب"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nahw",
+   "term": 1,
+   "topic": null,
+   "h": "1b7a7b7175d939e5",
+   "x": "autANbQovwHarhMdCexqHjFAZe94+vdUDhIR7AJQVKBYf20cFspjEwL79gMjxd5sgOONOppSq+RMSBktwPLsEd0SCv5mT9Rsyxp2sl81RtI27xXV4hxH6yqUgHOEixNv6OR2+RF8LV5iqRV+DSotfWSqV9eA8uoJRTPcXzSImtPmK4ogZ15G8kBgdxv2NcU03xh/FrIuYBfzXpLCzMFKnp5hCQbenbDopYPFFS8="
+  },
+  {
+   "id": "1599",
+   "text": "القواعد: اسم المفعول\n---\nفي جملة (العمل المتقَن أساس النجاح) اسم المفعول المشتق من فعل غير ثلاثي هو:",
+   "type": "mcq",
+   "options": [
+    "المتقَن",
+    "أساس",
+    "العمل"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nahw",
+   "term": 1,
+   "topic": null,
+   "h": "921f8629bd8fd63d",
+   "x": "M1eHpWfTN3oEH/C3pLrXqr5GzFPKLypmte3qbr9KlIN3nSf0u5Ai2G2K20yMV73MMpYnSNFrreZKvCvqQcaDh0HUWfsVl3wecZkweYkXBmETe8tVEVyBPG8JDotlrZmW2nnJvxTY6qpT+4yZ3vFet2sF3NpLuA=="
+  },
+  {
+   "id": "1600",
+   "text": "القواعد: اسم المفعول\n---\nفي جملة (المدرسة المحاطة بالأشجار جميلة) اسم المفعول المشتق من فعل غير ثلاثي هو:",
+   "type": "mcq",
+   "options": [
+    "المحاطة",
+    "المدرسة",
+    "الأشجار"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nahw",
+   "term": 1,
+   "topic": null,
+   "h": "56044d37950c2860",
+   "x": "t0/L3rhaSDf85t6/PkPz3Scp+ZFzheqMsIcQm3WToo4t535dZ7aQqrirxr3X2nND6NRvUtuv4eE54IYdt0gECRb+uz7H3mtWSxp+7DdsGuOEMoh0XktVv6asveueSpG9XDpbvuqq6aO/l5YINUFIhIaL7R4="
+  },
+  {
+   "id": "1601",
+   "text": "النص الشعري: تحية للشباب\n---\nيرى الشاعر أن الشباب أصحاب مآثر عظيمة تستحق التقدير.",
+   "type": "mcq",
+   "options": [
+    "صح",
+    "خطأ"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nahw",
+   "term": 1,
+   "topic": null,
+   "h": "4cabaabf153ea4ac",
+   "x": "02H3bzvw2RhnV6I9PpI2lYPTX51IcNlwvIOgGpmxfBpo1EF2jI59gKhEvhVrWZQGHdeP06ZO6wdYt6x9zxpmFfcocEr9TNY3fh2t9jjevbPZnzsz4ZsebzYTr/4RRaZRmTQbKado9treEajnDSLMUJsWLWjLG5WtkdMx68rDlgGIKFJG5ud+Gsn5tEERajAE4T5c1fVGkWEcwg=="
+  },
+  {
+   "id": "1602",
+   "text": "النص الشعري: تحية للشباب\n---\nيرى الشاعر أن الشباب في حاجة إلى كثرة المديح والثناء.",
+   "type": "tf",
+   "options": [
+    "صح",
+    "خطأ"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nusus",
+   "term": 1,
+   "topic": null,
+   "h": "ab8cdddc40decda0",
+   "x": "S2nMTkcFqz7xg02dmYT4qYG66RcCpiY988b+rfewfFSx3lifsqgVTXpkt8NYfcBvYuJkcSPnpj0jBhsUHykYVQXCHYjr0RCOnN/Ztg4lIMJ2khfbANIqhc43tqTtCSq/Yt4dW+evYepq/Zr37KcMcBU+6M8OGuyi08+Vz9e5ibeSoaDqkuJWr0N88dqTpLXjBkxUHkzWzm/zugop1DXOEyjKhTezwvsvzjbkfNeRLn7vsn4wrnhoq+LGYCXWmg=="
+  },
+  {
+   "id": "1603",
+   "text": "النص الشعري: تحية للشباب\n---\nتدعو الأبيات إلى تقدير الشباب والاعتزاز بجهودهم.",
+   "type": "tf",
+   "options": [
+    "صح",
+    "خطأ"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nusus",
+   "term": 1,
+   "topic": null,
+   "h": "b88aae5e9c45a445",
+   "x": "0e/RKCmTEmR3V8S5bbOFS12dQ5I5n/V0+U9A39T1MviyOWR/QcdPLzkp90yuZYFbvi/fSys0nA3w/Vsbq2o9u9CZBOZtnnjBwgfIgOgC3uDpgdtvrjOov+QqcMb0F0aPWm/NuwTrJITpWCzPDOrsoUTdr9JJAidCUNfOZJfwYifxW49g2ETKVvM2da9UV9nr5w=="
+  },
+  {
+   "id": "1604",
+   "text": "النص الشعري: تحية للشباب\n---\nمرادف كلمة (مآثر) كما وردت في النص:",
+   "type": "tf",
+   "options": [
+    "مكارم",
+    "مصائب",
+    "أمجاد"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nusus",
+   "term": 1,
+   "topic": null,
+   "h": "c64711a269059d2c",
+   "x": "xnY8Hxi6oQY5bvGmANzQ0Bj6RCHrPKDAuL3kZ5h5tYtImzUcbS5mllxBpizLcxyL0L7+jIjS1V1G04DjIph6oLMhTKPu78Gs7Yif/JQo3yb1MRA5weqd9mrMOR8cGZ/Z0yr+yvnk92FqWgYFfCx7v34dGQLXWvOucrQPrqJOZZJ19Fxs7DY8cFawQ7ELEwg="
+  },
+  {
+   "id": "1605",
+   "text": "النص الشعري: تحية للشباب\n---\nمفرد كلمة (هامات) كما وردت في النص:",
+   "type": "mcq",
+   "options": [
+    "هامة",
+    "هام",
+    "همة"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nusus",
+   "term": 1,
+   "topic": null,
+   "h": "da4a978850b0243f",
+   "x": "bt+SCBAHinn0f56vJV/v1jXKqSeC1isGEbdxsoa7BV0sOgLxHxyMeFUeydvSntz0yxGgGP/4vDQBGVmCoM001iZKyqLMfQz2dTuCObR3PQS3/W3ocwbVcUirwfvMFM1tXB7Vd6mU9kypJeitmsZ31EBVi4LYyGV64A=="
+  },
+  {
+   "id": "1606",
+   "text": "النص الشعري: تحية للشباب\n---\nيمدح الشاعر الشباب لأنهم خدموا أوطانهم بإخلاص دون منّ أو تفاخر.",
+   "type": "mcq",
+   "options": [
+    "صح",
+    "خطأ"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nusus",
+   "term": 1,
+   "topic": null,
+   "h": "ca900cd852aeb14b",
+   "x": "yVeyxyS/EeHRZB6HKs0V6IvpDlyYWPjsc/8DQ6csn9AyIOmWAuVfLBeYGgI0kaDgKon6TrDEbDdei/IB0cY4F8aE6Y8ucOJRlkwTaR6DjN4ul8JBdJJ9yUiPicFUX99b8mWhHme4npIrMnLsc27VT85CO7IQGL4lvh6hYYubobz8viVR2s3T19+8zFS5"
+  },
+  {
+   "id": "1607",
+   "text": "النص الشعري: تحية للشباب\n---\nيرى الشاعر أن الشباب غير قادرين على تحمل مسؤولية المستقبل.",
+   "type": "tf",
+   "options": [
+    "صح",
+    "خطأ"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nusus",
+   "term": 1,
+   "topic": null,
+   "h": "e37c2ada1d89afea",
+   "x": "UFCc5F69UFslCOS4VkqQmXV+tfpVs/oTYv87H/C87t9nDwWGYh3yJUjgmdHfL8KlYdlpsElpftA59piQc2zgNq0bQYYMDb941JS2tVG8bHpS/rI4fCzN8qjvkQP+xXAnmZ3ssaaqzvmzCTIB+P/A6OTO9PcbYOQWmlztmGJlCEz+2MMhAsMLEs309+rlGjRSd8IICwG668D8A74N7OtwrVnwG3IIcZlT9RA="
+  },
+  {
+   "id": "1608",
+   "text": "النص الشعري: تحية للشباب\n---\nيدعو الشاعر الشباب إلى بناء الحضارة على أسس قوية.",
+   "type": "tf",
+   "options": [
+    "صح",
+    "خطأ"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nusus",
+   "term": 1,
+   "topic": null,
+   "h": "02ac00bc806459c1",
+   "x": "1quHMNFCqnKzFcmaZdj5AjveiN2MTZv4XWCAOD1JJiijGeqz5wTmqyT4IMORutq3p8IacLyDwRzAwsIC9c5bWm+/8YtvdfmpOw0YSGD+kR/VsEJMXfjUFSrp83qtSqWGTtZ0DhO8gd6BwPMAuLX+UE2BFmwzc9rirtEX5KJMGBPNk515wXPq/u8MC/mrGiwGSVVXM7Y="
+  },
+  {
+   "id": "1609",
+   "text": "النص الشعري: تحية للشباب\n---\nتعبر الأبيات عن الثقة في قدرة الشباب على قيادة المستقبل.",
+   "type": "tf",
+   "options": [
+    "صح",
+    "خطأ"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nusus",
+   "term": 1,
+   "topic": null,
+   "h": "7842cc8dc8ac8896",
+   "x": "s6rOMvclSoQT96oNzZhCmgc7jcUCQVY4FqxZQVKtDPMEzWeZgsZ8Al2IhZ0uwGCQ4bcNlpyJ5jXI8ZUfN5r+0wGvDUprPANVXQNsgVzXmbadKr4jVism3BQVFW6yLximQVkzAIqmGOq4QUX1GoqiWTwIKj+bauVpTx5NF7dL"
+  },
+  {
+   "id": "1610",
+   "text": "النص الشعري: تحية للشباب\n---\nمرادف كلمة (باذخ) كما وردت في النص:",
+   "type": "tf",
+   "options": [
+    "شامخ",
+    "هزيل",
+    "قريب"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nusus",
+   "term": 1,
+   "topic": null,
+   "h": "4542ebb7f441807d",
+   "x": "w8Yok1lC/6QlQrHknaJ772ZjQuOS0zG1hGZuxu+8eVet83qHDEP3G7C7v1cyxXAuL+M5q/sblrSigyyR5sp43ECAJfWT5jtkYXv8Kyq37l1HDoEJd7syM2+bTpDC3cICnDOcIC5BmGJ5WRSORjGsDw=="
+  },
+  {
+   "id": "1611",
+   "text": "النص الشعري: تحية للشباب\n---\nمفرد كلمة (حناجر) كما وردت في النص:",
+   "type": "mcq",
+   "options": [
+    "حنجرة",
+    "حنجور",
+    "حاجر"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nusus",
+   "term": 1,
+   "topic": null,
+   "h": "b9c5a944ae28cc84",
+   "x": "3HKv39FQTDNBiP9q+/ad3fo0Wt7+jQyFOWHDT8Bwk5FvAsLbB2zTvgFWprQY9HnSH1cb+5aVkl9YxKaPqQGdvw=="
+  },
+  {
+   "id": "1612",
+   "text": "النص الشعري: تحية للشباب\n---\nمرادف كلمة (حباهم) في قول الشاعر:",
+   "type": "mcq",
+   "options": [
+    "منحهم",
+    "منعهم",
+    "سألهم"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nusus",
+   "term": 1,
+   "topic": null,
+   "h": "cc1ac025eed150dc",
+   "x": "djZ4k08aQtA7+0VrSsR9Zq3PFM5Y+o7PdmCpaIp35VmYx0O9ncT97NpyzfN7aIm8oVoSN7iv5OaIwg1dnUOjTWH5hBANcDDhq9RYi4nrRrBVsIx9+1/1xf0zh4z44fGottcoi/zL1RUZkEV3"
+  },
+  {
+   "id": "1613",
    "text": "النص الشعري: تحية للشباب\n---\nمضاد كلمة (شديد) كما وردت في النص:",
    "type": "mcq",
    "options": [
@@ -31507,10 +31902,10 @@
    "term": 1,
    "topic": null,
    "h": "81e2529e004e8d18",
-   "x": "TgL7EjoGEQZBKeTFruRm4x9nlEZKjLLhwCAHHVgNQj+pa6zCHCNhQqrBJzruPkjYvZRg3gy/uEQ="
+   "x": "HX5+GAK+j6d6+Rtm8wpvI/FJn7cNjlz9niHDtjdx1ZP/tN0TG5H/VIaxo8rLEuaMw7FW/73EjB8="
   },
   {
-   "id": "1615",
+   "id": "1614",
    "text": "النص الشعري: تحية للشباب\n---\nفي قول الشاعر (فابنوا) أسلوب أمر، وغرضه البلاغي:",
    "type": "mcq",
    "options": [
@@ -31524,7 +31919,24 @@
    "term": 1,
    "topic": null,
    "h": "de864a5fb3ee4668",
-   "x": "J3h/l3HZsJc/67GBgNiSFq+VAlIVv10/YY+vvSEAX72RI+7yZ0/HM8E7Lq2KIfWcy/wHeq/HOImaNmPkYJ3s4g517OZLdi5ip7R8Okx2Q239yuUClzimGiCNWw=="
+   "x": "oCReQijeMTpXlu1scGcqDouVBTHv3QDVpwm+xE8CgSaueFUwoAXfbe8axrhe4CLgGztBeOIOuCfALezk1AB2meMjFd3+tpjOYlj+/8NzMD5IVslJiKhU2UtFiwUYRO7V/bnSb3uzJzj2t32qO29Iu288sMddDEnBKf+bQrDHXkqM55bksPMk2toVq/ErRWxKfLQ="
+  },
+  {
+   "id": "1615",
+   "text": "مراجعة عامة: اسم الفاعل واسم المفعول\n---\nاسم الفاعل من الفعل (اجتهد) هو:",
+   "type": "mcq",
+   "options": [
+    "المجتهد",
+    "المحبوب",
+    "المنجَز"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nusus",
+   "term": 1,
+   "topic": null,
+   "h": "42487760f4a83c35",
+   "x": "BBUPGulAtq2kLDWxiJNMuOEkE6BiNd1l8FtlYd9QizYuRxkFfTa/IVhY5fIs+Vm4kGZ/8XZjrneX9dGgXYpOqVdEhGtx+4kKzKvGuwH7FAOIf8BONrxGJxpFTTtoro1QLfk0X5YAopWlOoby2DA8rMXpUgglhpQEGNGmqPMNx+WiGPV8OIcG3gc="
   },
   {
    "id": "1616",
