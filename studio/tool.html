@@ -828,6 +828,40 @@ function hashSeed(a, b, c){
   h = (h ^ (h >>> 13)) >>> 0;
   return h / 4294967295;
 }
+/* ---------- ملف الحبر: لكل عمود في الكانفس، أعلى وأسفل وأوسط الحبر ---------- */
+function inkProfile(c, nLines, lineH, pad){
+  const w = c.width, h = c.height;
+  const step = 2;
+  const cols = Math.ceil(w / step) + 1;
+  const out = { step:step, cols:cols, w:w, h:h, minY:[], maxY:[], mid:[], dens:[] };
+  let data;
+  try { data = c.getContext('2d').getImageData(0, 0, w, h).data; }
+  catch(_){ return null; }
+  for(let li = 0; li < nLines; li++){
+    const y1 = Math.max(0, Math.floor(pad + li*lineH - lineH*0.4));
+    const y2 = Math.min(h, Math.ceil(pad + li*lineH + lineH*1.2));
+    const minY = new Float32Array(cols).fill(-1);
+    const maxY = new Float32Array(cols).fill(-1);
+    const mid = new Float32Array(cols);
+    const dens = new Uint16Array(cols);
+    for(let y = y1; y < y2; y++){
+      const row = y * w;
+      for(let x = 0; x < w; x++){
+        if(data[(row + x)*4 + 3] > 40){
+          const ci = (x / step) | 0;
+          if(minY[ci] < 0) minY[ci] = y;
+          maxY[ci] = y;
+          mid[ci] += y;
+          dens[ci]++;
+        }
+      }
+    }
+    for(let ci = 0; ci < cols; ci++) if(dens[ci]) mid[ci] /= dens[ci];
+    out.minY.push(minY); out.maxY.push(maxY); out.mid.push(mid); out.dens.push(dens);
+  }
+  return out;
+}
+
 function textCache(el){
   if(el.__tc) return el.__tc;
   const m = measure(el);
@@ -956,20 +990,61 @@ function textCache(el){
     }
     return out;
   });
+  const ink = inkProfile(c, m.lines.length, m.lineH, pad);
   el.__tc = { canvas:c, cw:cw, ch:ch, pad:pad, lineH:m.lineH, size:size,
-              widths:widths, lines:m.lines, words:words };
+              widths:widths, lines:m.lines, words:words, ink:ink };
   return el.__tc;
 }
 
-/* ---------- رسم النص: كشف من اليمين للشمال بقناع ناعم ---------- */
+/* ---------- توزيع الزمن على العرض: وقفة قصيرة بين الكلمات ---------- */
+function textCostTable(tc){
+  if(tc.cost) return tc.cost;
+  const ink = tc.ink, widths = tc.widths;
+  const N = 480;
+  const total = widths.reduce(function(a,b){return a+b;},0) || 1;
+  const cum = new Float32Array(N + 1);
+  let acc = 0;
+  for(let i = 0; i < N; i++){
+    const s = (i + 0.5) / N * total;
+    let rem = s, li = 0;
+    while(li < widths.length - 1 && rem > widths[li]){ rem -= widths[li]; li++; }
+    let wgt = 1;
+    if(ink && ink.dens[li]){
+      const colX = Math.round((tc.cw - tc.pad - rem) / ink.step);
+      const d = (colX >= 0 && colX < ink.cols) ? ink.dens[li][colX] : 0;
+      if(!d) wgt = 4.6;                       // الفراغ بين الكلمتين: القلم يوقف شوية
+    }
+    acc += wgt / N;
+    cum[i+1] = acc;
+  }
+  if(!acc) acc = 1;
+  for(let i = 0; i <= N; i++) cum[i] /= acc;
+  tc.cost = { N:N, cum:cum, total:total };
+  return tc.cost;
+}
+
+function revealAt(tc, p){
+  const c = textCostTable(tc), N = c.N, cum = c.cum;
+  let lo = 0, hi = N;
+  while(lo < hi){ const m = (lo + hi) >> 1; if(cum[m] < p) lo = m + 1; else hi = m; }
+  const i = Math.max(0, lo - 1);
+  const span = Math.max(1e-6, cum[i+1] - cum[i]);
+  const f = clamp((p - cum[i]) / span, 0, 1);
+  const s = (i + f) / N * c.total;
+  let rem = s, li = 0;
+  const widths = tc.widths;
+  while(li < widths.length - 1 && rem > widths[li]){ rem -= widths[li]; li++; }
+  return { line: li, take: clamp(rem, 0, widths[li]) };
+}
+
+/* ---------- رسم النص: كشف من اليمين للشمال، والقلم على حبر الحرف ---------- */
 function drawText(ctx, el, p){
   const tc = textCache(el);
   const x = el.x, y = el.y;                       // أعلى-يمين البلوك
   const dx = x - (tc.cw - tc.pad);
   const dy = y - tc.pad;
   const widths = tc.widths;
-  const total = widths.reduce(function(a,b){return a+b;},0) || 1;
-  const lastLine = widths.length-1;
+  const lastLine = widths.length - 1;
   const endTip = { x: x - widths[lastLine], y: y + lastLine*tc.lineH + tc.lineH*0.6 };
 
   if(p >= 1){
@@ -977,22 +1052,44 @@ function drawText(ctx, el, p){
     return { tip: endTip };
   }
 
-  let budget = total * p;
-  let tip = { x: x, y: y + tc.lineH*0.6 };
-  for(let i=0;i<widths.length;i++){
-    const lw = widths[i];
-    if(budget <= 0) break;
-    const take = Math.min(budget, lw);
+  const rv = revealAt(tc, p);
+  for(let i = 0; i <= rv.line; i++){
+    const take = (i < rv.line) ? widths[i] : rv.take;
+    if(take <= 0) continue;
     ctx.save();
     ctx.beginPath();
-    ctx.rect(x - take, y + i*tc.lineH - tc.lineH*0.25, take, tc.lineH*1.5);
+    ctx.rect(x - take, y + i*tc.lineH - tc.lineH*0.3, take, tc.lineH*1.65);
     ctx.clip();
     ctx.drawImage(tc.canvas, dx, dy);
     ctx.restore();
-    tip = { x: x - take, y: y + i*tc.lineH + tc.lineH*0.6 };
-    budget -= lw;
   }
-  return { tip: tip };
+
+  // نقطة القلم: على حبر الحرف اللي بيتكتب دلوقتي، مش مسحة على السطر
+  let tipX = x - rv.take;
+  let tipY = y + rv.line*tc.lineH + tc.lineH*0.6;
+  const ink = tc.ink;
+  if(ink && ink.dens[rv.line]){
+    const colX = Math.round((tc.cw - tc.pad - rv.take) / ink.step);
+    const ci = clamp(colX, 0, ink.cols - 1);
+    let found = -1;
+    for(let d = 0; d <= 40 && found < 0; d++){
+      if(ci - d >= 0 && ink.dens[rv.line][ci - d]) found = ci - d;
+    }
+    for(let d = 1; d <= 12 && found < 0; d++){
+      if(ci + d < ink.cols && ink.dens[rv.line][ci + d]) found = ci + d;
+    }
+    if(found >= 0){
+      const top = ink.minY[rv.line][found], bot = ink.maxY[rv.line][found];
+      if(top >= 0 && bot > top){
+        const ty = bot - (bot - top) * 0.18;
+        tipY = tipY * 0.2 + (dy + ty) * 0.8;
+        tipX = dx + found * ink.step;
+        const gapPx = Math.abs((dx + found * ink.step) - (x - rv.take));
+        if(gapPx > 8) tipY -= 10;
+      }
+    }
+  }
+  return { tip: { x: tipX, y: tipY } };
 }
 
 /* ---------- أشكال: مسارات بترتيب رسم اليد ---------- */
@@ -1687,7 +1784,7 @@ function drawElement(ctx, el, p, idx){
 
 /* ---------- اليد ---------- */
 const handScratch = document.createElement('canvas');
-function drawHand(ctx, tip, alpha){
+function drawHand(ctx, tip, alpha, rot, off){
   const img = state.hand.img;
   if(!img || !tip || alpha <= 0.01) return;
   const hBase = 560;                               // الطول المرجعي لصورة اليد بالبكسل
@@ -1695,8 +1792,9 @@ function drawHand(ctx, tip, alpha){
   const h = hBase * s;
   const w = (img.naturalWidth || img.width || 320) / (img.naturalHeight || img.height || 320) * h;
   const tp = state.hand.tip || HAND_TIP;
-  const px = tip.x - tp.x * w + state.hand.dx;
-  const py = tip.y - tp.y * h + state.hand.dy;
+  const ox = off ? off.x : 0, oy = off ? off.y : 0;
+  const px = tip.x - tp.x * w + state.hand.dx + ox;
+  const py = tip.y - tp.y * h + state.hand.dy + oy;
   // تلاشي ناعم عند آخر الذراع عشان ما يبانش قطع مستقيم
   const cw = Math.max(2, Math.round(w)), ch = Math.max(2, Math.round(h));
   handScratch.width = cw; handScratch.height = ch;
@@ -1723,6 +1821,12 @@ function drawHand(ctx, tip, alpha){
   sg.globalCompositeOperation = 'source-over';
   ctx.save();
   ctx.globalAlpha = alpha;
+  if(rot && Math.abs(rot) > 0.001){
+    const ax = px + tp.x * w, ay = py + tp.y * h;    // نقطة سن القلم هي محور الدوران
+    ctx.translate(ax, ay);
+    ctx.rotate(rot);
+    ctx.translate(-ax, -ay);
+  }
   ctx.drawImage(handScratch, px, py);
   ctx.restore();
 }
@@ -1940,10 +2044,30 @@ function render(t, target){
     tip = renderScene(g, state.scenes[seg.scene], t - seg.start, seg.scene);
     state.activeScene = seg.scene;
   }
-  const want = (seg && seg.kind === 'scene' && tip) ? 1 : 0;
-  state.hand.alpha += (want - state.hand.alpha) * (want > state.hand.alpha ? 0.45 : 0.10);
-  if(state.hand.alpha < 0.01) state.hand.alpha = 0;
-  if(tip && state.hand.alpha > 0.01) drawHand(g, tip, state.hand.alpha);
+  state.hand.tipNow = tip || null;
+  let rot = 0, off = null;
+  if(tip){
+    state.hand.lastT = t;
+    state.hand.alpha = 1;
+    if(state.hand.px != null){
+      const dxm = tip.x - state.hand.px, dym = tip.y - state.hand.py;
+      const tgt = clamp((dym / Math.max(8, Math.abs(dxm))) * 0.6, -0.30, 0.30);
+      state.hand.rot = (state.hand.rot || 0) * 0.55 + tgt * 0.45;
+    }
+    state.hand.px = tip.x; state.hand.py = tip.y;
+  } else {
+    const dt = t - (state.hand.lastT == null ? -9 : state.hand.lastT);
+    state.hand.alpha = clamp(1 - dt / 0.34, 0, 1);
+    state.hand.px = null;
+    state.hand.rot = (state.hand.rot || 0) * 0.7;
+    if(state.hand.alpha > 0.01){
+      const e2 = 1 - state.hand.alpha;
+      off = { x: 150 * e2 * e2, y: 300 * e2 * e2 };   // اليد بتخرج من تحت-يمين الكادر
+    }
+  }
+  rot = state.hand.rot || 0;
+  if(state.hand.alpha > 0.01) drawHand(g, tip || { x: state.hand.lx || 0, y: state.hand.ly || 0 }, state.hand.alpha, rot, off);
+  if(tip){ state.hand.lx = tip.x; state.hand.ly = tip.y; }
   drawPip(g);
   drawBanner(g, t);
   g.restore();
@@ -2414,10 +2538,50 @@ function applyHandPreset(hd){
   markActiveHand();
   toast('اتاختارت يد: ' + hd.name);
 }
+/* ---------- معايرة سن القلم: نلاقي نقطة السن في الصورة نفسها ---------- */
+function handNib(im){
+  try {
+    const c = document.createElement('canvas');
+    c.width = im.naturalWidth; c.height = im.naturalHeight;
+    const g = c.getContext('2d');
+    g.drawImage(im, 0, 0);
+    const d = g.getImageData(0, 0, c.width, c.height).data;
+    let sx = 0, sy = 0, n = 0;
+    for(let y = 0; y < c.height; y += 2){
+      for(let x = 0; x < c.width; x += 2){
+        if(d[(y*c.width + x)*4 + 3] > 200){ sx += x; sy += y; n++; }
+      }
+    }
+    if(!n) return null;
+    const cx = sx/n, cy = sy/n;
+    let best = -1, bx = 0, by = 0;
+    for(let y = 0; y < c.height; y++){
+      for(let x = 0; x < c.width; x++){
+        const i4 = (y*c.width + x)*4;
+        if(d[i4+3] < 200) continue;
+        const ddx = x - cx, ddy = y - cy;
+        if(ddx > 0 || ddy > 0) continue;
+        const lum = 0.299*d[i4] + 0.587*d[i4+1] + 0.114*d[i4+2];
+        const score = Math.hypot(ddx, ddy) * (lum < 110 ? 1.35 : 1);
+        if(score > best){ best = score; bx = x; by = y; }
+      }
+    }
+    return { x: bx / c.width, y: by / c.height };
+  } catch(_){ return null; }
+}
+
 function setHandImage(src, notify){
   const im = new Image();
   im.onload = function(){
     state.hand.img = im;
+    const nib = handNib(im);
+    if(nib){
+      state.hand.tip = nib;
+      state.hand.dx = 0; state.hand.dy = 0;
+      const dxs = document.getElementById('handDx'), dys = document.getElementById('handDy');
+      if(dxs){ dxs.value = 0; const l = document.getElementById('handDxLab'); if(l) l.textContent = '0'; }
+      if(dys){ dys.value = 0; const l = document.getElementById('handDyLab'); if(l) l.textContent = '0'; }
+    }
     state.dirty = true;
     el.handPrev.style.backgroundImage = 'url("' + src + '")';
     if(notify) toast('اتغيّرت صورة اليد');
@@ -3892,6 +4056,8 @@ window.__wb = {
   quick: function(k){ ({arrow:quickArrow, red:quickRed, table:quickTable, clear:quickClear})[k](); },
   setTotal: function(secs){ const sum = state.scenes.reduce(function(a,sc){ return a + sc.elements.reduce(function(b,e){ return b + (e.duration||1); },0); }, 0);
     const k = secs / (sum || 1); state.scenes.forEach(function(sc){ sc.elements.forEach(function(e){ e.duration = Math.max(0.4, e.duration*k); }); }); scenesToJSON(); return state.total; },
+  handTip: function(){ return state.hand.tipNow || null; },
+  handAlpha: function(){ return state.hand.alpha; },
   layout: function(){ document.getElementById('btnLayout').click(); }
 };
 
@@ -4162,6 +4328,27 @@ function edList(){
     const d = document.createElement('input');
     d.type = 'number'; d.step = '0.1'; d.min = '0.2'; d.className = 'ed-in';
     d.value = String(Math.round((e.duration != null ? e.duration : 1.5) * 10) / 10);
+    const sp = document.createElement('select');
+    sp.className = 'ed-in ed-sp';
+    [0.5, 0.75, 1, 1.25, 1.5, 2].forEach(function(v){
+      const o = document.createElement('option');
+      o.value = String(v); o.textContent = v + '×';
+      sp.appendChild(o);
+    });
+    const snapEl = (ED.snaps[state.activeScene] || [])[i];
+    const baseDur = (snapEl && snapEl.duration) ? snapEl.duration : (e.duration || 1.5);
+    sp.value = String(e.wspeed || 1);
+    sp.addEventListener('change', function(){
+      const v = parseFloat(sp.value) || 1;
+      e.wspeed = v;
+      e.duration = Math.max(0.2, Math.round((baseDur / v) * 10) / 10);
+      d.value = String(e.duration);
+      e.__man = true;
+      buildTimeline();
+      scenesToJSON();
+      edSeekEnd();
+      edList();
+    });
     const apply = function(sync){
       e.start = Math.max(0, +s.value || 0);
       e.duration = Math.max(0.2, +d.value || 1.5);
@@ -4175,7 +4362,7 @@ function edList(){
     d.addEventListener('input', function(){ apply(false); });
     s.addEventListener('change', function(){ apply(true); });
     d.addEventListener('change', function(){ apply(true); });
-    row.appendChild(nm); row.appendChild(s); row.appendChild(d);
+    row.appendChild(nm); row.appendChild(s); row.appendChild(d); row.appendChild(sp);
     box.appendChild(row);
   });
   edTotals();
@@ -4203,6 +4390,7 @@ function edResetTime(){
     e.start = o.start;
     e.duration = o.duration;
     delete e.__man;
+    delete e.wspeed;
   });
   buildTimeline();
   scenesToJSON();
