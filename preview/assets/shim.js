@@ -45,43 +45,46 @@
 
 
   /* اتجاهات كفرات الكورسات: ?covers=a (كفر كتاب) أو ?covers=b (دايرة ورقم) */
-  var COVER_MODE = (location.search.match(/[?&]covers=([ab])/) || [])[1] || '';
-  var BOOK_SVG = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5V5.5z"/><path d="M20 18v3H6.5A2.5 2.5 0 0 1 4 18.5"/><path d="M9 7h7"/></svg>';
-
+  /* كفرات الكورسات: اتجاه «كفر كتاب» معتمد (كان اتجاه B واتشال) */
   function gradeLook(title) {
     if (title.indexOf('الثالث') >= 0) return { bg: 'linear-gradient(155deg,#1d4ed8,#12308f)', n: '٣' };
     if (title.indexOf('الثاني') >= 0) return { bg: 'linear-gradient(155deg,#0f766e,#0a4f49)', n: '٢' };
     return { bg: 'linear-gradient(155deg,#b45309,#7c3a06)', n: '١' };
   }
 
+  function coverFor(title) {
+    var g = gradeLook(title);
+    var el = document.createElement('div');
+    el.className = 'book-cover';
+    el.style.background = g.bg;
+    el.innerHTML = '<b>' + title + '</b><i>إعداد أ. محمد عاطف</i>' +
+                   '<span class="bc-rule"></span>' +
+                   '<small>مذكرات · فيديوهات شرح · بنك أسئلة</small>';
+    return el;
+  }
+
   function buildCovers() {
-    if (!COVER_MODE) return;
-    var cards = document.querySelectorAll('.grid.g3 > .card');
+    var cards = document.querySelectorAll('.card');
     for (var i = 0; i < cards.length; i++) {
       var card = cards[i];
-      if (card.getAttribute('data-cover') === COVER_MODE) continue;
+      if (card.getAttribute('data-cover') === 'a') continue;
       var img = card.querySelector('img');
       if (!img) continue;
       var h3 = card.querySelector('h3');
       var title = h3 ? h3.textContent.trim() : '';
-      var g = gradeLook(title);
-      var el = document.createElement('div');
-      el.style.background = g.bg;
-      if (COVER_MODE === 'a') {
-        el.className = 'book-cover';
-        el.innerHTML = '<b>' + title + '</b><i>إعداد أ. محمد عاطف</i>' +
-                       '<span class="bc-rule"></span>' +
-                       '<small>مذكرات · فيديوهات شرح · بنك أسئلة</small>';
-      } else {
-        el.className = 'cover-badge';
-        el.innerHTML = '<b>' + g.n + '</b><span>' + title.replace(' الإعدادي', '') + '</span>' +
-                       '<em>' + BOOK_SVG + '</em>';
-      }
-      img.parentNode.replaceChild(el, img);
-      card.setAttribute('data-cover', COVER_MODE);
+      img.parentNode.replaceChild(coverFor(title), img);
+      card.setAttribute('data-cover', 'a');
+    }
+    /* أي صورة غلاف قديمة مقطوعة فاضلة في أي صفحة */
+    var stray = document.querySelectorAll('#app img[src*="media/images/"], #app img[src*="/media/images/"]');
+    for (var k = 0; k < stray.length; k++) {
+      var im = stray[k];
+      var holder = im.closest('.card, .tile, .panel, section') || im.parentNode;
+      var h = holder.querySelector('h3, h2, b');
+      var t = h ? h.textContent.trim() : 'اللغة العربية';
+      im.parentNode.replaceChild(coverFor(t), im);
     }
   }
-
 
   /* ---------- ترتيب تصاعدي من اليمين للشمال ---------- */
   function ordinalOf(text) {
@@ -128,12 +131,10 @@
     return parseInt(out, 10) || 0;
   }
 
-  /* عدّاد فولدر الصف = آخر span فيه (زي «9 امتحان») */
   function tileCount(el) {
     var spans = el.querySelectorAll('span');
     if (!spans.length) return 0;
-    var last = spans[spans.length - 1];
-    return digitsOf(last.textContent || '');
+    return digitsOf(spans[spans.length - 1].textContent || '');
   }
 
   function stageOf(el) {
@@ -144,7 +145,6 @@
     return 'prep';
   }
 
-  /* «قريبًا» جوّه فولدر الصف: تبقى جملة هادية مش زرار */
   function softenSoon(el) {
     var spans = el.querySelectorAll('span');
     for (var i = 0; i < spans.length; i++) {

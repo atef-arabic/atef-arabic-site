@@ -418,8 +418,10 @@ html,body{overflow-x:clip;max-width:100%}
 .cover-badge em{font-style:normal;margin-top:4px;opacity:.9;line-height:0}
 
 @media(max-width:880px){
-  .book-cover{max-width:100%;padding:16px 10px}
-  .book-cover b{font-size:19px}
+  .book-cover{max-width:100%;padding:16px 8px}
+  .book-cover b{font-size:18px}
+  .book-cover i{font-size:10.5px;white-space:nowrap}
+  .book-cover small{font-size:9px}
   .cover-badge{width:126px;height:126px}
   .cover-badge b{font-size:34px}
 }
