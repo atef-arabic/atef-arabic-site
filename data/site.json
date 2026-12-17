@@ -2411,6 +2411,358 @@
      "x": "Y4bUu4JK4h+9cz5sqQ/uo6bx1U08usunz/FRGw5R2Bpy5wUNavgkH0mR1aCVHbbttfDnwuUguJHClIX/tRKNXHpvdtTowYzFEYsPeEjtg+HSzK/DIP7g05o="
     }
    ]
+  },
+  {
+   "id": "12",
+   "title": "امتحان البوكلت – الوحدة الثانية",
+   "description": "امتحان شامل على الوحدة الثانية من بوكلت الصف الثالث الإعدادي (29 سؤالًا موضوعيًا)، وبنموذج إجابة كامل.",
+   "courseId": "2",
+   "section": "booklet",
+   "unit": "2",
+   "pdf": "media/pdfs/booklet-unit2-answers.pdf",
+   "questions": [
+    {
+     "text": "نص الاستماع: ثمرة القراءة\n---\nالاعتماد المفرط على الإجابات الجاهزة من محركات البحث دون تمييز ينمي مهارات التفكير الناقد.",
+     "type": "tf",
+     "options": [
+      "صح",
+      "خطأ"
+     ],
+     "h": "18ef4b406f62ad08",
+     "x": "ruXPk9fGTaZzPEPBsRnjyUSOVSDuI3EmRJhABkAO9/wp42XZ0vaqYr6YVdukKgtvrpUHxjDQI+QBwWLEhxJEbZnsGDtVMwDae2XZuSu+z7lPyF+j9qsjW7ct1dZ81LdbIX+d+Oo8aGofu3RklTF29Kig136r9aiGM7U5KxeLZYjXSjTZb2YVxTtSqSp6gr/vEcac9olhutlzZ2hWbZxmOIaV1snk9hkiVFeBoerVsy1Nflwsu81VjlS3Um1vg827MyuKp2FY3w=="
+    },
+    {
+     "text": "نص الاستماع: ثمرة القراءة\n---\nالمعلومات المتناثرة على شبكات التواصل تُعدّ مواد خام تحتاج إلى إعمال العقل.",
+     "type": "tf",
+     "options": [
+      "صح",
+      "خطأ"
+     ],
+     "h": "68154419258a00cc",
+     "x": "AUpfv+SYOSBEAU13ydeOiBDRB3B885Hizo2Rk4i8LrAeKNElFCVKtYnfR3iUA1lEjGBoNokLiEaI5FyvAs26OjVxg/JjowCY4x8JknX5HD/hoO+eajhuDkdZqbqM+X9dr+FpywTpkF8w5eFWMHekoawij4NAdHB4Arg/1az8AW8fcR7Kn4sRDWkPpjFnpoATkDteguXaZxekzWGvFQ3pxkFp7fJKs55dkgyU6+3hm6dXwwEBQ9hd0Z10cWStyc/dzctFS0jV"
+    },
+    {
+     "text": "القواعد النحوية: صيغ المبالغة\n---\nصيغة المبالغة من الفعل (أنذر) هي:",
+     "type": "mcq",
+     "options": [
+      "نذير",
+      "ناذر",
+      "منذور",
+      "مُنذَر"
+     ],
+     "h": "c316cf675a0d388f",
+     "x": "hWFV+fADgKW6VU/qob8VxAKe53A1g751n9ERcdOLV9M30299qQUzTLeXEEuyFvPen/d/MUjETwif7wGExsfrCI7syuduqV6E5O/os5DNNu4Dy+NVVVt7KkspmE92ScaDcuiN9htFX3b+CdHLcsDOaqqAjmVl7BKESDos3GbvUC79TIZwCuTOMnmoGg4ojOuZaPuQ"
+    },
+    {
+     "text": "القواعد النحوية: صيغ المبالغة\n---\nكلمة (مفتاح) نوعها:",
+     "type": "mcq",
+     "options": [
+      "اسم فاعل",
+      "صيغة مبالغة",
+      "اسم مفعول",
+      "اسم مكان"
+     ],
+     "h": "7ae7b456267534dc",
+     "x": "zujt28aAeDFx/IoA0Nx67DK6OBJl5kBct1qUF/ClvDhksaW1hRVnKhqdSzjVLeeraC5Q2hOji2kf3Ds258SneGnNX6WjGuwIIU+HtkD48GnZCtoX2lhRgczQpzRRVs2iyN7M/mt/jnzlCaMZfvyBFbuhArY4"
+    },
+    {
+     "text": "القواعد النحوية: صيغ المبالغة\n---\nالكلمة التي جاءت على وزن (فَعِل) صيغةً للمبالغة هي:",
+     "type": "mcq",
+     "options": [
+      "يقظ",
+      "ياقظ",
+      "ميقاظ",
+      "موقوظ"
+     ],
+     "h": "c139de84d34ded12",
+     "x": "L3Hmd0ZMC7xhLBUt6bPdjce2bMPHZTzt4Y0NQ6CQYPCkH+gWmlMjlhtHngJxFaOxHzUdyapt6nM5mEx3fWU8Bux3Ne15cnHAGktdZ3Hcu4De2LC0c+Dpql/xpnE8J8VTZ6mr3Tuq8B03uJeGJT0jc8nTXLR/BKXn9fjhoGbYe5ufkz4v+v7x49q9"
+    },
+    {
+     "text": "الإملاء: الهمزة المتوسطة\n---\nتُرسم الهمزة في كلمة (مؤمن) على الواو لأنها ساكنة بعد فتح.",
+     "type": "tf",
+     "options": [
+      "صح",
+      "خطأ"
+     ],
+     "h": "2fcc8a999c95764d",
+     "x": "prHdCUSv8XL3iuuu+mt+aU/pQijzClRc142QAHd93TwxUXUIzDk8yWL6zv0I842rMAQTs61Gi4noZNr/PkmsusAgUXaAtBhMlkTAsl4yG9CnUZybpoJUtgmG+v9Zn1mnhWMVpGywsVz30PW0JPCDwTGFcOIbLiinjYt1ox+XaEI1glSF1Ucfo40SGPEZo1Zdj/9e2iXMb/yK+mqszbuB3IYu7axe9+T8gmJuBpjlNY3qnnMLYqSx7A=="
+    },
+    {
+     "text": "الإملاء: الهمزة المتوسطة\n---\nالكتابة الصحيحة للفعل الماضي في جملة (أشترى أحمد كتابًا جديدًا) هي:",
+     "type": "mcq",
+     "options": [
+      "اشترى",
+      "أشترى",
+      "إشترى",
+      "آشترى"
+     ],
+     "h": "8d2c3f840304b035",
+     "x": "4s3OPD/s5wRpD7+t3M9Hvlxongg6iGEU/baqkHEwwEAPLTvhdJET6hYDHvo1Y+h+ZdrvmVL3M+Xc78LCb84hZhzJjVdOqKUqK2ar6Jv/goG2beCykuBhU8T+wecz+ntws0Ry9aXXB03idRUuYZODqIvWcbkC9k/WHencfA=="
+    },
+    {
+     "text": "القواعد النحوية: اسم المكان\n---\nاسم المكان من الفعل (استودع) في جملة: (الصدر ......... الأسرار والهموم) هو:",
+     "type": "mcq",
+     "options": [
+      "مُستودَع",
+      "مُستودِع",
+      "مُودَع"
+     ],
+     "h": "c96c9ab66fb64fdb",
+     "x": "FmmDY9mzvl59dAueSEyJ/2B6T0LgMsv3jq2us72pkLcTItoixQ55bTlrFo+B62iE+5da0/m+TPna1ylP6D0v4lyuP25xgS/mOU7kfqlWpYoRlZgCSqqVb2lUnU3OSrwejiUN5SdEY1rNr2WzVLaxRExGzp8PZ3puZ0TLIWFUaWvSXi0i2jP068rkH6K/1lbtCNkEIB+glA=="
+    },
+    {
+     "text": "التقييم: صيغ المبالغة واسم المكان\n---\nفي جملة (إن الله غفورٌ ذنوبَ التائبين) جاءت (غفور) صيغةَ مبالغة على وزن:",
+     "type": "mcq",
+     "options": [
+      "فعول",
+      "فعيل",
+      "فَعِل",
+      "مِفعال"
+     ],
+     "h": "36aae0f2fd5d60ea",
+     "x": "yPXD0I4c+hghKf1ufDvoGqR0JHZ+Cm0RQBcA4jKndVLtnK3kUenDRGU8FmegSrMOD9y7xEfKM2gbD6IwEzM1va/JK1QWDHxTka/mRRoqNJzgtwGinzHaLZCNooEJudzmYXmrGVJidSUBAo54egrH"
+    },
+    {
+     "text": "التقييم: صيغ المبالغة واسم المكان\n---\nفي جملة (ممشى السائحين بجوار الشاطئ) جاءت (ممشى) اسمَ مكان على وزن:",
+     "type": "mcq",
+     "options": [
+      "مَفعِل",
+      "مَفعَل",
+      "مُفعَل",
+      "فاعِل"
+     ],
+     "h": "cf4451136c44fe0a",
+     "x": "xNPup/2HGMzP2Y32UPW3dht+mfXvG2y+Z5k109dbjLwJcPrEP0ICwxlDlHso2N4ZSI75cSfo8rTEUbbrsjj1Ab7DyC6YLHTvxStiv1slY7NlePLu1JUwYQ5atPsRdO/dCOG+oelXsCBzma/w0NumZd+06BJ+IcV8QtufinU8fvImeAM="
+    },
+    {
+     "text": "التقييم: صيغ المبالغة واسم المكان\n---\nفي جملة (العاقل حَذِرٌ من الوقوع في الخطأ) جاءت (حَذِر) صيغةَ مبالغة على وزن:",
+     "type": "mcq",
+     "options": [
+      "فَعِل",
+      "فاعِل",
+      "فَعول",
+      "مِفعال"
+     ],
+     "h": "b967b38a24dfc3ad",
+     "x": "rSP98zOkM7GnsdR6z8vNHFazVpEm48f8cSderP8fYFZb/0KiG4D/b8PE5E/9yypDPN4xvmkUJdTKSIC0MNwUMmQVUmixuvJDIT3SA3hgjgciZlsSsNS4o+QOFPgVm7bSU6NHUinVqA=="
+    },
+    {
+     "text": "التقييم: صيغ المبالغة واسم المكان\n---\nفي جملة (المدرسة ملجأ الطلاب لطلب العلم والتربية) جاءت (ملجأ) اسمَ مكان على وزن:",
+     "type": "mcq",
+     "options": [
+      "مَفعَل",
+      "مَفعِل",
+      "مُفعَل",
+      "فَعيل"
+     ],
+     "h": "db54ab21f4ec780a",
+     "x": "YiyGMZpkofOIybhILb8wIgTmvUFXATwKJAgZXpHUcOmoHYdzrzbLyRvAGVuzh7mGnjRzinjQq7L+h3mk/rgVyKb5A4/MLi4EEnYlcIx185VjZ7ndu9y9hMjJK8M7QJj6z+K+hzAWKpYI6Ar6zWErxUGWo0uCQYiUBmUSTW9gBQ5jkcDILvPbTS3e8ZTMKqjXzPSF7gm7CgZd"
+    },
+    {
+     "text": "التقييم: صيغ المبالغة واسم المكان\n---\nفي جملة (الشخص العاقل تَرّاك لصحبة الأشرار) نوع المشتق في (تَرّاك) ووزنه:",
+     "type": "mcq",
+     "options": [
+      "صيغة مبالغة على وزن فَعّال",
+      "اسم فاعل على وزن فاعل",
+      "اسم مفعول على وزن مَفعول",
+      "اسم مكان على وزن مَفعَل"
+     ],
+     "h": "0a108e3da12f4fc9",
+     "x": "lg1fxBRiWyRd/FzptmPeViSHwR/6znO/mv7BUbzH5vPlNPwELC1nA8/NNQocXzv8bwLMAp5V6KvzjPsFCyl6KpnRPFBtVsJS3LVkvOpJQzVdZv0oDCqRyWWW6yzwMm6YvZSQPRlzDjTI3PdJQMVZ2O6Vxd5G5ejOW3VI65Zplg=="
+    },
+    {
+     "text": "التقييم: صيغ المبالغة واسم المكان\n---\nأكمل: (المسلم ......... على الشدائد والمحن) بصيغة مبالغة من الفعل (صَبَر):",
+     "type": "mcq",
+     "options": [
+      "صَبور",
+      "صابر",
+      "مصبور",
+      "مَصبَر"
+     ],
+     "h": "5210e1ddd9e9f351",
+     "x": "qbq320iZFcchSfoXFBMRC89I/12sjSJBOL99yhXW91UT149IQ+KoYQx1q59LnFU2Dzh/57rwjDkfAtRIRbWgc31utbDcX/qbd7ZuuoBA7ICWObLVFfK/Lo+oZz0AB+MUIqZ73A=="
+    },
+    {
+     "text": "التقييم: صيغ المبالغة واسم المكان\n---\nأكمل: (مكة المكرمة ......... الوحي والرسالة المحمدية) باسم المكان من الفعل (نزل):",
+     "type": "mcq",
+     "options": [
+      "مَنزِل",
+      "نازل",
+      "مَنزول",
+      "مُنزِّل"
+     ],
+     "h": "34d8fedaffe3cb9c",
+     "x": "8sbUZYzZ0QSMM4kBb/bRnXCd8nGDJbon5B76Mob8kYy4argcUE/QZyDFpHx/mTXR20wOS2usaSUqMl+OT4T34OmSha0Tw4BNEXYC4xQGdAS1k+xQvJle+XGDLDeAV1VveRA="
+    },
+    {
+     "text": "النص الشعري: تاج الفضائل\n---\nالكلمة التي وردت في الأبيات وتؤدي معنى (غاياته وأهدافه):",
+     "type": "mcq",
+     "options": [
+      "آماله",
+      "قسمه",
+      "تجاربه",
+      "أخلاقه"
+     ],
+     "h": "29a74db739139773",
+     "x": "NiKRC6eaDzG4kJumRiVrWuimVMw8cTuWcJaUY/nlL38SP/Q+Qfkj6N4FILUuVmiTV22Ip4HhU7nXt7FOpQmWMBS7xGCBPP5xa7m+9yw918xXThsQU4GeuD5pCyl8j12G0ENCCesY2HEt2wD7E3YXSgk3HC8HM3hFx0np1nbHwDswycpE"
+    },
+    {
+     "text": "النص الشعري: تاج الفضائل\n---\nعلاقة جملة (فقد كَمَلَت أخلاقُه) بما قبلها في البيت:",
+     "type": "mcq",
+     "options": [
+      "نتيجة",
+      "تحليل",
+      "تفصيل",
+      "توكيد"
+     ],
+     "h": "7e41fd4a9a34c09d",
+     "x": "aApJBCZYlUgd4F3o6mWj8C83BwqvBAexFTNcI/0V7N88Y2uyQTUIepFiTMWn6oLYnKu6i4ob3l5MdF7eWrk93TnGmY1mZYtpbYry5ozuJ4aHIdH9vdUkY0TuzdsCMojb/UjPIL02qAZOCxvcNLI+s5rQP/nQi9NugqQ5wm0m/xfl"
+    },
+    {
+     "text": "النص الشعري: تاج الفضائل\n---\nالمضاد لكلمة (يَشين) في الأبيات:",
+     "type": "mcq",
+     "options": [
+      "يزين",
+      "يكرم",
+      "يغلب",
+      "يضع"
+     ],
+     "h": "7cbc06afb4ef0d1f",
+     "x": "GD6GCZ3SgJVL1VQUauLs9spBQ5RRHqGpCy9rdQBWwL8HOnda+ENA6m4p/Bn+y6L4YD4BsZV0DSVHewUEZFTWWqtk5ZFRY1zwyGHLAILctyYiDJ2A+PJPCTE/f9R8Pmj/62ywXilucPkr9u5T2U5IacwD0U4cnoy0"
+    },
+    {
+     "text": "النص الشعري: تاج الفضائل\n---\nالكلمة التي تدل على (شجاعة وإقدام) في الأبيات:",
+     "type": "mcq",
+     "options": [
+      "نجدة",
+      "فحاسبة",
+      "أفراطه",
+      "الجد"
+     ],
+     "h": "2edb92c6acaa5288",
+     "x": "/APeb9dSed5L9Wxv16tzZVoCdCKIFcqDjzILFJmqV2IyqMqnJIjCMsBTPXd1B4GEkGwhHMiIkjuyKnDW5NF5cNd3wCP7M0AZ9yKxV+XqfaEXYXOuAmB3wHFmxgZuFQ/u"
+    },
+    {
+     "text": "المراجعة الشاملة\n---\nالاعتماد المفرط على الإجابات الجاهزة من محركات البحث دون تمحيص يؤدي إلى:",
+     "type": "mcq",
+     "options": [
+      "الإصابة بالكسل العقلي وفقدان التفكير الناقد",
+      "تنمية مهارات الذكاء الاصطناعي",
+      "سرعة بناء الوعي المجتمعي",
+      "جمع أكبر قدر من المعلومات المتنوعة غير الموثوقة"
+     ],
+     "h": "5c50cafa41acf02d",
+     "x": "ChJVSOPMG28ic1AuT86eOGt5Wj9NhejrNEU7y/+DSwPV3QeqY0z0RW/bR7GKnlH9JavTsqEJ0WRFhPdqAXt+04JfLZuKzXQbkaotyM+ZYWU9zhJL/U/8i5i47b4dMG0Cl2N1hfZ+7g46mVuBhhdBi6WxiHgOVMnqU6k="
+    },
+    {
+     "text": "المراجعة الشاملة\n---\nمعنى كلمة (منحها) في النص:",
+     "type": "mcq",
+     "options": [
+      "هيأها",
+      "أعلنها",
+      "أعطاها",
+      "زادها"
+     ],
+     "h": "8b26da2313f5d5bf",
+     "x": "6YJ/K5neVDa38So9lNm+Tk/ETmYboQKnj1/MLCKlewXZhUvQisEE2wBApVEA6JbqE+olcgWxlMrmesEititaL65mrEZL"
+    },
+    {
+     "text": "المراجعة الشاملة\n---\nالمراد بـ(ملك زمام حياته):",
+     "type": "mcq",
+     "options": [
+      "سيطر عليها وتحكم فيها",
+      "اعتزل الأخطار",
+      "سيطر على تصرفات غيره",
+      "فاز بمكانة مرموقة"
+     ],
+     "h": "fcc21342d642fdb5",
+     "x": "59t0d1ap4t0BbcTtMKLnhv8+zRdPwUomk2ZmaoVBPcCi0iy41PDdIcNsfgkBAMdnX9fJrMmLaw13YHE81xXZCqfQko4GibR7tsrqn+rURyKvOr7azULmU+a5cp5ZN7zgHg=="
+    },
+    {
+     "text": "المراجعة الشاملة\n---\nالأماكن التي لم تُذكر في الفقرة كموطن لهؤلاء الأصدقاء:",
+     "type": "mcq",
+     "options": [
+      "النادي",
+      "المنزل",
+      "المكتبة",
+      "المدرسة"
+     ],
+     "h": "89e144b8032c1ab6",
+     "x": "bERICCcQhXEocd6iYWQQuV51ypQSyUCci+Sw0hu7u9D718HEuiprid1krcRNVqk96c9Zp91MYGFAJAL4k5BPOmT6YDW6AzP2kOEWuigdxA+EP1e3jiFPMV55mfoRJtlMj9Fa39Js+ScmCoq3AuBgTAc9wKhsQ87/zLJevcyN7vb9tAVa3ApNpg=="
+    },
+    {
+     "text": "المراجعة الشاملة\n---\nجمع كلمة (سبيل):",
+     "type": "mcq",
+     "options": [
+      "سُبُل",
+      "سابل",
+      "سبائل",
+      "أسابل"
+     ],
+     "h": "60b2fb65df34c990",
+     "x": "mDAL/vrx4H2uwirMgg2cQSkZ8AJcNBjKxucK6RlPlxQ66vwDtbQaLaCu1Pom+dtkaXuK9kQjPzPsls0qqHb72w7VLxwAf3H3DHVExHjWBHhF2jjtXw=="
+    },
+    {
+     "text": "المراجعة الشاملة\n---\nنوع المشتق في كلمة (عليم) في جملة (هذا الرجل عليم بأسرار وخبايا مهنته):",
+     "type": "mcq",
+     "options": [
+      "صيغة مبالغة على وزن فعيل",
+      "اسم فاعل على وزن فعيل",
+      "اسم مفعول",
+      "اسم مكان"
+     ],
+     "h": "964b303ba7beee2c",
+     "x": "zFrWgJIZGPFLGIVg0Gu3Xjr24LoS1llgfAENCUlSeNJbSdAj3Z7OaHytYuM0+E7inbC5C1ovMoKp441Zf056sYxh4cONNnUCQmvwKcho67imP0Rx"
+    },
+    {
+     "text": "المراجعة الشاملة\n---\nنوع المشتق في كلمة (مُلتقى) في جملة (النادي مُلتقى الشباب لممارسة الرياضة):",
+     "type": "mcq",
+     "options": [
+      "اسم مكان على وزن مُفتَعَل",
+      "اسم مفعول على وزن مُفتَعَل",
+      "صيغة مبالغة",
+      "اسم فاعل"
+     ],
+     "h": "2a8a86ace8469a3d",
+     "x": "4xVpZFSLf98L1a96XxejYjOXCKOvZ5UTxRWd8fWgrzvilx4LyuvNhwoPTJly/XUmDt6I1237sRzjeA5SVxfMzNtpdw9kJra9sknRjGVHAQOENG/I7GoPJOfmMxvTq4dPfhWn/UOJXkkBmIkrgwO1/BisgFUBZ6gbK1nWxLtAHU9sbC8j952F6KWI0qKJ"
+    },
+    {
+     "text": "المراجعة الشاملة\n---\nنوع المشتق في كلمة (مَسكَن) في جملة (يعيش الفلاح في مَسكَن هادئ وجميل):",
+     "type": "mcq",
+     "options": [
+      "اسم مكان على وزن مَفعَل",
+      "اسم مكان على وزن مَفعِل",
+      "اسم مفعول",
+      "صيغة مبالغة"
+     ],
+     "h": "158ea8f5b3500b3f",
+     "x": "jO1bU5U86MhcDldLTdgOrSqd8AqP3WLmcxhAgxu7Bv7x+l4Xsv+mKOzGDdzrb379E6w3GBK4i0oa8ptqAJJNqUSHeRGqPz8dqniW196tfcVsO4s+QzfRxIybuWTL+y11b58="
+    },
+    {
+     "text": "المراجعة الشاملة\n---\nالتصويب الصحيح لكلمة (فَجَلَسَ) في جملة (النادي فَجَلَسَ الأصدقاء كل مساء):",
+     "type": "mcq",
+     "options": [
+      "مَجلِس",
+      "مَجلَس",
+      "جالِس",
+      "مُجلَس"
+     ],
+     "h": "9a25e736958da49f",
+     "x": "pAUrBoM3G9T07AXAFh3T6/vQmZzfRd9bMx0k0daPB/aDxbFRKRJdQ1iTpn/mQTT2nkXcndlUmvUWDXiU1iqrYZdcX5bnEkHr39ExdnXzhqntYTvN/m09VLvfB+durVaLjOyvYvbJLCdF9ljwMNSO5BiLAw=="
+    },
+    {
+     "text": "المراجعة الشاملة\n---\nالتصويب الصحيح لكلمة (المَبْوَعة) في جملة (البضاعة المَبْوَعة لا تَرُدّ):",
+     "type": "mcq",
+     "options": [
+      "المبيعة",
+      "المَباعة",
+      "البائعة",
+      "المُباعة"
+     ],
+     "h": "641871310de8d63c",
+     "x": "VTK7Pz7boQ911CccXqHrLtjGhTrhZfgKZy2FJkujwugWtZUtn+tGZYVxPb1Rue1aPizDw8WTVnMVZDg86EfjyFTZbQ3b50Y+X2QV00LzFGq+VKQqaW7XhQ=="
+    }
+   ]
   }
  ],
  "bank": [
@@ -31173,6 +31525,521 @@
    "topic": null,
    "h": "de864a5fb3ee4668",
    "x": "J3h/l3HZsJc/67GBgNiSFq+VAlIVv10/YY+vvSEAX72RI+7yZ0/HM8E7Lq2KIfWcy/wHeq/HOImaNmPkYJ3s4g517OZLdi5ip7R8Okx2Q239yuUClzimGiCNWw=="
+  },
+  {
+   "id": "1616",
+   "text": "نص الاستماع: ثمرة القراءة\n---\nالاعتماد المفرط على الإجابات الجاهزة من محركات البحث دون تمييز ينمي مهارات التفكير الناقد.",
+   "type": "tf",
+   "options": [
+    "صح",
+    "خطأ"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "qiraa",
+   "term": 1,
+   "topic": null,
+   "h": "18ef4b406f62ad08",
+   "x": "CcVWWClZAFECgbsTptctl1iwUtx7PfGBhdQZWL9hnizXp1Jp3T5pYMnGot0e2A0F9kn3GdRbT75yFuWMnTrDA2TPJ3cKzP24xCNYQS1h/UC2Bz2ZD3Wrzt+bix25P9qlpOnxk1lNEOgLQztZ3IomxEviq/BEXGEQxeplb006QO0+ZECFx0gtTY1ne+9sapa7XxqqgYi7I9LwCNME7+SLVJKhcYetnnzqooEGsABXu8rrBejUoViGg6FZcKOXAdeVd1fRYSmwDQ=="
+  },
+  {
+   "id": "1617",
+   "text": "نص الاستماع: ثمرة القراءة\n---\nالمعلومات المتناثرة على شبكات التواصل تُعدّ مواد خام تحتاج إلى إعمال العقل.",
+   "type": "tf",
+   "options": [
+    "صح",
+    "خطأ"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "qiraa",
+   "term": 1,
+   "topic": null,
+   "h": "68154419258a00cc",
+   "x": "fnZ3EvKCKiz44rfQuHE8r0bBGWrYriTeubrthREb7hYvkdIsxJOZ8lVFww/VvN6QkQUdfsM73ikGDhv5U0MFBrrOX03m2iRJibMsn4YjYQwaN/iQjbX4EKJ6xmrmSRC3A3VK4rIlf0H5JnPQEl24nag2xDBFYyxo8j8DExnhphJq05F2mjwmC9vCK0nzf7qDg2kPkRCoxLOLhtYB1BTtTJWcZ4/V2Se35PTS4B+TekaULD4j4vbaQrlpWkcYJxv2lEFw0Adw"
+  },
+  {
+   "id": "1618",
+   "text": "القواعد النحوية: صيغ المبالغة\n---\nصيغة المبالغة من الفعل (أنذر) هي:",
+   "type": "mcq",
+   "options": [
+    "نذير",
+    "ناذر",
+    "منذور",
+    "مُنذَر"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nahw",
+   "term": 1,
+   "topic": null,
+   "h": "c316cf675a0d388f",
+   "x": "kOU2UnkjKcdUS/Z3Q85i/DrQHzJRmmTjb1YYDP/GY4ufYwdqhSjX66riWM3m13T8fS9zppkDTF+9wKO2ZNvX/kZ6doWEg9ws5fCVaa4ILfcqEawZaP9ec086v47DvvPgFZ9Nd+VnRoQOkCBswrcbpYFmqq2gFId/YdojmwLln8TiAEOsfmyGOfxrKes+4JlsWW8v"
+  },
+  {
+   "id": "1619",
+   "text": "القواعد النحوية: صيغ المبالغة\n---\nكلمة (مفتاح) نوعها:",
+   "type": "mcq",
+   "options": [
+    "اسم فاعل",
+    "صيغة مبالغة",
+    "اسم مفعول",
+    "اسم مكان"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nahw",
+   "term": 1,
+   "topic": null,
+   "h": "7ae7b456267534dc",
+   "x": "GVgpUEcZm/mdeHbH/rDsSRpQGggUgNkcMqRZ5ENCAMZaDTox4ADm61psy5otY/Im42B+E8pgLM4QrfTSThvuTlluDZP3uNm0ylreUKgavAoNiAaAd+jsTx3Zp/sdhS5g+6WB2ufF4FKf0mY8fzX+zNBd7jTt"
+  },
+  {
+   "id": "1620",
+   "text": "القواعد النحوية: صيغ المبالغة\n---\nالكلمة التي جاءت على وزن (فَعِل) صيغةً للمبالغة هي:",
+   "type": "mcq",
+   "options": [
+    "يقظ",
+    "ياقظ",
+    "ميقاظ",
+    "موقوظ"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nahw",
+   "term": 1,
+   "topic": null,
+   "h": "c139de84d34ded12",
+   "x": "EtstppWo5NPDBkjQvjWx6fvGri+jEvc/0muDW8lIaAsz2P3ALnCielis4L9ETRuhiDDIFmnqAhNzLl/eQqCoMs1u4eKSCjzrJXBZtnq/LRjzWfu0ZAULv+UydO/X8dbR9bL62559eg/LRGmIYyvTBeu0IF0NA/I9WObQuI/CbApAS7gVlMvZj7vS"
+  },
+  {
+   "id": "1621",
+   "text": "الإملاء: الهمزة المتوسطة\n---\nتُرسم الهمزة في كلمة (مؤمن) على الواو لأنها ساكنة بعد فتح.",
+   "type": "tf",
+   "options": [
+    "صح",
+    "خطأ"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "imlaa",
+   "term": 1,
+   "topic": null,
+   "h": "2fcc8a999c95764d",
+   "x": "KdMOp3e1RkF8ywXLC3OYteXAVXTFye9dGbo8GPMlMyUJ7JnR4aJ4yr1WgfJYIqp50AbUMBmTHOvB/C94JKc/YSVPI1h/WaTf8DRZHW4qeloeXorizFhsHlmNqBuyLAjPh/taKCebVMZkx24g6weoSWHPmpYqrDussETOWR2fR/UA9nXX136+ft15n9+ddgJxRBFGT8kmPkxuR9mI73QHWYkXPyGFqvpnFAs73YByHplWuGTincAGAg=="
+  },
+  {
+   "id": "1622",
+   "text": "الإملاء: الهمزة المتوسطة\n---\nالكتابة الصحيحة للفعل الماضي في جملة (أشترى أحمد كتابًا جديدًا) هي:",
+   "type": "mcq",
+   "options": [
+    "اشترى",
+    "أشترى",
+    "إشترى",
+    "آشترى"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "imlaa",
+   "term": 1,
+   "topic": null,
+   "h": "8d2c3f840304b035",
+   "x": "h0xLn6ynreV+xsYcukA1Qz1ANFQiBLIchq3VwsJO4twyZ/AwryWtePVxGR7+/blUTIf8NSROgsAhnVBqa3WQw+rMeoBCISLu1FLFgEPXlyIDY68z2OKpwnnOyG9m6dwB/OSmd7Z40SJPbWrQXgNqTFDB6MD07x0EWc8Tqw=="
+  },
+  {
+   "id": "1623",
+   "text": "القواعد النحوية: اسم المكان\n---\nاسم المكان من الفعل (استودع) في جملة: (الصدر ......... الأسرار والهموم) هو:",
+   "type": "mcq",
+   "options": [
+    "مُستودَع",
+    "مُستودِع",
+    "مُودَع"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nahw",
+   "term": 1,
+   "topic": null,
+   "h": "c96c9ab66fb64fdb",
+   "x": "A/4u2Im063s0KckO5XD+bd3ibo1NiF9Fdo28PHTIcUsMdUQvpQoC2f9Oj6ln0FIOPdshSgwByuZieRXFGc5QkIqFGnRIDwb2eruoOcAYyUZ3cLzx/hCN87Su9tCPzPNavNyMSIezXE27C9V8yT/MiFt5J3XPvpGnk74FcwvWW9oY9OOEruBErrEpkXacwBlFCOnWGhekpQ=="
+  },
+  {
+   "id": "1624",
+   "text": "التقييم: صيغ المبالغة واسم المكان\n---\nفي جملة (إن الله غفورٌ ذنوبَ التائبين) جاءت (غفور) صيغةَ مبالغة على وزن:",
+   "type": "mcq",
+   "options": [
+    "فعول",
+    "فعيل",
+    "فَعِل",
+    "مِفعال"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nahw",
+   "term": 1,
+   "topic": null,
+   "h": "36aae0f2fd5d60ea",
+   "x": "knO7d5OJ6aBWTPf71Bkj7rSBYFh1TWcfsldbIaRbBrmnJsZo/27nKMCIWkKLmzVGbUtyN1qe5sqkN1n1xuuc1ZSJkooiiDvNTwuBoiSZWgkl9Bo1gqBj3dWl4V8OgWtkyJJXj/RWtTabQa/MC0Wg"
+  },
+  {
+   "id": "1625",
+   "text": "التقييم: صيغ المبالغة واسم المكان\n---\nفي جملة (ممشى السائحين بجوار الشاطئ) جاءت (ممشى) اسمَ مكان على وزن:",
+   "type": "mcq",
+   "options": [
+    "مَفعِل",
+    "مَفعَل",
+    "مُفعَل",
+    "فاعِل"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nahw",
+   "term": 1,
+   "topic": null,
+   "h": "cf4451136c44fe0a",
+   "x": "U/Z+SaboXBOj/2S9R/vu3572OAUuSNZ6hKnhaf/zC7qyyhqICtLfrpte01jSnR5ijhrAEYYz3dOuM7JlpmBTL/R9KMihjf7mSoCQ8vOPJ+6BiTSJEYQmj5Myi2Jb1K4VtelRQWpgIMPGHgf2LLR2oQpz2GDMhZFp60B1k98iF0qfMX4="
+  },
+  {
+   "id": "1626",
+   "text": "التقييم: صيغ المبالغة واسم المكان\n---\nفي جملة (العاقل حَذِرٌ من الوقوع في الخطأ) جاءت (حَذِر) صيغةَ مبالغة على وزن:",
+   "type": "mcq",
+   "options": [
+    "فَعِل",
+    "فاعِل",
+    "فَعول",
+    "مِفعال"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nahw",
+   "term": 1,
+   "topic": null,
+   "h": "b967b38a24dfc3ad",
+   "x": "74aE+k8HhjVDi86JPW3zsXI43n/o28+qd7Gdo9MxBs3PEaqrO2XyDjEfZSkz9qDMNaYmLemZxyJRsKl9FILAfVof+msOxjjmP1Qm59uUnW6xPftAHUV+NsfmNE/c6ot9Os77QW4OOA=="
+  },
+  {
+   "id": "1627",
+   "text": "التقييم: صيغ المبالغة واسم المكان\n---\nفي جملة (المدرسة ملجأ الطلاب لطلب العلم والتربية) جاءت (ملجأ) اسمَ مكان على وزن:",
+   "type": "mcq",
+   "options": [
+    "مَفعَل",
+    "مَفعِل",
+    "مُفعَل",
+    "فَعيل"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nahw",
+   "term": 1,
+   "topic": null,
+   "h": "db54ab21f4ec780a",
+   "x": "T4Wq+6MteOJHYn6V0XE8Swd1BHekyqaBO0Tn1lW+p5nkDAsiIRQyMeBy4lS4Cr6uDJ0H6Xh+prXfkhCQltCo842d8v6O1NWeYT3XzPOqanmdnymsfRre8p4gbpg5yyRqZ44nZ1bV+4PI8T+QAYlFMr8GJ5F4hFRFUfqAyQJCS8o36tIS6lJPoThfO3DFlE6885JIW7aSqk8K"
+  },
+  {
+   "id": "1628",
+   "text": "التقييم: صيغ المبالغة واسم المكان\n---\nفي جملة (الشخص العاقل تَرّاك لصحبة الأشرار) نوع المشتق في (تَرّاك) ووزنه:",
+   "type": "mcq",
+   "options": [
+    "صيغة مبالغة على وزن فَعّال",
+    "اسم فاعل على وزن فاعل",
+    "اسم مفعول على وزن مَفعول",
+    "اسم مكان على وزن مَفعَل"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nahw",
+   "term": 1,
+   "topic": null,
+   "h": "0a108e3da12f4fc9",
+   "x": "ARuzq16ttC0fninGDK2m0qNDcrLAsdqgmIL6V5Nqan6z+SZ1EPVZokHc4qi93ZcILuZiI8Q9A+AxlhV2ktDwh3p15jZLxfC8opSLc7Q2UaMSfS7K1xWutDg1y3GiqVu89z6p+Rf7tHdEes2VORZmChwiTX9so/JI7xw1KHybQA=="
+  },
+  {
+   "id": "1629",
+   "text": "التقييم: صيغ المبالغة واسم المكان\n---\nأكمل: (المسلم ......... على الشدائد والمحن) بصيغة مبالغة من الفعل (صَبَر):",
+   "type": "mcq",
+   "options": [
+    "صَبور",
+    "صابر",
+    "مصبور",
+    "مَصبَر"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nahw",
+   "term": 1,
+   "topic": null,
+   "h": "5210e1ddd9e9f351",
+   "x": "UYh6WPlj3b95tSO7caG0yHvHeXAOeLE+d1+nXonUhSYPaypaEQ881twMxbLeG73m4tJ53gZomHmf6paUM+s9LeKOOs1NYTAXwn2LkOiogyC1zHReA6R94qhPRzqliQ5lCyMsHw=="
+  },
+  {
+   "id": "1630",
+   "text": "التقييم: صيغ المبالغة واسم المكان\n---\nأكمل: (مكة المكرمة ......... الوحي والرسالة المحمدية) باسم المكان من الفعل (نزل):",
+   "type": "mcq",
+   "options": [
+    "مَنزِل",
+    "نازل",
+    "مَنزول",
+    "مُنزِّل"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nahw",
+   "term": 1,
+   "topic": null,
+   "h": "34d8fedaffe3cb9c",
+   "x": "i15gXTm38U9nWgdn4uJ3d1GtACLFXk1lkBhJ+4SmVH5dcVtqZIfhKyOKukYFLifsTw14WlkZzyFJODsg7/p1E3l13k2BSuHCD1zEOyYHwPoiaXe/kg0p7LUbkBG5kI4SfYc="
+  },
+  {
+   "id": "1631",
+   "text": "النص الشعري: تاج الفضائل\n---\nالكلمة التي وردت في الأبيات وتؤدي معنى (غاياته وأهدافه):",
+   "type": "mcq",
+   "options": [
+    "آماله",
+    "قسمه",
+    "تجاربه",
+    "أخلاقه"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nusus",
+   "term": 1,
+   "topic": null,
+   "h": "29a74db739139773",
+   "x": "gXBV6zuxQk1Tu4BbRclraNvathVPBnDdUZpt/P6kNox8D35p0aGDmFJrNf4pBGxcpyz510sYHtsZrK/6iFi6FFiBqU/S73TfvREX4/FzaefVDEyI0SYz3n6437WB/DkAVgFt5MFgMIR2qqNR8Z73gTo1t8/eu16BjK6giNdtajJrcgev"
+  },
+  {
+   "id": "1632",
+   "text": "النص الشعري: تاج الفضائل\n---\nعلاقة جملة (فقد كَمَلَت أخلاقُه) بما قبلها في البيت:",
+   "type": "mcq",
+   "options": [
+    "نتيجة",
+    "تحليل",
+    "تفصيل",
+    "توكيد"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nusus",
+   "term": 1,
+   "topic": null,
+   "h": "7e41fd4a9a34c09d",
+   "x": "LuF7GgBSLysSx3rAG/51i4BpTnRmq36qwkX16QSnUH+K17Cw39F0NrkvBF66a2FexgTznnSzVSpkbgSHywHtwWRITBz3XLZDDJruhd6MHifZMuM9PvyyWsH3vj5h9EgvGCiT5RSCKhbIMRICoJuEWCS8rkMkToTiUx7sgJ8zNSdl"
+  },
+  {
+   "id": "1633",
+   "text": "النص الشعري: تاج الفضائل\n---\nالمضاد لكلمة (يَشين) في الأبيات:",
+   "type": "mcq",
+   "options": [
+    "يزين",
+    "يكرم",
+    "يغلب",
+    "يضع"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nusus",
+   "term": 1,
+   "topic": null,
+   "h": "7cbc06afb4ef0d1f",
+   "x": "XyJwl/YTwLZQfH5MqWndpSfU47gjRFJehNvyl2BTaQ3ylSjKKPtVcPoUda+4O5Nc4HnT3tx5NUDMUmHqonDFiCc4xe9bUumM5eUOl7nkzQ+wU73y5NUz3R4QORaSyCEhuVWA8+ScUhM720Js8sjP2BRgXDV869rw"
+  },
+  {
+   "id": "1634",
+   "text": "النص الشعري: تاج الفضائل\n---\nالكلمة التي تدل على (شجاعة وإقدام) في الأبيات:",
+   "type": "mcq",
+   "options": [
+    "نجدة",
+    "فحاسبة",
+    "أفراطه",
+    "الجد"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nusus",
+   "term": 1,
+   "topic": null,
+   "h": "2edb92c6acaa5288",
+   "x": "WK75udZvbM9bWNAPM8K46Vy/hkcCBh1NK/seX6uZvNHdR2XYOD7W1lcHiyp2veag8FAhcV0R7kE4hX/TI+Uvsse27YOi08dQY0XfEQci6u9ZgQPQCQjTqJDxE4zc4LTF"
+  },
+  {
+   "id": "1635",
+   "text": "المراجعة الشاملة\n---\nالاعتماد المفرط على الإجابات الجاهزة من محركات البحث دون تمحيص يؤدي إلى:",
+   "type": "mcq",
+   "options": [
+    "الإصابة بالكسل العقلي وفقدان التفكير الناقد",
+    "تنمية مهارات الذكاء الاصطناعي",
+    "سرعة بناء الوعي المجتمعي",
+    "جمع أكبر قدر من المعلومات المتنوعة غير الموثوقة"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "qiraa",
+   "term": 1,
+   "topic": null,
+   "h": "5c50cafa41acf02d",
+   "x": "6K5KiMT8yzEnRITa0pDgm4FRbFtqcJwwxE/kamd5rLtgdZGZhVWFgVDM7IdAmU6XPD7KryGmjGHVZjAgR2+v92g5/Am49XuSjdapo8/8MvPmbgr4seo4r+SqympI396N0RFHOW0Z32n3zGrRdqHQerzPcln9DRqqZ9g="
+  },
+  {
+   "id": "1636",
+   "text": "المراجعة الشاملة\n---\nمعنى كلمة (منحها) في النص:",
+   "type": "mcq",
+   "options": [
+    "هيأها",
+    "أعلنها",
+    "أعطاها",
+    "زادها"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nusus",
+   "term": 1,
+   "topic": null,
+   "h": "8b26da2313f5d5bf",
+   "x": "lxtIgHi0oLa0s9MVay3AlqGXkWvYgt4DtViVU/SFG35lBksGfIeR7G3PnScMaka+Dw1j76kjUhsnboj28N9QpPg526gL"
+  },
+  {
+   "id": "1637",
+   "text": "المراجعة الشاملة\n---\nالمراد بـ(ملك زمام حياته):",
+   "type": "mcq",
+   "options": [
+    "سيطر عليها وتحكم فيها",
+    "اعتزل الأخطار",
+    "سيطر على تصرفات غيره",
+    "فاز بمكانة مرموقة"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nusus",
+   "term": 1,
+   "topic": null,
+   "h": "fcc21342d642fdb5",
+   "x": "xlJfOT+bNioevQK9j0cR8H17+/CvXUY4LMAqxNGiRGBcgNuIeJ7dZdNEkhmGgY0aq7MjL6pQAOHLHaX0MROm75lwzWyy+y/ruDd3R/Jb8z1uYPChUrDszt/iy7LbxdSUvA=="
+  },
+  {
+   "id": "1638",
+   "text": "المراجعة الشاملة\n---\nالأماكن التي لم تُذكر في الفقرة كموطن لهؤلاء الأصدقاء:",
+   "type": "mcq",
+   "options": [
+    "النادي",
+    "المنزل",
+    "المكتبة",
+    "المدرسة"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "qiraa",
+   "term": 1,
+   "topic": null,
+   "h": "89e144b8032c1ab6",
+   "x": "WVaLix+TuQuFtVpyhxLnpzqk0z+rMMLCpNGH8zkuxyS32cubISojXiAYZQHPv7hQzdJPT+qMGNEDDWff40tK/Tqh03Uks2OE/SSGPF7BgTDYGpO808LZpy1EcvaR0sXbuCqz4MbJVfr4CimUbDujFFkuXd1UCEYg/4+NeEdw4FoQ2lkCaOYATQ=="
+  },
+  {
+   "id": "1639",
+   "text": "المراجعة الشاملة\n---\nجمع كلمة (سبيل):",
+   "type": "mcq",
+   "options": [
+    "سُبُل",
+    "سابل",
+    "سبائل",
+    "أسابل"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "qiraa",
+   "term": 1,
+   "topic": null,
+   "h": "60b2fb65df34c990",
+   "x": "2kQ/9CAEYCF5w8v4OkaR7z44MX/ISLKd2z9leY5H02o6ZWo4Mo0acDr1WQ0bTrP1o4MzCYE0PF/km/Y9L0oE07gRJ13euulf/DnTrEqOcwehZdIG2g=="
+  },
+  {
+   "id": "1640",
+   "text": "المراجعة الشاملة\n---\nنوع المشتق في كلمة (عليم) في جملة (هذا الرجل عليم بأسرار وخبايا مهنته):",
+   "type": "mcq",
+   "options": [
+    "صيغة مبالغة على وزن فعيل",
+    "اسم فاعل على وزن فعيل",
+    "اسم مفعول",
+    "اسم مكان"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nahw",
+   "term": 1,
+   "topic": null,
+   "h": "964b303ba7beee2c",
+   "x": "ZgNY8rWDXjMNTmqvog8vgx7mldLt+gt6refJsXqSNyC2G+ua9gigbc/IpbAQA5K3HRsXR/Qo2XlXp6N92+ZpiUVi/kFPDYhDd8LyXW4lBpVsyQ0u"
+  },
+  {
+   "id": "1641",
+   "text": "المراجعة الشاملة\n---\nنوع المشتق في كلمة (مُلتقى) في جملة (النادي مُلتقى الشباب لممارسة الرياضة):",
+   "type": "mcq",
+   "options": [
+    "اسم مكان على وزن مُفتَعَل",
+    "اسم مفعول على وزن مُفتَعَل",
+    "صيغة مبالغة",
+    "اسم فاعل"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nahw",
+   "term": 1,
+   "topic": null,
+   "h": "2a8a86ace8469a3d",
+   "x": "RMQjI7bpL6AkJ/2KD2E5J6wtTuqbc2R2/jBV8ElM+vLrAf8Fm1UytpgVUE9IAfHx2SPdONRD0pWzjiqjz31SVi7pXaKcgVL0o9fHdM38eQi8IkHW43dKswhsnXuinnKaQewF06xrtK/a5tNVkI9vyMt5P1C/RJqYP86CfLQV5Wx0/7cT+gQ1dV6toWAq"
+  },
+  {
+   "id": "1642",
+   "text": "المراجعة الشاملة\n---\nنوع المشتق في كلمة (مَسكَن) في جملة (يعيش الفلاح في مَسكَن هادئ وجميل):",
+   "type": "mcq",
+   "options": [
+    "اسم مكان على وزن مَفعَل",
+    "اسم مكان على وزن مَفعِل",
+    "اسم مفعول",
+    "صيغة مبالغة"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nahw",
+   "term": 1,
+   "topic": null,
+   "h": "158ea8f5b3500b3f",
+   "x": "czPFF4NOgyTlyQDJW7Wd///Egw2BdMoJrnXVTA2wNbbwZNJ+hvbgc4AA+gybyAfn6HZaF2NXU0SxMOvLfGl/7HL3rF3dRYWfcRqpauMBuL0UdUmbukfTJag9xXGiYNP64Uw="
+  },
+  {
+   "id": "1643",
+   "text": "المراجعة الشاملة\n---\nالتصويب الصحيح لكلمة (فَجَلَسَ) في جملة (النادي فَجَلَسَ الأصدقاء كل مساء):",
+   "type": "mcq",
+   "options": [
+    "مَجلِس",
+    "مَجلَس",
+    "جالِس",
+    "مُجلَس"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nahw",
+   "term": 1,
+   "topic": null,
+   "h": "9a25e736958da49f",
+   "x": "k2UYwuCxDDskiTfawQA6dtdMhdI1XgeKQGz+0kc1fRQmnhT4soUflODN0pSNxha5parwf2kZ1QdN6ic8Z1ILLtsDJDMBB7mXUo47b7Wnk0yRSurIBLBgsb3Y7Fu/QVh2b01qA8RP2TmYx7t5mD3ZxMH0Kg=="
+  },
+  {
+   "id": "1644",
+   "text": "المراجعة الشاملة\n---\nالتصويب الصحيح لكلمة (المَبْوَعة) في جملة (البضاعة المَبْوَعة لا تَرُدّ):",
+   "type": "mcq",
+   "options": [
+    "المبيعة",
+    "المَباعة",
+    "البائعة",
+    "المُباعة"
+   ],
+   "stage": "prep",
+   "grade": "3",
+   "branch": "nahw",
+   "term": 1,
+   "topic": null,
+   "h": "641871310de8d63c",
+   "x": "SF8sP+zVSCLLUUs4/WGzvBYfwoYeWbPDu/1lHDY+v0DjcljSX7aDyHeHM0ckOcrg0z/Cf8gktQZJKz95SfgUdOJdwBS4x4Ny5oJfIF2YrzThD77YTJE0cA=="
   }
  ]
 }
