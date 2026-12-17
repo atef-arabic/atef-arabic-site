@@ -1,7 +1,7 @@
 /* منصة العاطف — الموقع يقرأ البيانات من data/site.json ويرسم الصفحات */
 (function () {
   var BRANCH = {nahw:'نحو',nusus:'نصوص',imlaa:'إملاء',qiraa:'قراءة',tabeer:'تعبير',balagha:'بلاغة',listening:'استماع',speaking:'تحدث'};
-  var GRADE = {'primary-1':'الأول الابتدائي','primary-2':'الثاني الابتدائي','primary-3':'الثالث الابتدائي','primary-4':'الرابع الابتدائي','primary-5':'الخامس الابتدائي','primary-6':'السادس الابتدائي','prep-1':'الأول الإعدادي','prep-2':'الثاني الإعدادي','prep-3':'الثالث الإعدادي'};
+  var GRADE = {'primary-1':'الأول الابتدائي','primary-2':'الثاني الابتدائي','primary-3':'الثالث الابتدائي','primary-4':'الرابع الابتدائي','primary-5':'الخامس الابتدائي','primary-6':'السادس الابتدائي','prep-1':'الأول الإعدادي','prep-2':'الثاني الإعدادي','prep-3':'الثالث الإعدادي','sec-1':'الأول الثانوي'};
   var D = null;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
@@ -349,6 +349,9 @@
   }
 
   /* ---------------- exams ---------------- */
+  var EXAM_GRADES = ['primary-5', 'primary-6', 'prep-1', 'prep-2', 'prep-3', 'sec-1'];
+  function examGradeOf(e) { return e.grade || 'prep-3'; }
+  function isModelExam(e) { return /استرشادي|إسترشادي/.test(e.title || ''); }
   function examsPage() {
     function card(e, tagText) {
       return '<div class="exam-item"><div class="meta"><span class="tag tag-red">' + esc(tagText || 'امتحان') + '</span><span>' + num((e.questions || []).length) + ' سؤال</span>' +
@@ -360,12 +363,41 @@
         '</div></div>';
     }
     var all = D.exams || [];
-    var isModel = function (e) { return /استرشادي|إسترشادي/.test(e.title || ''); };
-    var ORD = {'الأول': 1, 'الاول': 1, 'الثاني': 2, 'الثالث': 3, 'الرابع': 4, 'الخامس': 5, 'السادس': 6, 'السابع': 7, 'الثامن': 8};
-    var ordOf = function (t) { for (var k in ORD) { if ((t || '').indexOf(k) >= 0) return ORD[k]; } return 99; };
-    var models = all.filter(isModel).sort(function (a, b) { return ordOf(a.title) - ordOf(b.title); });
-    var booklet = all.filter(function (e) { return e.section === 'booklet'; });
-    var others = all.filter(function (e) { return !isModel(e) && e.section !== 'booklet'; });
+    var qs = new URLSearchParams(location.search);
+    var g = qs.get('grade') || '';
+    var h = String(location.hash || '').replace('#', '');
+    if (!g && (h === 'models' || h === 'exams' || h === 'booklet')) g = 'prep-3';
+    if (EXAM_GRADES.indexOf(g) < 0) g = '';
+
+    /* صفحة الصفوف: مجلد لكل صف */
+    if (!g) {
+      var tiles = EXAM_GRADES.map(function (k) {
+        var mine = all.filter(function (e) { return examGradeOf(e) === k; });
+        var models = mine.filter(isModelExam).length;
+        var book = mine.filter(function (e) { return e.section === 'booklet'; }).length;
+        var other = mine.length - models - book;
+        var bits = [];
+        if (models) bits.push(num(models) + ' نماذج استرشادية');
+        if (book) bits.push(num(book) + ' امتحانات كتاب التقييمات');
+        if (other) bits.push(num(other) + ' امتحان');
+        var desc = bits.length ? bits.join(' · ') : 'المجلد جاهز، والامتحانات بتتضاف أول ما توصل';
+        return '<a class="stage" href="exams.html?grade=' + k + '"><i></i><b>' + esc(GRADE[k] || k) + '</b>' +
+          '<span>' + esc(desc) + '</span><span style="margin-top:10px;color:var(--ink);font-weight:600">' +
+          (mine.length ? num(mine.length) + ' امتحان' : 'قريبًا') + '</span></a>';
+      }).join('');
+      app.innerHTML = head('الامتحانات', 'كل صف في مجلد لوحده. جوّه كل صف الامتحانات الكاملة والنماذج، بتصحيح فوري للأسئلة الموضوعية ونموذج إجابة بعد التسليم.', 'الامتحانات') +
+        '<section class="sec"><div class="wrap"><div class="stages">' + tiles + '</div>' +
+        '<div class="strip" style="margin-top:24px">الأسئلة الموضوعية بتتصحح فورًا، وبعد التسليم يظهر نموذج إجابة التعبير والخط، ومعاك نسخة PDF للطباعة.</div>' +
+        '</div></section>';
+      return;
+    }
+
+    /* صفحة الصف */
+    var mine = all.filter(function (e) { return examGradeOf(e) === g; });
+    var models = mine.filter(isModelExam).sort(function (a, b) { return ordOf(a.title) - ordOf(b.title); });
+    var booklet = mine.filter(function (e) { return e.section === 'booklet'; });
+    var others = mine.filter(function (e) { return !isModelExam(e) && e.section !== 'booklet'; });
+    function ordOf(t) { var ORD = {'الأول': 1, 'الاول': 1, 'الثاني': 2, 'الثالث': 3, 'الرابع': 4, 'الخامس': 5, 'السادس': 6, 'السابع': 7, 'الثامن': 8}; var s = String(t || '').split('للصف')[0]; for (var k in ORD) { if (s.indexOf(k) >= 0) return ORD[k]; } return 99; }
     function unitBlock(u, title) {
       var ex = booklet.filter(function (e) { return String(e.unit) === String(u); });
       var inner = ex.length ? ex.map(function (e) { return card(e); }).join('') :
@@ -375,11 +407,21 @@
         '<span style="display:inline-block;width:6px;height:22px;border-radius:3px;background:#b3123a"></span>' +
         '<b style="font-size:18px">' + esc(title) + '</b></div><div class="grid g2">' + inner + '</div></div>';
     }
-    var html = head('الامتحانات', 'النماذج الاسترشادية في قسم لوحدها، واسئلة كتاب التقييمات مرتبة على الوحدات. الأسئلة الموضوعية بتتصحح فورًا، وبعد التسليم يظهر نموذج إجابة التعبير والخط.', 'الامتحانات');
+    var html = head((GRADE[g] || g) + ' — الامتحانات', 'كل امتحانات الصف في مكان واحد: النماذج الاسترشادية، واسئلة كتاب التقييمات مرتبة على الوحدات.', 'الامتحانات') +
+      '<section class="sec tight"><div class="wrap">' +
+      crumb([{t: 'الرئيسية', href: 'index.html'}, {t: 'الامتحانات', href: 'exams.html'}, {t: GRADE[g] || g}]) + '</div></section>';
+
+    if (!mine.length) {
+      html += '<section class="sec"><div class="wrap"><div class="empty"><b>امتحانات ' + esc(GRADE[g] || g) + ' بتتضاف قريبًا</b>' +
+        '<p>المجلد جاهز، وأول ما تنزل امتحانات الصف هتلاقيها هنا.</p>' +
+        '<div style="margin-top:14px"><a class="btn btn-line btn-sm" href="exams.html">كل الصفوف</a></div></div></div></section>';
+      app.innerHTML = html;
+      return;
+    }
     if (models.length) {
       html += '<section class="sec bone" id="models"><div class="wrap">' +
         '<div class="sec-head"><div><h2>النماذج الاسترشادية</h2>' +
-        '<p>' + num(models.length) + ' نماذج امتحانات استرشادية كاملة للصف الثالث الإعدادي — كل نموذج بأسئلته، بتصحيح فوري، ونموذج إجابة PDF للطباعة.</p></div></div>' +
+        '<p>' + num(models.length) + ' نماذج امتحانات استرشادية كاملة للصف ' + esc(GRADE[g] || g) + ' — كل نموذج بأسئلته، بتصحيح فوري، ونموذج إجابة PDF للطباعة.</p></div></div>' +
         '<div class="grid g2">' + models.map(function (e) { return card(e, 'نموذج استرشادي'); }).join('') + '</div></div></section>';
     }
     if (others.length) {
@@ -387,14 +429,17 @@
         '<div class="sec-head"><div><h2>امتحانات أخرى</h2></div></div>' +
         '<div class="grid g2">' + others.map(function (e) { return card(e); }).join('') + '</div></div></section>';
     }
-    html += '<section class="sec" style="padding-top:8px"><div class="wrap">' +
-      '<div style="margin:6px 0 6px"><span class="tag tag-red">قسم جديد</span>' +
-      '<h2 style="font-size:26px;margin:10px 0 4px">اسئلة كتاب التقييمات</h2>' +
-      '<p class="mute" style="margin:0">امتحانات مرتبة على وحدات كتاب التقييمات للصف الثالث الإعدادي، وكل امتحان بنموذج إجابة.</p></div>' +
-      unitBlock('1', 'الوحدة الأولى') + unitBlock('2', 'الوحدة الثانية') + unitBlock('3', 'الوحدة الثالثة') +
-      '</div></section>' +
-      '<section class="sec tight"><div class="wrap"><div class="strip">كل امتحان معاه نسخة PDF للطباعة، وبعد ما تسلّم بتشوف إجاباتك وسبب كل إجابة صح.</div></div></section>';
+    if (booklet.length) {
+      html += '<section class="sec" id="booklet" style="padding-top:8px"><div class="wrap">' +
+        '<div style="margin:6px 0 6px"><span class="tag tag-red">كتاب التقييمات</span>' +
+        '<h2 style="font-size:26px;margin:10px 0 4px">اسئلة كتاب التقييمات</h2>' +
+        '<p class="mute" style="margin:0">امتحانات مرتبة على وحدات كتاب التقييمات، وكل امتحان بنموذج إجابة.</p></div>' +
+        unitBlock('1', 'الوحدة الأولى') + unitBlock('2', 'الوحدة الثانية') + unitBlock('3', 'الوحدة الثالثة') +
+        '</div></section>';
+    }
+    html += '<section class="sec tight"><div class="wrap"><div class="strip">كل امتحان معاه نسخة PDF للطباعة، وبعد ما تسلّم بتشوف إجاباتك وسبب كل إجابة صح.</div></div></section>';
     app.innerHTML = html;
+    if (h) { var el = document.getElementById(h); if (el) window.scrollTo({top: el.offsetTop - 90}); }
   }
 
   function examPage() {
@@ -404,7 +449,7 @@
     var auto = qs.filter(function (q) { return q.type === 'mcq' || q.type === 'tf'; }).length;
     app.innerHTML = head(e.title, e.description || '', 'امتحان') +
       '<section class="sec tight"><div class="wrap">' +
-      crumb([{t: 'الرئيسية', href: 'index.html'}, {t: 'الامتحانات', href: 'exams.html'}, {t: e.title}]) +
+      crumb([{t: 'الرئيسية', href: 'index.html'}, {t: 'الامتحانات', href: 'exams.html'}, {t: GRADE[examGradeOf(e)] || '', href: 'exams.html?grade=' + examGradeOf(e)}, {t: e.title}]) +
       '<div class="strip" style="margin-bottom:18px"><b>' + num(qs.length) + ' سؤال</b><span>·</span>' +
       ' الأسئلة الموضوعية بتتصحح تلقائيًا، والتعبير والخط بيتقارنوا بنموذج الإجابة بعد التسليم.' +
       (e.pdf ? '<a class="btn btn-line btn-sm" style="margin-inline-start:auto" href="' + esc(e.pdf) + '" target="_blank" rel="noopener">نسخة PDF للطباعة</a>' : '') + '</div>' +
