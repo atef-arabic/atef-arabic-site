@@ -291,6 +291,12 @@ input[type=range]::-moz-range-track{background:#e8dfd0}
 .sitefoot .lnk a{margin-inline-start:14px}
 @media (max-width:760px){.sitefoot{padding:12px 14px 14px}.sitefoot .fw{font-size:12.5px;gap:6px}}
 
+/* استوديو العاطف: صف «خط المحتوى» و«شكل الصفحة» — كل لافتة فوق القائمة بتاعتها
+   (مؤقت لحد ما المحرك يغلّف كل لافتة مع قائمتها) */
+#pane-lesson .row:has(> #bodyFontSel){flex-direction:column;align-items:stretch;gap:4px}
+#pane-lesson .row:has(> #bodyFontSel) > .lab{align-self:flex-start;margin-top:6px}
+#pane-lesson .row:has(> #bodyFontSel) > select{flex:0 0 auto;width:100%}
+
 </style>
 </head>
 <body>
