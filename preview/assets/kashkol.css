@@ -457,3 +457,24 @@ html,body{overflow-x:clip;max-width:100%}
   .stage-folder b{font-size:20px}
   .stage-head b{font-size:19px}
 }
+
+/* ---------- كفر كتاب لفولدرات الصفوف (الامتحانات) ---------- */
+.grade-book{justify-content:flex-start;padding-top:26px}
+.grade-book .book-cover{margin:0 auto 18px}
+.grade-book h3{font-size:21px;margin:0 0 6px}
+.grade-book .foot{justify-content:center;gap:10px;margin-top:12px}
+.grade-book .tag{white-space:nowrap}
+.grade-book .btn-sm{pointer-events:none}
+.grade-book.is-empty{border-style:dashed;background:#fbfcff;box-shadow:none}
+.grade-book.is-empty h3{color:#5b6b86}
+.book-cover.is-ghost{background:linear-gradient(155deg,#f2f6ff,#e7eefb);border:2px dashed rgba(29,78,216,.35);box-shadow:none}
+.book-cover.is-ghost b{color:#4a5b76;font-size:20px}
+.book-cover.is-ghost i{color:#66748c;opacity:1}
+.book-cover.is-ghost .bc-rule{background:rgba(29,78,216,.28)}
+.book-cover.is-ghost small{color:#7b879b;opacity:1;font-size:11px}
+.book-cover.is-ghost::before{opacity:.35}
+.book-cover.is-ghost::after{border-color:rgba(29,78,216,.25)}
+@media(max-width:900px){
+  .grade-book{padding-top:20px}
+  .grade-book h3{font-size:19px}
+}

@@ -158,6 +158,31 @@
     }
   }
 
+  /* كفر كتاب لفولدر الصف في الامتحانات */
+  function examGradeCard(tile) {
+    var href = tile.getAttribute('href') || 'exams.html';
+    var b = tile.querySelector('b');
+    var grade = b ? b.textContent.trim() : 'صف';
+    var spans = tile.querySelectorAll('span');
+    var desc = spans.length ? (spans[0].textContent || '').trim() : '';
+    var countTxt = spans.length ? (spans[spans.length - 1].textContent || '').trim() : '';
+    var has = countTxt && countTxt.indexOf('قريب') < 0 && countTxt.indexOf('لسه مفيش') < 0;
+    var g = gradeLook(grade);
+    var el = document.createElement(has ? 'a' : 'div');
+    if (has) el.setAttribute('href', href);
+    el.className = 'card grade-book' + (has ? '' : ' is-empty');
+    var cover = '<div class="book-cover' + (has ? '' : ' is-ghost') + '"' + (has ? ' style="background:' + g.bg + '"' : '') + '>' +
+      '<b>' + grade + '</b><i>إعداد أ. محمد عاطف</i><span class="bc-rule"></span>' +
+      '<small>' + (has ? 'امتحانات · نماذج استرشادية · إجابات' : 'لسه مفيش امتحانات') + '</small></div>';
+    var body = has
+      ? '<h3>' + grade + '</h3><p class="mute" style="font-size:13.5px;margin:0 0 4px">' + desc + '</p>' +
+        '<div class="foot"><span class="tag tag-bone">' + countTxt + '</span>' +
+        '<span class="btn btn-ink btn-sm">افتح الامتحانات</span></div>'
+      : '<h3>' + grade + '</h3><p class="mute" style="font-size:13.5px;margin:0">' + desc + '</p>';
+    el.innerHTML = cover + body;
+    return el;
+  }
+
   function buildStages() {
     var app = document.getElementById('app');
     if (!app || app.getAttribute('data-stages') === '1') return;
@@ -214,8 +239,10 @@
 
       if (bucket.length) {
         var wrap = document.createElement('div');
-        wrap.className = (page === 'courses') ? 'grid g3' : 'stages';
-        for (var j = 0; j < bucket.length; j++) wrap.appendChild(bucket[j]);
+        wrap.className = 'grid g3';
+        for (var j = 0; j < bucket.length; j++) {
+          wrap.appendChild(page === 'courses' ? bucket[j] : examGradeCard(bucket[j]));
+        }
         panel.appendChild(wrap);
       }
       if (!count) {
