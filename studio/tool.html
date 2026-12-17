@@ -63,7 +63,7 @@ main{display:flex;gap:14px;padding:14px;align-items:flex-start;flex:1 1 auto;min
 }
 #cv{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:9px;background:#fff;touch-action:none}
 .board-hint{
-  position:absolute;inset-inline-end:16px;top:16px;background:rgba(22,32,46,.72);color:#fff;
+  position:absolute;left:14px;bottom:14px;top:auto;inset-inline-end:auto;background:rgba(22,32,46,.72);color:#fff;
   font-size:12px;padding:6px 10px;border-radius:8px;opacity:0;transition:.25s;pointer-events:none;
 }
 .board-hint.show{opacity:1}
@@ -319,6 +319,8 @@ input[type=range]::-moz-range-track{background:#e8dfd0}
     <div class="tgroup grow">
       <label class="lab" style="font-size:12.5px;color:var(--muted);font-weight:800">الخط</label>
       <button class="btn" id="stickerBtn" type="button" title="مكتبة الستيكرز">🧩 ستيكرز</button>
+      <button class="btn" id="imgBtn" type="button" title="حط صورة مقطوعة على السبورة">🖼️ صورة</button>
+      <input type="file" id="imgFile" accept="image/png,image/webp,image/*" hidden>
       <button class="btn" id="shapeBtn" type="button" title="الأشكال">✏️ أشكال</button>
       <button class="btn fontbtn" id="fontBtn" type="button" title="مكتبة الخطوط">
         <span class="fb-lab">الخط</span><span id="fontBtnName" class="fb-name">Cairo</span>
@@ -404,6 +406,10 @@ input[type=range]::-moz-range-track{background:#e8dfd0}
             </div>
             <div class="field-mini">
               <span class="lab">شكل الصفحة</span>
+              <select class="inp" id="themeSel" style="width:100%;margin-bottom:6px">
+                <option value="classic">كراسة (الافتراضي)</option>
+                <option value="basthalk">بسطهالك — أبيض نضيف</option>
+              </select>
               <select class="inp" id="boardSel" style="width:100%">
                 <option value="ruled">ورق مسطر</option>
                 <option value="paper">ورق كراسة</option>
@@ -413,6 +419,27 @@ input[type=range]::-moz-range-track{background:#e8dfd0}
                 <option value="chalk">سبورة خضرا</option>
               </select>
             </div>
+          </div>
+          <div class="card" style="margin:6px 0 12px">
+            <h4>البراندنج</h4>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+              <button class="btn small" id="pipBtn" type="button">📷 دايرة المدرّس</button>
+              <button class="btn small ghost" id="pipClear" type="button">شيل الدايرة</button>
+              <select class="inp" id="pipCorner" style="width:100%">
+                <option value="br">الدايرة تحت يمين</option>
+                <option value="bl">تحت شمال</option>
+                <option value="tr">فوق يمين</option>
+                <option value="tl">فوق شمال</option>
+              </select>
+              <input class="inp" id="pipSize" type="range" min="110" max="340" step="10" value="190" style="width:100%">
+            </div>
+            <div style="display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:10px">
+              <input class="inp" id="bannerText" type="text" value="إعداد أ. محمد عاطف" style="width:100%">
+              <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--muted)">
+                <input type="checkbox" id="bannerOn" checked> شريط الاسم
+              </label>
+            </div>
+            <input type="file" id="pipFile" accept="image/*" hidden>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:10px 0 14px">
             <div style="display:flex;flex-direction:column;gap:8px">
@@ -575,6 +602,11 @@ input[type=range]::-moz-range-track{background:#e8dfd0}
 const W = 1920, H = 1080;
 const CLEAR_DUR = 0.75;          // مدة أنيميشن المسح بين المشاهد
 const COLORS = { black:'#1b1b1b', blue:'#1258a8', red:'#c02626', green:'#1e7a3c', yellow:'#ffe066', orange:'#f0a020' };
+/* ألوان قالب «بسطهالك» — من سبيك محمد بالحرف */
+const BAS = { black:'#000000', red:'#D32F2F', navy:'#1A237E', purple:'#6A1B9A', green:'#43A047',
+              yellow:'#FFF200', white:'#FFFFFF', darkred:'#B71C1C', blue:'#1565C0', grey:'#9E9E9E',
+              magenta:'#D81B60', teal:'#00897B', pink:'#F48FB1' };
+function basTheme(){ return state.theme === 'basthalk'; }
 const FONT_LIST = [{"f": "Amiri", "g": "arabic", "tash": true, "dig": true}, {"f": "Scheherazade New", "g": "arabic", "tash": true, "dig": true}, {"f": "Noto Naskh Arabic", "g": "arabic", "tash": true, "dig": true}, {"f": "Noto Kufi Arabic", "g": "arabic", "tash": true, "dig": true}, {"f": "Noto Sans Arabic", "g": "arabic", "tash": true, "dig": true}, {"f": "Reem Kufi", "g": "arabic", "tash": true, "dig": true}, {"f": "Aref Ruqaa", "g": "arabic", "tash": true, "dig": true}, {"f": "Cairo", "g": "arabic", "tash": true, "dig": true}, {"f": "Tajawal", "g": "arabic", "tash": true, "dig": true}, {"f": "Almarai", "g": "arabic", "tash": true, "dig": true}, {"f": "IBM Plex Sans Arabic", "g": "arabic", "tash": true, "dig": true}, {"f": "Alexandria", "g": "arabic", "tash": true, "dig": true}, {"f": "Changa", "g": "arabic", "tash": true, "dig": true}, {"f": "El Messiri", "g": "arabic", "tash": true, "dig": true}, {"f": "Lemonada", "g": "arabic", "tash": true, "dig": true}, {"f": "Mada", "g": "arabic", "tash": true, "dig": true}, {"f": "Markazi Text", "g": "arabic", "tash": true, "dig": true}, {"f": "Mirza", "g": "arabic", "tash": true, "dig": true}, {"f": "Rakkas", "g": "arabic", "tash": true, "dig": true}, {"f": "Lalezar", "g": "arabic", "tash": true, "dig": true}, {"f": "Katibeh", "g": "arabic", "tash": true, "dig": true}, {"f": "Harmattan", "g": "arabic", "tash": true, "dig": true}, {"f": "Baloo Bhaijaan 2", "g": "arabic", "tash": true, "dig": true}, {"f": "Inter", "g": "latin", "tash": true, "dig": true}, {"f": "Roboto", "g": "latin", "tash": true, "dig": true}, {"f": "Open Sans", "g": "latin", "tash": true, "dig": true}, {"f": "Lato", "g": "latin", "tash": true, "dig": true}, {"f": "Montserrat", "g": "latin", "tash": true, "dig": true}, {"f": "Poppins", "g": "latin", "tash": true, "dig": true}, {"f": "Raleway", "g": "latin", "tash": true, "dig": true}, {"f": "Playfair Display", "g": "latin", "tash": true, "dig": true}, {"f": "Merriweather", "g": "latin", "tash": true, "dig": true}, {"f": "Oswald", "g": "latin", "tash": true, "dig": true}, {"f": "Bebas Neue", "g": "latin", "tash": true, "dig": true}, {"f": "Roboto Mono", "g": "latin", "tash": true, "dig": true}];
 const FONTS = FONT_LIST.map(function(x){ return x.f; });
 const MAX_AUTO = 4;              // أقصى عدد عناصر في السبورة
@@ -627,6 +659,9 @@ const state = {
   speed: 1,
   font: 'Noto Naskh Arabic',
   boardStyle: 'ruled',
+  theme: 'classic',
+  pip: { src:'', size:190, corner:'br', ring:'#1A237E', on:true },
+  banner: { text:'إعداد أ. محمد عاطف', start:0.6, dur:3.0, on:true, color:'#1A237E' },
   hand: { img: null, src: HAND_DEFAULT, scale: 1, dx: 0, dy: 0, alpha: 0 },
   audioMode: 'none',
   sceneBuffers: [],
@@ -644,6 +679,14 @@ const sctx = scratch.getContext('2d');
 /* ---------- أدوات عامة ---------- */
 const CHALK_COLORS = { black:'#f4f7f5', blue:'#bfe3ff', red:'#ffb3ab', green:'#b6f0c4' };
 function colorOf(c){
+  if(basTheme()){
+    const k0 = String(c == null ? 'black' : c).trim().toLowerCase();
+    const ar0 = { 'أسود':'black','اسود':'black','ازرق':'blue','أزرق':'blue','احمر':'red','أحمر':'red',
+                  'اخضر':'green','أخضر':'green','بنفسجي':'purple','كحلي':'navy','اصفر':'yellow','أصفر':'yellow' };
+    const key0 = ar0[k0] || k0;
+    if(BAS[key0]) return BAS[key0];
+    return String(c);
+  }
   const chalky = (state.boardStyle === 'chalk' || state.boardStyle === 'green');
   const key = String(c == null ? 'black' : c).trim().toLowerCase();
   if(chalky && CHALK_COLORS[key]) return CHALK_COLORS[key];
@@ -699,6 +742,8 @@ function measure(el){
 }
 
 function elementHeight(el){
+  if(el.type === 'oval' || el.type === 'rulebox' || el.type === 'badge' || el.type === 'parrow' || el.type === 'branch' || el.type === 'xcircle')
+    return (el.h || 150) + 24;
   const t = el.type || 'text';
   if(t==='text'){
     const m = measure(el);
@@ -752,7 +797,20 @@ function textCache(el){
   const size = m.size;
   const pad = Math.ceil(size * 1.35);
   const blockW = Math.max(m.w, 10);
-  const cw = Math.ceil(blockW + pad*2);
+  // الكلمات المفتاحية بتاخد مساحة زيادة عشان الإطار ما يلمسش الكلمة اللي جنبها
+  let hlExtra = 0;
+  if(el.hl && el.hl.length){
+    const stripW = function(t){ return t.replace(/[\u064B-\u0652\u0670]/g, ''); };
+    const hlPlainW = el.hl.map(stripW);
+    m.lines.forEach(function(ln){
+      String(ln).split(/\s+/).filter(function(w){ return w.length; }).forEach(function(w){
+        const wp = stripW(w);
+        if(hlPlainW.some(function(h){ return wp.indexOf(h) > -1; })) hlExtra += 1;
+      });
+    });
+  }
+  const hlPad = hlExtra ? Math.ceil(size * 0.62) : 0;
+  const cw = Math.ceil(blockW + pad*2 + hlExtra*hlPad);
   const ch = Math.ceil(m.lines.length*m.lineH + pad*2);
   const c = document.createElement('canvas');
   c.width = Math.max(1, cw); c.height = Math.max(1, ch);
@@ -794,14 +852,35 @@ function textCache(el){
         const hit = el.hl.some(function(h){ return plain.indexOf(h.replace(/[\u064B-\u0652\u0670]/g, '')) > -1; });
         if(hit){
           g.save();
-          g.globalAlpha = 0.62;
-          g.fillStyle = '#ffe066';
-          const bh = size * 0.60;
-          g.fillRect(-ww/2 - 6, -bh/2 - 2, ww + 12, bh);
+          const bh = size * 0.62;
+          const bx1 = -ww/2 - 8, bw = ww + 16, by1 = -bh/2 - 2;
+          g.globalAlpha = basTheme() ? 0.96 : 0.62;
+          g.fillStyle = basTheme() ? '#FFF200' : '#ffe066';
+          // طرف مايل شبه قلم التحديد مش خط مستقيم
+          g.beginPath();
+          g.moveTo(bx1 + 3, by1 + 1);
+          g.lineTo(bx1 + bw - 4, by1 - 1);
+          g.lineTo(bx1 + bw, by1 + bh - 1);
+          g.lineTo(bx1 - 2, by1 + bh + 2);
+          g.closePath();
+          g.fill();
+          if(basTheme()){
+            g.globalAlpha = 1;
+            g.strokeStyle = '#D32F2F';
+            g.lineWidth = Math.max(2, size*0.04);
+            const r2 = 12, fx1 = bx1 - 30, fy1 = by1 - 16, fw = bw + 60, fh = bh + 32;
+            // إطار مرسوم باليد (مش مستطيل مطبوع) عشان ما يبانش زي قوسين
+            drawStrokes(g, [roundRectPts(fx1, fy1, fx1 + fw, fy1 + fh, r2)], 1, '#D32F2F', 2);
+          }
           g.restore();
         }
       }
-      const col = colorOf(el.color);
+      let col = colorOf(el.color);
+      if(basTheme() && el.hl && el.hl.length){
+        const plain2 = w.replace(/[\u064B-\u0652\u0670]/g, '');
+        const hit2 = el.hl.some(function(h){ return plain2.indexOf(h.replace(/[\u064B-\u0652\u0670]/g, '')) > -1; });
+        if(hit2) col = '#B71C1C';
+      }
       if(ww > 24){
         const gr = g.createLinearGradient(-ww/2, 0, ww/2, 0);
         const base = hexToRgb(col);
@@ -819,7 +898,12 @@ function textCache(el){
       g.globalAlpha = alpha * 0.22;
       g.fillText(w, ww/2 + 0.7, 0.7);
       g.restore();
-      const gap = spaceW * (0.84 + r1 * 0.42);
+      let gap = spaceW * (0.84 + r1 * 0.42);
+      if(hlPad && el.hl && el.hl.length){
+        const plainH = w.replace(/[\u064B-\u0652\u0670]/g, '');
+        const isHl = el.hl.some(function(h){ return plainH.indexOf(h.replace(/[\u064B-\u0652\u0670]/g, '')) > -1; });
+        if(isHl) gap += hlPad;
+      }
       x -= (ww * scl + gap);
     });
     lineWidths.push(Math.max(10, cw - pad - x));
@@ -1063,17 +1147,117 @@ function drawImageEl(ctx, el, p){
   }
   const im = el.__img;
   if(!im.complete || !im.naturalWidth) return null;
-  const w = el.w || im.naturalWidth, h = el.h || (im.naturalHeight * (w/im.naturalWidth));
+  const w = el.w || im.naturalWidth;
+  const h = el.h || (im.naturalHeight * (w/im.naturalWidth));
   const x1 = el.x - w, y1 = el.y;
-  const e = 1 - Math.pow(1-p, 2);
+
+  if((el.anim || 'pop') === 'wipe'){
+    const e = 1 - Math.pow(1-p, 2);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x1, y1, w, h*e);
+    ctx.clip();
+    ctx.globalAlpha = clamp(p*1.6, 0, 1);
+    ctx.drawImage(im, x1, y1, w, h);
+    ctx.restore();
+    return { tip: { x: el.x, y: y1 + h*e } };
+  }
+
+  // pop: بيطلع من تحت وبيكبر بحركة مرنة
+  const t = clamp(p/0.55, 0, 1);
+  const c1 = 1.70158, c3 = c1 + 1;
+  const sc = 1 + c3*Math.pow(t-1,3) + c1*Math.pow(t-1,2);
+  const cx = x1 + w/2, by = y1 + h;
   ctx.save();
-  ctx.beginPath();
-  ctx.rect(x1, y1, w, h*e);
-  ctx.clip();
-  ctx.globalAlpha = clamp(p*1.6, 0, 1);
+  ctx.globalAlpha = clamp(p*2.4, 0, 1);
+  ctx.translate(cx, by);
+  ctx.scale(Math.max(0.02, sc), Math.max(0.02, sc));
+  ctx.translate(-cx, -by);
   ctx.drawImage(im, x1, y1, w, h);
   ctx.restore();
-  return { tip: { x: el.x, y: y1 + h*e } };
+  return { tip: { x: cx, y: by - h*0.55 } };
+}
+
+/* ---------- الصور: رفع + تحجيم + تجهيز للتصدير ---------- */
+function shrinkImage(dataUrl, maxSide){
+  return new Promise(function(res){
+    const im = new Image();
+    im.onload = function(){
+      const k = Math.min(1, maxSide/Math.max(im.naturalWidth, im.naturalHeight));
+      const w = Math.max(1, Math.round(im.naturalWidth*k));
+      const h = Math.max(1, Math.round(im.naturalHeight*k));
+      const c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      const g = c.getContext('2d');
+      g.drawImage(im, 0, 0, w, h);
+      let url = dataUrl;
+      try { url = c.toDataURL('image/png'); } catch(e){ url = dataUrl; }
+      res({ url: url, w: w, h: h });
+    };
+    im.onerror = function(){ res({ url: dataUrl, w: 0, h: 0 }); };
+    im.src = dataUrl;
+  });
+}
+
+async function addImageFromData(dataUrl){
+  if(!state.scenes.length){ toast('اعمل مشهد الأول، وبعدها ضيف الصورة.'); return null; }
+  const sc = state.scenes[state.activeScene] || state.scenes[0];
+  const sh = await shrinkImage(dataUrl, 820);
+  const w = Math.min(460, sh.w || 460);
+  const h = sh.h ? sh.h * (w/sh.w) : w;
+  const last = sc.elements.length ? sc.elements[sc.elements.length - 1] : null;
+  const lim = pipOnRight() ? H - 300 : H - 60;
+  let y = last ? last.y + elementHeight(last) + 36 : 150;
+  let x = RIGHT - 90;
+  if(y + h > lim){
+    // مفيش مساحة تحت: نحطها على الشمال في أوسع فراغ
+    y = Math.max(140, Math.min(H - h - 60, Math.round((H - h)/2) + 120));
+    x = RIGHT - 620;
+  }
+  let t0 = 0;
+  sc.elements.forEach(function(e){ t0 = Math.max(t0, (e.start||0) + (e.duration||1)); });
+  const item = { type:'image', content: sh.url, x:x, y:y, w:w, h:h, anim:'pop',
+                 start: Math.round(t0*10)/10, duration: 2.2 };
+  sc.elements.push(item);
+  scenesToJSON();
+  toast('الصورة اتحطت على السبورة');
+  return item;
+}
+
+function readImageFile(file){
+  if(!file) return;
+  if(!/^image\//.test(file.type || '')){ toast('اختار ملف صورة (PNG بخلفية شفافة أحسن).'); return; }
+  const fr = new FileReader();
+  fr.onload = function(){ addImageFromData(String(fr.result)); };
+  fr.onerror = function(){ toast('مقدرتش أقرا الصورة.'); };
+  fr.readAsDataURL(file);
+}
+
+function preloadImages(){
+  const jobs = [];
+  const pip = state.pip;
+  if(pip && pip.src){
+    if(!pip.__img || pip.__img.src !== pip.src){ const im = new Image(); im.src = pip.src; pip.__img = im; }
+    if(!pip.__img.complete || !pip.__img.naturalWidth){
+      jobs.push(new Promise(function(r){ pip.__img.onload = r; pip.__img.onerror = r; }));
+    }
+  }
+  state.scenes.forEach(function(sc){
+    (sc.elements || []).forEach(function(e){
+      if(e.type !== 'image' || !e.content) return;
+      if(!e.__img || e.__img.src !== e.content){
+        const im = new Image();
+        im.src = e.content;
+        e.__img = im;
+      }
+      if(!e.__img.complete || !e.__img.naturalWidth){
+        jobs.push(new Promise(function(r){
+          e.__img.onload = r; e.__img.onerror = r;
+        }));
+      }
+    });
+  });
+  return jobs.length ? Promise.all(jobs) : Promise.resolve();
 }
 
 /* ---------- خلفية السبورة: صفحة كراسة مسطرة ---------- */
@@ -1098,6 +1282,11 @@ function paperGrain(g){
 }
 
 function drawBoardBg(g){
+  if(basTheme()){
+    g.fillStyle = '#FFFFFF';
+    g.fillRect(0, 0, W, H);
+    return;
+  }
   const st = state.boardStyle || 'ruled';
   const inkDark = (st === 'chalk' || st === 'green');
   g.fillStyle = st === 'chalk' || st === 'green' ? '#1f4636'
@@ -1158,73 +1347,285 @@ function drawHighlight(ctx, el, p){
 }
 
 /* ---------- بالون كلام بمؤشر ---------- */
-function drawBubble(ctx, el, p){
+function quadPts(x0,y0,cx,cy,x1,y1,n){
+  const out=[];
+  for(let i=0;i<=n;i++){
+    const t=i/n, u=1-t;
+    out.push({ x: u*u*x0 + 2*u*t*cx + t*t*x1, y: u*u*y0 + 2*u*t*cy + t*t*y1 });
+  }
+  return out;
+}
+function bubbleGeom(el){
   const tc = textCache(el);
-  const padX = 34, padY = 20;
+  const padX = 40, padY = 26;
   const inkW = Math.max(40, tc.cw - tc.pad*2);
   const inkH = Math.max(30, tc.ch - tc.pad*2);
   const w = Math.round(inkW + padX*2);
   const h = Math.round(inkH + padY*2);
-  const x = el.x;                 // الحد اليمين
-  const y1 = el.y;                // الحد فوق
-  const x1 = x - w;
-  const y2 = y1 + h;
-  const r = Math.min(28, h*0.28);
-
-  const tx = (el.tail && el.tail.x != null) ? el.tail.x : x1 + w*0.4;
-  const ty = (el.tail && el.tail.y != null) ? el.tail.y : y1 - 80;
-
-  // الذيل: بيطلع من الحد اللي ناحية الهدف، ومش بيتعدى ٩٠ بكسل
+  const x = el.x, y1 = el.y, x1 = x - w, y2 = y1 + h;
+  const r = h*0.46;
+  const tx = (el.tail && el.tail.x != null) ? el.tail.x : x1 + w*0.22;
+  const ty = (el.tail && el.tail.y != null) ? el.tail.y : y2 + 92;
   const up = ty < y1;
   const baseY = up ? y1 : y2;
-  const tipY  = up ? Math.max(ty, y1 - 64) : Math.min(ty, y2 + 64);
-  const tipX  = Math.min(x - 26, Math.max(x1 + 26, tx));
-  const baseX = Math.min(x - 60, Math.max(x1 + 60, tipX + (tipX > (x1 + x)/2 ? 30 : -30)));
+  const tipY  = up ? Math.max(ty, y1 - 70) : Math.min(ty, y2 + 92);
+  const tipX  = Math.min(x - 34, Math.max(x1 + 34, tx));
+  const baseX = Math.min(x - 74, Math.max(x1 + 74, tipX + (tipX > (x1 + x)/2 ? 40 : -40)));
+  return {tc:tc, w:w, h:h, x1:x1, y1:y1, x2:x, y2:y2, r:r,
+          tipX:tipX, tipY:tipY, baseX:baseX, baseY:baseY, padX:padX, padY:padY, up:up};
+}
+function drawBubble(ctx, el, p){
+  const g = bubbleGeom(el);
+  const {tc, x1, y1, x2, y2, r, tipX, tipY, baseX, baseY} = g;
 
-  // الورقة البيضا الأول
-  const a = clamp(p/0.22, 0, 1);
-  ctx.save();
-  ctx.globalAlpha = a * 0.97;
-  ctx.fillStyle = '#ffffff';
-  ctx.beginPath();
-  ctx.moveTo(x1 + r, y1);
-  ctx.lineTo(x - r, y1);
-  ctx.quadraticCurveTo(x, y1, x, y1 + r);
-  ctx.lineTo(x, y2 - r);
-  ctx.quadraticCurveTo(x, y2, x - r, y2);
-  ctx.lineTo(x1 + r, y2);
-  ctx.quadraticCurveTo(x1, y2, x1, y2 - r);
-  ctx.lineTo(x1, y1 + r);
-  ctx.quadraticCurveTo(x1, y1, x1 + r, y1);
-  ctx.closePath();
-  ctx.fill();
-  ctx.beginPath();
-  ctx.moveTo(baseX - 26, baseY);
-  ctx.lineTo(tipX, tipY);
-  ctx.lineTo(baseX + 26, baseY);
-  ctx.closePath();
-  ctx.fill();
-  ctx.restore();
+  // شكل البالون: قوس ناعم حول المستطيل
+  const outline = [];
+  arcPoints(x2 - r, y1 + r, r, 0, -0.5*Math.PI, 10).forEach(function(q){ outline.push(q); });          // فوق يمين
+  arcPoints(x1 + r, y1 + r, r, 1.5*Math.PI, Math.PI, 10).forEach(function(q){ outline.push(q); });    // فوق شمال
+  arcPoints(x1 + r, y2 - r, r, Math.PI, 0.5*Math.PI, 10).forEach(function(q){ outline.push(q); });    // تحت شمال
+  arcPoints(x2 - r, y2 - r, r, 0.5*Math.PI, 0, 10).forEach(function(q){ outline.push(q); });          // تحت يمين
+  arcPoints(x2 - r, y1 + r, r, 0, -0.5*Math.PI, 2).forEach(function(q){ outline.push(q); });          // نقفل الشكل
 
-  // الحدود بترسم باليد بالتدريج
-  const strokes = [
-    [{x:x - r, y:y1}, {x:x1 + r, y:y1}],
-    [{x:x1, y:y1 + r}, {x:x1, y:y2 - r}],
-    [{x:x1 + r, y:y2}, {x:x - r, y:y2}],
-    [{x:x, y:y2 - r}, {x:x, y:y1 + r}],
-    [{x: baseX - 26, y: baseY}, {x: tipX, y: tipY}],
-    [{x: baseX + 26, y: baseY}, {x: tipX, y: tipY}]
-  ];
-  const tip = drawStrokes(ctx, strokes, clamp((p - 0.08)/0.52, 0, 1), colorOf(el.color || 'black'), el.lw || 5);
+  // الذيل: منحني من الحد ناحية الهدف
+  const ax = baseX - 34, bx = baseX + 34;
+  const bendL = { x: (ax + tipX)/2 - 26, y: (baseY + tipY)/2 };
+  const bendR = { x: (bx + tipX)/2 + 26, y: (baseY + tipY)/2 };
+  const tailA = quadPts(ax, baseY, bendL.x, bendL.y, tipX, tipY, 14);
+  const tailB = quadPts(tipX, tipY, bendR.x, bendR.y, bx, baseY, 14);
 
-  if(p > 0.6){
-    const ta = clamp((p - 0.6)/0.3, 0, 1);
+  // الورقة البيضا بتتعبّى مع حركة القلم
+  const fa = clamp((p - 0.06)/0.42, 0, 1) * 0.97;
+  if(fa > 0.01){
+    ctx.save();
+    ctx.globalAlpha = fa;
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.moveTo(x1 + r, y1);
+    ctx.lineTo(x2 - r, y1);
+    ctx.quadraticCurveTo(x2, y1, x2, y1 + r);
+    ctx.lineTo(x2, y2 - r);
+    ctx.quadraticCurveTo(x2, y2, x2 - r, y2);
+    ctx.lineTo(x1 + r, y2);
+    ctx.quadraticCurveTo(x1, y2, x1, y2 - r);
+    ctx.lineTo(x1, y1 + r);
+    ctx.quadraticCurveTo(x1, y1, x1 + r, y1);
+    ctx.closePath();
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(ax, baseY);
+    tailA.forEach(function(q,i){ if(i) ctx.lineTo(q.x, q.y); });
+    tailB.forEach(function(q,i){ if(i) ctx.lineTo(q.x, q.y); });
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // الحدود: قلم رفيع بيتكشف باليد
+  const tip = drawStrokes(ctx, [outline, tailA, tailB], clamp((p - 0.04)/0.56, 0, 1),
+                          colorOf(el.color || 'black'), el.lw || 3);
+
+  if(p > 0.58){
+    const ta = clamp((p - 0.58)/0.3, 0, 1);
     ctx.save();
     ctx.globalAlpha = ta;
-    ctx.drawImage(tc.canvas, x1 + padX - tc.pad, y1 + padY - tc.pad);
+    ctx.drawImage(tc.canvas, x1 + g.padX - tc.pad, y1 + g.padY - tc.pad);
     ctx.restore();
   }
   return { tip: tip };
+}
+
+/* ---------- عناصر قالب بسطهالك ---------- */
+function arDigits(n){
+  const d = '٠١٢٣٤٥٦٧٨٩';
+  return String(n).split('').map(function(c){ return /[0-9]/.test(c) ? d[+c] : c; }).join('');
+}
+function probeW(txt, size){
+  const pr = { content: String(txt||''), size: size, weight:'700' };
+  return measure(pr).widths[0] || 200;
+}
+function drawCenteredText(ctx, txt, cx, cy, size, color){
+  ctx.save();
+  ctx.font = fontStr(size, '700', BODY_FONT_CUR);
+  ctx.direction = 'rtl'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = colorOf(color);
+  ctx.fillText(txt, cx, cy);
+  ctx.restore();
+}
+function ovalPts(cx, cy, rx, ry, n){
+  const out = [];
+  for(let i=0;i<=n;i++){
+    const a = -Math.PI/2 + i*2*Math.PI/n;
+    out.push({ x: cx + rx*Math.cos(a), y: cy + ry*Math.sin(a) });
+  }
+  return out;
+}
+function roundRectPts(x1, y1, x2, y2, r){
+  const out = [];
+  arcPoints(x2 - r, y1 + r, r, 0, -0.5*Math.PI, 8).forEach(function(q){ out.push(q); });
+  arcPoints(x1 + r, y1 + r, r, 1.5*Math.PI, Math.PI, 8).forEach(function(q){ out.push(q); });
+  arcPoints(x1 + r, y2 - r, r, Math.PI, 0.5*Math.PI, 8).forEach(function(q){ out.push(q); });
+  arcPoints(x2 - r, y2 - r, r, 0.5*Math.PI, 0, 8).forEach(function(q){ out.push(q); });
+  arcPoints(x2 - r, y1 + r, r, 0, -0.5*Math.PI, 2).forEach(function(q){ out.push(q); });
+  return out;
+}
+
+/* بيضاوي: حدود كحلي ونص أزرق */
+function drawOvalEl(ctx, el, p){
+  const w = el.w || 520, h = el.h || 150;
+  const cx = el.x - w/2, cy = el.y + h/2;
+  const tip = drawStrokes(ctx, [ovalPts(cx, cy, w/2, h/2, 96)], clamp(p/0.62, 0, 1),
+                          colorOf(el.color || 'navy'), el.lw || 4);
+  if(p > 0.42){
+    ctx.save();
+    ctx.globalAlpha = clamp((p - 0.42)/0.32, 0, 1);
+    drawCenteredText(ctx, el.content, cx, cy + 2, el.size || 44, el.tcolor || 'blue');
+    ctx.restore();
+  }
+  return { tip: tip };
+}
+
+/* صندوق قاعدة مدوّر مرقّم */
+function drawRuleBox(ctx, el, p){
+  const w = el.w || 1100, h = el.h || 152, r = 30;
+  const x2 = el.x, x1 = x2 - w, y1 = el.y, y2 = y1 + h;
+  const tip = drawStrokes(ctx, [roundRectPts(x1, y1, x2, y2, r)], clamp(p/0.6, 0, 1),
+                          colorOf('black'), 3);
+  if(p > 0.42){
+    ctx.save();
+    ctx.globalAlpha = clamp((p - 0.42)/0.3, 0, 1);
+    const num = arDigits(el.num || 1);
+    ctx.font = fontStr(48, '700', BODY_FONT_CUR);
+    ctx.direction = 'rtl'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = colorOf('navy');
+    ctx.fillText(num, x2 - 64, y1 + h/2 + 2);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = colorOf('black');
+    ctx.font = fontStr(el.size || 46, '700', BODY_FONT_CUR);
+    ctx.fillText(el.content, x2 - 130, y1 + h/2 + 2);
+    ctx.restore();
+  }
+  return { tip: tip };
+}
+
+/* شارة سحابة ماجنتا بجناحين تركواز */
+function drawBadge(ctx, el, p){
+  const w = el.w || 460, h = el.h || 180;
+  const x1 = el.x - w, y1 = el.y;
+  const cx = x1 + w/2, cy = y1 + h/2;
+  const t = clamp(p/0.5, 0, 1);
+  const sc = 0.55 + 0.45*(1 - Math.pow(1 - t, 2));
+  ctx.save();
+  ctx.globalAlpha = clamp(p*2.2, 0, 1);
+  ctx.translate(cx, cy); ctx.scale(sc, sc); ctx.translate(-cx, -cy);
+  const R = h*0.28;
+  ctx.fillStyle = colorOf('magenta');
+  ctx.beginPath();
+  ctx.arc(cx - w*0.27, cy + h*0.03, R*1.02, 0, 7);
+  ctx.arc(cx - w*0.07, cy - h*0.15, R*1.22, 0, 7);
+  ctx.arc(cx + w*0.17, cy - h*0.10, R*1.12, 0, 7);
+  ctx.arc(cx + w*0.29, cy + h*0.06, R*0.94, 0, 7);
+  ctx.rect(cx - w*0.33, cy + h*0.00, w*0.62, R*0.95);
+  ctx.fill();
+  ctx.fillStyle = colorOf('teal');
+  [1, -1].forEach(function(sg){
+    ctx.beginPath();
+    ctx.moveTo(cx + sg*(w*0.40), cy - h*0.02);
+    ctx.quadraticCurveTo(cx + sg*(w*0.53), cy - h*0.24, cx + sg*(w*0.51), cy + h*0.07);
+    ctx.quadraticCurveTo(cx + sg*(w*0.47), cy + h*0.17, cx + sg*(w*0.40), cy + h*0.11);
+    ctx.closePath(); ctx.fill();
+  });
+  ctx.restore();
+  if(p > 0.45){
+    ctx.save();
+    ctx.globalAlpha = clamp((p - 0.45)/0.3, 0, 1);
+    drawCenteredText(ctx, el.content, cx, cy + 4, el.size || 40, '#FFFFFF');
+    ctx.restore();
+  }
+  return { tip: { x: cx, y: cy } };
+}
+
+/* سهم بلوك وردي */
+function drawPArrow(ctx, el, p){
+  const w = el.w || 620, h = el.h || 132;
+  const x2 = el.x, x1 = x2 - w, y1 = el.y;
+  const cy = y1 + h/2;
+  const head = Math.min(90, w*0.18), bh = h*0.56;
+  const t = clamp(p/0.5, 0, 1);
+  const sc = 0.7 + 0.3*(1 - Math.pow(1 - t, 2));
+  const cx = x1 + w/2;
+  ctx.save();
+  ctx.globalAlpha = clamp(p*2.2, 0, 1);
+  ctx.translate(cx, cy); ctx.scale(sc, sc); ctx.translate(-cx, -cy);
+  ctx.fillStyle = colorOf('pink');
+  ctx.beginPath();
+  ctx.moveTo(x2, cy - bh/2);
+  ctx.lineTo(x1 + head, cy - bh/2);
+  ctx.lineTo(x1 + head, cy - h/2);
+  ctx.lineTo(x1, cy);
+  ctx.lineTo(x1 + head, cy + h/2);
+  ctx.lineTo(x1 + head, cy + bh/2);
+  ctx.lineTo(x2, cy + bh/2);
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = colorOf('black'); ctx.lineWidth = 2.5; ctx.stroke();
+  ctx.restore();
+  if(p > 0.4){
+    ctx.save();
+    ctx.globalAlpha = clamp((p - 0.4)/0.3, 0, 1);
+    drawCenteredText(ctx, el.content, cx + head*0.5, cy + 2, el.size || 40, 'black');
+    ctx.restore();
+  }
+  return { tip: { x: cx, y: cy } };
+}
+
+/* أسهم خضرا بتتفّرع من العنوان */
+function drawBranch(ctx, el, p){
+  const A = { x: el.x, y: el.y };
+  const J = { x: A.x, y: A.y + (el.stem || 70) };
+  const t1 = el.t1, t2 = el.t2;
+  const c1 = { x: (J.x + t1.x)/2, y: J.y + (t1.y - J.y)*0.35 };
+  const c2 = { x: (J.x + t2.x)/2, y: J.y + (t2.y - J.y)*0.35 };
+  const stem = [{x:A.x, y:A.y}, {x:J.x, y:J.y}];
+  const l1 = quadPts(J.x, J.y, c1.x, c1.y, t1.x, t1.y, 18);
+  const l2 = quadPts(J.x, J.y, c2.x, c2.y, t2.x, t2.y, 18);
+  const tip = drawStrokes(ctx, [stem, l1, l2], clamp(p/0.7, 0, 1), colorOf(el.color || 'green'), el.lw || 6);
+  if(p > 0.8){
+    const head = function(l){
+      const n = l.length - 1, b = l[Math.max(0, n - 3)], e = l[n];
+      const ang = Math.atan2(e.y - b.y, e.x - b.x);
+      const L = 26;
+      return [
+        [{x: e.x, y: e.y}, {x: e.x - L*Math.cos(ang - 0.42), y: e.y - L*Math.sin(ang - 0.42)}],
+        [{x: e.x, y: e.y}, {x: e.x - L*Math.cos(ang + 0.42), y: e.y - L*Math.sin(ang + 0.42)}]
+      ];
+    };
+    ctx.save();
+    ctx.globalAlpha = clamp((p - 0.8)/0.2, 0, 1);
+    drawStrokes(ctx, head(l1).concat(head(l2)), 1, colorOf(el.color || 'green'), el.lw || 6);
+    ctx.restore();
+  }
+  return { tip: tip };
+}
+
+/* دايرة حمرا بعلامة X */
+function drawXCircle(ctx, el, p){
+  const r = el.r || 36;
+  const cx = el.x - r, cy = el.y + r;
+  const t = clamp(p/0.6, 0, 1);
+  const sc = 0.7 + 0.3*(1 - Math.pow(1 - t, 2));
+  ctx.save();
+  ctx.globalAlpha = clamp(p*2, 0, 1);
+  ctx.translate(cx, cy); ctx.scale(sc, sc); ctx.translate(-cx, -cy);
+  ctx.strokeStyle = colorOf('red');
+  ctx.lineWidth = Math.max(4, r*0.16);
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2); ctx.stroke();
+  const k = r*0.45;
+  ctx.beginPath();
+  ctx.moveTo(cx - k, cy - k); ctx.lineTo(cx + k, cy + k);
+  ctx.moveTo(cx + k, cy - k); ctx.lineTo(cx - k, cy + k);
+  ctx.stroke();
+  ctx.restore();
+  return { tip: { x: cx, y: cy } };
 }
 
 /* ---------- توجيه الرسم ---------- */
@@ -1235,6 +1636,12 @@ function drawElement(ctx, el, p, idx){
   if(t === 'highlight') return drawHighlight(ctx, el, p);
   if(t === 'bubble')    return drawBubble(ctx, el, p);
   if(t === 'image') return drawImageEl(ctx, el, p);
+  if(t === 'oval')   return drawOvalEl(ctx, el, p);
+  if(t === 'rulebox') return drawRuleBox(ctx, el, p);
+  if(t === 'badge')  return drawBadge(ctx, el, p);
+  if(t === 'parrow') return drawPArrow(ctx, el, p);
+  if(t === 'branch') return drawBranch(ctx, el, p);
+  if(t === 'xcircle') return drawXCircle(ctx, el, p);
   if(t === 'table') return { tip: drawTable(ctx, el, p, idx+1) };
   const strokes = shapeStrokes(el, idx+1);
   const tip = drawStrokes(ctx, strokes, p, colorOf(el.color), el.lw || 4);
@@ -1417,6 +1824,72 @@ function loop(ts){
     try { render(state.t); } catch(err){ showFatal(err); }
   }
 }
+/* ---------- البراندنج: دايرة المدرّس + شريط الاسم ---------- */
+function drawPip(g){
+  const pip = state.pip;
+  if(!pip || !pip.on || !pip.src) return;
+  if(!pip.__img || pip.__img.src !== pip.src){
+    const im = new Image(); im.src = pip.src; pip.__img = im;
+  }
+  const im = pip.__img;
+  if(!im.complete || !im.naturalWidth) return;
+  const d = Math.max(90, Math.min(420, pip.size || 190));
+  const m = 34;
+  const cx = (pip.corner === 'bl' || pip.corner === 'tl') ? m + d/2 : W - m - d/2;
+  const cy = (pip.corner === 'tl' || pip.corner === 'tr') ? m + d/2 : H - m - d/2;
+  const r = d/2;
+  g.save();
+  // ظل خفيف
+  g.beginPath(); g.arc(cx, cy, r + 2, 0, Math.PI*2);
+  g.fillStyle = 'rgba(0,0,0,0.06)'; g.fill();
+  // الصورة جوه الدايرة
+  g.beginPath(); g.arc(cx, cy, r, 0, Math.PI*2); g.clip();
+  const k = Math.max(d/im.naturalWidth, d/im.naturalHeight);
+  const dw = im.naturalWidth*k, dh = im.naturalHeight*k;
+  g.drawImage(im, cx - dw/2, cy - dh/2, dw, dh);
+  g.restore();
+  // الحلقة
+  g.save();
+  g.beginPath(); g.arc(cx, cy, r, 0, Math.PI*2);
+  g.lineWidth = Math.max(3, d*0.022);
+  g.strokeStyle = colorOf(pip.ring || 'navy');
+  g.stroke();
+  g.restore();
+}
+
+function drawBanner(g, t){
+  const b = state.banner;
+  if(!b || !b.on || !b.text) return;
+  const t0 = b.start != null ? b.start : 0.6, du = b.dur || 3;
+  if(t < t0 || t > t0 + du) return;
+  const p = clamp((t - t0)/0.45, 0, 1);          // دخول
+  const out = clamp((t0 + du - t)/0.45, 0, 1);   // خروج
+  const a = Math.min(p, out);
+  const size = 46;
+  const font = '700 ' + size + 'px "' + (BODY_FONT_CUR || 'Noto Naskh Arabic') + '"';
+  g.save();
+  g.font = font; g.direction = 'rtl'; g.textAlign = 'right'; g.textBaseline = 'middle';
+  const tw = g.measureText(b.text).width;
+  const padX = 40, h = 78, w = tw + padX*2;
+  const pip = state.pip;
+  const pipBottom = pip && pip.on && pip.src && (pip.corner === 'br' || pip.corner === 'bl');
+  const x2 = pipBottom ? W - 60 - (pip.size || 190) - 46 : W - 60;
+  const y1 = H - 150;
+  g.globalAlpha = a;
+  g.translate((1 - p) * -60, 0);
+  g.fillStyle = b.color || colorOf('navy');
+  const rr = h*0.22, x1 = x2 - w, y2 = y1 + h;
+  g.beginPath();
+  g.moveTo(x1 + rr, y1); g.lineTo(x2 - rr, y1); g.quadraticCurveTo(x2, y1, x2, y1 + rr);
+  g.lineTo(x2, y2 - rr); g.quadraticCurveTo(x2, y2, x2 - rr, y2);
+  g.lineTo(x1 + rr, y2); g.quadraticCurveTo(x1, y2, x1, y2 - rr);
+  g.lineTo(x1, y1 + rr); g.quadraticCurveTo(x1, y1, x1 + rr, y1);
+  g.closePath(); g.fill();
+  g.fillStyle = '#FFFFFF';
+  g.fillText(b.text, x2 - padX, y1 + h/2 + 2);
+  g.restore();
+}
+
 function render(t, target){
   const g = target || ctx;                 // ممكن نرسم على كانفس تاني (تصدير فريمات)
   const seg = findSeg(t);
@@ -1434,6 +1907,8 @@ function render(t, target){
   state.hand.alpha += (want - state.hand.alpha) * (want > state.hand.alpha ? 0.45 : 0.10);
   if(state.hand.alpha < 0.01) state.hand.alpha = 0;
   if(tip && state.hand.alpha > 0.01) drawHand(g, tip, state.hand.alpha);
+  drawPip(g);
+  drawBanner(g, t);
   g.restore();
 }
 
@@ -1623,7 +2098,7 @@ function toast(msg, ms){
   el.hint.textContent = msg;
   el.hint.classList.add('show');
   clearTimeout(hintTimer);
-  hintTimer = setTimeout(function(){ el.hint.classList.remove('show'); }, ms || 3200);
+  hintTimer = setTimeout(function(){ el.hint.classList.remove('show'); }, ms || 1800);
 }
 function showFatal(err){
   console.error(err);
@@ -2209,6 +2684,7 @@ function openModal(title, sub, bodyHTML, goLabel, onGo){
 document.getElementById('mClose').addEventListener('click', function(){ el.modal.classList.remove('show'); });
 
 async function exportVideo(onProgress){
+  await preloadImages();
   if(!window.MediaRecorder) throw new Error('المتصفح ده مش بيدعم MediaRecorder');
   if(!cv.captureStream) throw new Error('المتصفح مش بيدعم تسجيل الكانفس');
   pause();
@@ -2289,6 +2765,7 @@ async function mixAudioOffline(total){
   return await off.startRendering();
 }
 async function exportMP4(onProgress){
+  await preloadImages();
   if(!canExportMp4()) throw new Error('الجهاز ده مش بيدعم تصدير MP4. جرّب WebM.');
   pause();
   const fps = 30;
@@ -2374,6 +2851,7 @@ async function exportMP4(onProgress){
 }
 
 async function exportFrames(fps, t0, t1, onProgress){
+  await preloadImages();
   const off = document.createElement('canvas');
   off.width = W; off.height = H;
   const g = off.getContext('2d');
@@ -2509,6 +2987,8 @@ function init(){
   buildFontPicker();
   if(window.SABOURA_STICKERS && window.SABOURA_STICKERS.setColorResolver) window.SABOURA_STICKERS.setColorResolver(colorOf);
   buildStickerPanel();
+  bindImageButton();
+  bindBranding();
   buildShapePanel();
   bindLesson();
   bindBoardAndSpeeds();
@@ -2605,6 +3085,11 @@ function pickFont(f){
    ============================================================ */
 const LESSON_FONT = 'Noto Naskh Arabic';
 const RIGHT = 1840;          // هامش ٨٠ بكسل من اليمين
+function pipOnRight(){
+  const pip = state.pip;
+  return !!(pip && pip.on && pip.src && (pip.corner === 'br' || pip.corner === 'tr'));
+}
+function basRight(){ return basTheme() ? (pipOnRight() ? 1560 : 1700) : RIGHT; }
 const TITLE_FONT = 'Aref Ruqaa';
 const BODY_FONT = 'Noto Naskh Arabic';
 let BODY_FONT_CUR = localStorage.getItem('saboura.bodyFont') || 'Noto Naskh Arabic';
@@ -2630,10 +3115,28 @@ function wrapLine(txt, size, maxW){
   return out;
 }
 
+function fitLine(txt, size, maxW){
+  const limit = maxW * 0.90;
+  let sz = size;
+  let lines = wrapLine(txt, sz, limit);
+  for(let k = 0; k < 9; k++){
+    let widest = 0;
+    lines.forEach(function(l){
+      const pr = { content: l, size: sz, weight: '700' };
+      const w = (measure(pr).widths[0] || 0);
+      if(w > widest) widest = w;
+    });
+    if(widest <= limit) break;
+    if(sz <= Math.round(size * 0.58)) break;
+    sz = Math.max(Math.round(size * 0.58), Math.round(sz * 0.93));
+    lines = wrapLine(txt, sz, limit);
+  }
+  return { size: sz, lines: lines };
+}
 function classifyLine(line, isFirst){
   const t = line.trim();
   if(isFirst) return { kind:'title', color:'black', size:88 };
-  if(/^←/.test(t) || /^(سهم|حط سهم)/.test(t)) return { kind:'arrow', color:'red', size:56 };
+  if(/^←/.test(t) || (/^(سهم|حط سهم)/.test(t) && t.indexOf(':') === -1 && t.indexOf('：') === -1)) return { kind:'arrow', color:'red', size:56 };
   if(t.indexOf('|') > -1) return { kind:'table', color:'black', size:44 };
   if(/^(غلط|غلطة|خطأ|خطا)/.test(t)) return { kind:'mistake', color:'red', size:50 };
   if(/^(الصواب|الصح|التصحيح)/.test(t)) return { kind:'answer', color:'green', size:50 };
@@ -2642,10 +3145,129 @@ function classifyLine(line, isFirst){
   return { kind:'body', color:'blue', size:50 };
 }
 
+function basLayout(els){
+  const TOP = 54, BOT = H - 54;
+  // بلوكات: مجموعة الفرعين بلوك واحد، والباقي كل عنصر لوحده
+  const blocks = [];
+  let grp = null;
+  els.forEach(function(e){
+    if(e.type === 'branch'){ grp = { els:[e] }; blocks.push(grp); return; }
+    if(grp && e.__grp === 'branch'){ grp.els.push(e); return; }
+    if(e.__follow && blocks.length){ blocks[blocks.length-1].els.push(e); return; }
+    grp = null;
+    blocks.push({ els:[e] });
+  });
+  blocks.forEach(function(b){
+    let y1 = Infinity, y2 = -Infinity;
+    b.els.forEach(function(e){ y1 = Math.min(y1, e.y || 0); y2 = Math.max(y2, (e.y || 0) + elementHeight(e)); });
+    b.y1 = y1; b.y2 = y2; b.h = Math.max(1, y2 - y1);
+  });
+  const totalH = blocks.reduce(function(a,b){ return a + b.h; }, 0);
+  const n = blocks.length;
+  const availH = (H * 0.85) - 40;
+  let gap = n > 1 ? (availH - totalH) / (n - 1) : 0;
+  gap = Math.max(8, Math.min(96, gap));
+  const blockH = totalH + gap * Math.max(0, n - 1);
+  let y = Math.round(Math.max(TOP, (H - blockH) / 2));
+  if(blockH > (BOT - TOP)) y = TOP;
+  blocks.forEach(function(b){
+    const dy = y - b.y1;
+    b.els.forEach(function(e){
+      e.y = Math.round((e.y || 0) + dy);
+      if(e.t1) e.t1.y = Math.round(e.t1.y + dy);
+      if(e.t2) e.t2.y = Math.round(e.t2.y + dy);
+    });
+    y += b.h + gap;
+  });
+  // توزيع أفقي على عرض اللوحة
+  const firstText = els.filter(function(e){ return e.type === 'text'; })[0] || null;
+  const ovals = els.filter(function(e){ return e.type === 'oval'; });
+  ovals.forEach(function(o, i){
+    o.w = Math.round((o.w || 300) * 1.25);
+    o.h = Math.round((o.h || 132) * 1.25);
+    o.size = Math.round((o.size || 42) * 1.2);
+    const cx = Math.round(W * (i === 0 ? 0.18 : 0.82));
+    o.x = cx + Math.round(o.w/2);
+  });
+  els.forEach(function(e){
+    if(e.type === 'branch'){
+      if(ovals[0]) e.t1 = { x: ovals[0].x - Math.round(ovals[0].w/2), y: ovals[0].y - 20 };
+      if(ovals[1]) e.t2 = { x: ovals[1].x - Math.round(ovals[1].w/2), y: ovals[1].y - 20 };
+      return;
+    }
+    if(e.__grp === 'branch') return;
+    if(e.type === 'text'){
+      if(e === firstText) { e.x = Math.round(W/2 + Math.min(measure(e).widths[0] || 600, W - 200)/2); return; }
+      e.size = Math.round((e.size || 50) * 1.30);
+      e.__tc = null;
+      const tw = Math.min(measure(e).widths[0] || 900, Math.round(W * 0.70));
+      e.x = Math.round((W + tw) / 2);
+      return;
+    }
+    if(e.type === 'rulebox'){
+      e.w = Math.round(W * 0.70);
+      e.size = Math.round((e.size || 46) * 1.25);
+      e.x = Math.round((W + e.w) / 2);
+      return;
+    }
+    if(e.type === 'badge'){
+      e.w = Math.round((e.w || 440) * 1.15);
+      e.h = Math.round((e.h || 164) * 1.15);
+      e.size = Math.round((e.size || 40) * 1.12);
+      e.x = Math.round(W/2 + e.w/2);
+      return;
+    }
+    const w2 = (e.w || 400);
+    e.x = Math.round(W/2 + w2/2);
+  });
+  let maxY = 0;
+  els.forEach(function(e){ maxY = Math.max(maxY, (e.y || 0) + elementHeight(e)); });
+  const lim = H - 26;
+  if(maxY > lim){
+    const k3 = lim / maxY;
+    els.forEach(function(e){
+      e.y = Math.round((e.y || 0) * k3);
+      if(e.t1) e.t1.y = Math.round(e.t1.y * k3);
+      if(e.t2) e.t2.y = Math.round(e.t2.y * k3);
+    });
+  }
+  // علامة الغلط تفضل جنب سطرها
+  els.forEach(function(e){
+    if(e.type === 'xcircle' && e.__follow){
+      const tw = measure(e.__follow).widths[0] || 600;
+      e.x = Math.round(e.__follow.x - Math.min(tw, W - 160) - 56);
+      e.y = e.__follow.y + 4;
+    }
+  });
+}
+
 function buildScene(lines, allowTitle){
   const els = [];
   let y = 96;
+  let ruleNum = 0;
   lines.forEach(function(ln, i){
+    // فرعين: العنوان بيتفرّع لبيضاويين بأسهم خضرا (قبل أي تحليل تاني)
+    const br0 = ln.text.match(/^فرعين\s*[:：]\s*(.+)$/);
+    if(br0){
+      const parts0 = br0[1].split('|').map(function(x){ return x.trim(); }).filter(function(x){ return x; });
+      const title0 = els.filter(function(e){ return e.type === 'text'; })[0] || null;
+      const baseX0 = title0 ? (title0.x - (measure(title0).widths[0] || 600)/2) : W/2;
+      const baseY0 = title0 ? (title0.y + elementHeight(title0) + 10) : 220;
+      const yOv0 = baseY0 + 150;
+      const lx0 = baseX0 - 320, rx0 = baseX0 + 320;
+      const w0a = Math.min(900, Math.max(300, probeW(parts0[0] || '', 42) + 130));
+      const w0b = Math.min(900, Math.max(300, probeW(parts0[1] || '', 42) + 130));
+      els.push({ type:'branch', x: baseX0, y: baseY0,
+                 t1:{x: lx0, y: yOv0 - 16}, t2:{x: rx0, y: yOv0 - 16},
+                 color:'green', lw:6, h: 60, stem: 74 });
+      [ {txt: parts0[0] || '', tx: lx0, w: w0a}, {txt: parts0[1] || '', tx: rx0, w: w0b} ].forEach(function(o){
+        if(!o.txt) return;
+        els.push({ type:'oval', content:o.txt, x: o.tx + o.w/2, y: yOv0, w: o.w, h: 132, size:42,
+                   color:'navy', tcolor:'blue', lw:4, __grp:'branch' });
+      });
+      y = yOv0 + 148 + 44;
+      return;
+    }
     const c = classifyLine(ln.text, i === 0 && allowTitle !== false && ln.text.indexOf('|') === -1);
     if(c.kind === 'arrow'){
       const from = els.length ? els[els.length-1] : null;
@@ -2666,19 +3288,52 @@ function buildScene(lines, allowTitle){
     let src = ln.text;
     if(c.kind === 'title') src = src.replace(/[\u064B-\u0652\u0670]/g, '');   // العنوان من غير تشكيل
 
+    // عناصر القالب: بيضاوي / قاعدة مرقّمة / شارة سحابة / سهم وردي
+    const dir = src.match(/^(بيضاوي|قاعدة|شارة|سهم\s*وردي|سهم)\s*[:：]\s*(.+)$/);
+    if(dir){
+      const kind = dir[1].replace(/\s+/g, '');
+      const txt = dir[2].trim();
+      const tw = probeW(txt, 44);
+      if(kind === 'بيضاوي'){
+        const w = Math.min(1400, Math.max(340, tw + 150)), h = 156;
+        els.push({ type:'oval', content:txt, x: basRight() - 20, y: y, w: w, h: h, size:44,
+                   color:'navy', tcolor:'blue', lw:4 });
+        y += h + 40;
+        return;
+      }
+      if(kind === 'قاعدة'){
+        ruleNum += 1;
+        const w = Math.min(1560, Math.max(520, tw + 260)), h = 138;
+        els.push({ type:'rulebox', content:txt, num:ruleNum, x: basRight(), y: y, w: w, h: h, size:46 });
+        y += h + 34;
+        return;
+      }
+      if(kind === 'شارة'){
+        const w = Math.min(900, Math.max(420, tw + 220)), h = 164;
+        els.push({ type:'badge', content:txt, x: basRight() - 40, y: y, w: w, h: h, size:40 });
+        y += h + 34;
+        return;
+      }
+      // سهم وردي
+      const w = Math.min(1200, Math.max(420, tw + 260)), h = 132;
+      els.push({ type:'parrow', content:txt, x: basRight() - 40, y: y, w: w, h: h, size:40 });
+      y += h + 30;
+      return;
+    }
+
     // بالون كلام: سطر كامل بين {{ }}
     const bub = src.match(/^\{\{(.+)\}\}$/);
     if(bub){
       const prev = els.length ? els[els.length - 1] : null;
       const bw = Math.min(680, Math.max(340, bub[1].length * 24));
       const bh = 180;
-      const bel = { type:'bubble', content: bub[1].trim(), x: RIGHT - 60, y: y, w: bw, h: bh, size: 46,
+      const bel = { type:'bubble', content: bub[1].trim(), x: basRight() - 40, y: y, w: bw, h: bh, size: 46,
                     color:'black', weight:'700', font: BODY_FONT_CUR };
-      if(prev){
+      if(prev && !basTheme()){
         bel.tail = { x: Math.max(120, prev.x - 260), y: prev.y + elementHeight(prev) + 6 };
       }
       els.push(bel);
-      y += bh + 60;
+      y += (bubbleGeom(bel).h) + 56;
       return;
     }
 
@@ -2688,13 +3343,25 @@ function buildScene(lines, allowTitle){
       marks.push({ word: w, off: off, len: m.length });
       return m;
     });
-    const clean = src.replace(/\[\[([^\]]+)\]\]/g, '$1');
-    const wrapped = wrapLine(clean, c.size, 1440).join('\n');
-    const el = { type:'text', content: wrapped, x: RIGHT, y: y, size: c.size, color: c.color, weight: '700',
+    let clean = src.replace(/\[\[([^\]]+)\]\]/g, '$1');
+    clean = clean.replace(/\[\[|\]\]|\{\{|\}\}/g, '');   // مفيش علامات تحكم على اللوحة
+    const fit = fitLine(clean, c.size, Math.max(520, basRight() - 120));
+    const wrapped = fit.lines.join('\n');
+    if(c.kind === 'title' && basTheme()){ c.color = 'red'; c.size = 96; }
+    else if(basTheme()){ c.color = 'black'; }   // السبيك: نص أسود، الألوان للكلمات المفتاحية والعناوين
+    const el = { type:'text', content: wrapped, x: basRight(), y: y, size: fit.size, color: c.color, weight: '700',
                  hl: marks.map(function(m){ return m.word; }),
                  font: state.userPickedFont ? state.font : (c.kind === 'title' ? TITLE_FONT : BODY_FONT_CUR) };
+    if(c.kind === 'title' && basTheme()){
+      const tw = measure(el).widths[0] || 600;
+      el.x = Math.round(W/2 + Math.min(tw, W - 240)/2);
+    }
     els.push(el);
-    if(c.kind !== 'title' && window.SABOURA_STICKERS && !el.__iconDone){
+    if(c.kind === 'mistake' && basTheme()){
+      const twm = measure(el).widths[0] || 600;
+      els.push({ type:'xcircle', x: Math.max(120, el.x - twm - 60), y: el.y + 6, r: 34, h: 80, __follow: el });
+    }
+    if(c.kind !== 'title' && !basTheme() && window.SABOURA_STICKERS && !el.__iconDone){
       const icon = window.SABOURA_STICKERS.iconForText(ln.text);
       if(icon){
         const wpx = (measure(el).widths[0] || 400);
@@ -2705,15 +3372,16 @@ function buildScene(lines, allowTitle){
                    size: isize, color: c.color, lw: 5, font: BODY_FONT, weight:'700', __anchor: el });
       }
     }
-    if(c.kind === 'title'){
+    if(c.kind === 'title' && !basTheme()){
       const w = Math.min(1640, measure(el).widths[0] + 24);
       els.push({ type:'underline', x: RIGHT, y: y + elementHeight(el) + 12, w: w, color:'blue', lw:5 });
     }
     y += elementHeight(el) + 26;
   });
+  if(basTheme() && els.length) basLayout(els);
   // توزيع الكتلة على ارتفاع السبورة من 120 لـ800
-  if(els.length){
-    const TOP = 120, BOTTOM = 800;
+  if(els.length && !basTheme()){
+    const TOP = 120, BOTTOM = (basTheme() && pipOnRight()) ? 760 : 800;
     const flow = els.filter(function(e){ return e.type !== 'sticker'; });
     const hs = flow.map(function(e){ return (e.type === 'underline') ? 8 : elementHeight(e); });
     const sumH = hs.reduce(function(a,b){ return a+b; }, 0);
@@ -2751,7 +3419,7 @@ function parseLesson(text){
     const isTitle = /^#/.test(raw);
     if(isTitle && cur.length) { scenes.push(cur); cur = []; }
     cur.push({ text: raw.replace(/^#\s*/, '') });
-    if(cur.length >= 5){ scenes.push(cur); cur = []; }
+    if(cur.length >= 8){ scenes.push(cur); cur = []; }
   });
   if(cur.length) scenes.push(cur);
   return scenes.map(function(group, i){
@@ -2884,6 +3552,44 @@ function addSticker(id){
   scenesToJSON();
   toast('اتضاف: ' + (S.STICKERS[id] ? S.STICKERS[id].n : id));
 }
+function bindBranding(){
+  const btn = document.getElementById('pipBtn');
+  const inp = document.getElementById('pipFile');
+  const clr = document.getElementById('pipClear');
+  const corner = document.getElementById('pipCorner');
+  const size = document.getElementById('pipSize');
+  const bt = document.getElementById('bannerText');
+  const bo = document.getElementById('bannerOn');
+  if(corner) corner.addEventListener('change', function(){ state.pip.corner = corner.value; render(state.t); });
+  if(size) size.addEventListener('input', function(){ state.pip.size = Number(size.value) || 190; render(state.t); });
+  if(bt) bt.addEventListener('input', function(){ state.banner.text = bt.value; render(state.t); });
+  if(bo) bo.addEventListener('change', function(){ state.banner.on = bo.checked; render(state.t); });
+  if(clr) clr.addEventListener('click', function(){ state.pip.src = ''; state.pip.__img = null; render(state.t); toast('الدايرة اتشالت'); });
+  if(btn && inp){
+    btn.addEventListener('click', function(){ inp.value = ''; inp.click(); });
+    inp.addEventListener('change', function(){
+      const f = inp.files && inp.files[0];
+      if(!f) return;
+      const fr = new FileReader();
+      fr.onload = function(){
+        shrinkImage(String(fr.result), 520).then(function(sh){
+          state.pip.src = sh.url;
+          state.pip.__img = null;
+          render(state.t);
+          toast('دايرة المدرّس اتظبطت');
+        });
+      };
+      fr.readAsDataURL(f);
+    });
+  }
+}
+function bindImageButton(){
+  const btn = document.getElementById('imgBtn');
+  const inp = document.getElementById('imgFile');
+  if(!btn || !inp) return;
+  btn.addEventListener('click', function(){ inp.value = ''; inp.click(); });
+  inp.addEventListener('change', function(){ readImageFile(inp.files && inp.files[0]); });
+}
 function buildStickerPanel(){
   const S = window.SABOURA_STICKERS;
   if(!S) return;
@@ -2949,6 +3655,18 @@ function insertTemplate(k){
   if(box) box.textContent = n + ' سطر جاهز. كمّل اللي بعد العلامات واضغط «اعمل الفيديو».';
 }
 function bindBoardAndSpeeds(){
+  const th = document.getElementById('themeSel');
+  if(th){
+    th.value = state.theme || 'classic';
+    th.addEventListener('change', function(){
+      state.theme = th.value;
+      try { localStorage.setItem('saboura.theme', state.theme); } catch(_){}
+      if(state.scenes.length) makeVideoFromLesson();
+      state.dirty = true;
+      render(state.t);
+      toast(state.theme === 'basthalk' ? 'قالب بسطهالك: أبيض نضيف والعنوان أحمر في النص' : 'رجعت لقالب الكراسة');
+    });
+  }
   const bs = document.getElementById('boardSel');
   if(bs){
     bs.value = state.boardStyle || 'ruled';
@@ -3061,8 +3779,14 @@ window.__wb = {
   play: play, pause: pause,
   exportVideo: exportVideo, exportFrames: exportFrames, exportMP4: exportMP4, canMp4: canExportMp4,
   addSticker: function(id){ addSticker(id); },
+  addImage: function(d){ return addImageFromData(d); },
+  setPip: function(d){ state.pip.src = d; state.pip.__img = null; return true; },
+  setBanner: function(txt, start, dur){ state.banner.text = txt; if(start!=null) state.banner.start = start; if(dur!=null) state.banner.dur = dur; return state.banner; },
+  preloadImages: preloadImages,
+  buildTimeline: function(){ buildTimeline(); return state.total; },
   setAudioBuffer: function(b){ state.singleBuffer = b; state.audioMode = "single"; buildTimeline(); renderAudioList(); state.dirty = true; return state.total; },
   scenes: function(){ return state.scenes; },
+  theme: function(t){ state.theme = t; try{ localStorage.setItem('saboura.theme', t); }catch(_){} return state.theme; },
   font: function(f){ el.fontSel.value = f; el.fontSel.dispatchEvent(new Event("change", {bubbles:true})); },
   fontList: function(){ return FONT_LIST; },
   parseLesson: parseLesson,
