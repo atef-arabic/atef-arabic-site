@@ -223,6 +223,14 @@ textarea#json:focus{outline:2px solid rgba(15,118,110,.35);outline-offset:0}
 .qbtn{padding:15px 10px;font-size:16px;font-weight:800;border-radius:14px;min-height:56px}
 .card.soft{background:#f7fafc;border:1px solid var(--line);border-radius:14px;margin-top:14px;padding:12px 14px;
   font-size:14px;line-height:1.9;color:#3c4a5c}
+
+/* ---------- مكتبة الستيكرز ---------- */
+.st-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;padding:10px 12px 14px;overflow:auto}
+.st-cell{display:flex;flex-direction:column;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;
+  border-radius:12px;padding:10px 6px;cursor:pointer;font:inherit}
+.st-cell:hover{border-color:var(--brand);background:#f2fbf9}
+.st-cell svg{width:44px;height:44px}
+.st-cell span{font-size:11.5px;font-weight:700;color:#3c4a5c;text-align:center;line-height:1.3}
 /* ============================================================
    استوديو العاطف — جلد «الورق والحِبر» فوق واجهة الأداة
    (الألوان والخطوط بس؛ كل منطق الأداة زي ما هو)
@@ -303,6 +311,7 @@ input[type=range]::-moz-range-track{background:#e8dfd0}
 
     <div class="tgroup grow">
       <label class="lab" style="font-size:12.5px;color:var(--muted);font-weight:800">الخط</label>
+      <button class="btn" id="stickerBtn" type="button" title="مكتبة الستيكرز">🧩 ستيكرز</button>
       <button class="btn fontbtn" id="fontBtn" type="button" title="مكتبة الخطوط">
         <span class="fb-lab">الخط</span><span id="fontBtnName" class="fb-name">Cairo</span>
       </button>
@@ -377,12 +386,46 @@ input[type=range]::-moz-range-track{background:#e8dfd0}
 ولو عايز سهم اكتب في أول السطر ←"></textarea>
           </div>
           <button class="btn primary big-cta" id="btnMakeVideo" type="button">اعمل الفيديو</button>
+          <div class="row" style="gap:10px;margin:6px 0 10px;flex-wrap:wrap">
+            <span class="lab" style="font-size:13px;font-weight:800;color:var(--muted)">شكل الصفحة</span>
+            <span class="lab" style="font-size:13px;font-weight:800;color:var(--muted)">خط المحتوى</span>
+            <select class="inp" id="bodyFontSel" style="flex:1;min-width:150px">
+              <option value="Noto Naskh Arabic">Naskh — أوضح للقراءة</option>
+              <option value="Aref Ruqaa">عارف رقعة — أقرب لخط الإيد</option>
+            </select>
+            <span class="lab" style="font-size:13px;font-weight:800;color:var(--muted)">شكل الصفحة</span>
+            <select class="inp" id="boardSel" style="flex:1;min-width:150px">
+              <option value="ruled">ورق مسطر</option>
+              <option value="paper">ورق كراسة</option>
+              <option value="grid">ورق مربعات</option>
+              <option value="graph">مخطط هندسي</option>
+              <option value="plain">سبورة بيضا</option>
+              <option value="chalk">سبورة خضرا</option>
+            </select>
+          </div>
+          <div class="row" style="gap:12px;margin:6px 0 10px;flex-wrap:wrap">
+            <label style="flex:1;min-width:140px;font-size:12.5px;font-weight:800;color:var(--muted)">سرعة الكتابة
+              <input type="range" id="writeSpeed" min="0.5" max="2" step="0.1" value="1" style="width:100%">
+            </label>
+            <label style="flex:1;min-width:140px;font-size:12.5px;font-weight:800;color:var(--muted)">سرعة الصوت
+              <input type="range" id="audioSpeed" min="0.5" max="2" step="0.1" value="1" style="width:100%">
+            </label>
+          </div>
           <div class="quick">
             <button class="btn qbtn" id="qArrow" type="button">حط سهم</button>
             <button class="btn qbtn" id="qRed" type="button">علّم بالأحمر</button>
             <button class="btn qbtn" id="qTable" type="button">اعمل جدول</button>
             <button class="btn qbtn" id="qFont" type="button">غيّر الخط</button>
             <button class="btn qbtn ghost" id="qClear" type="button">امسح السبورة</button>
+          </div>
+          <div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap" id="tplRow">
+            <span class="lab" style="font-size:13px;font-weight:800;color:var(--muted);width:100%">قوالب كتابة</span>
+            <button class="btn small" type="button" data-tpl="lesson">عنوان درس</button>
+            <button class="btn small" type="button" data-tpl="rule">قاعدة</button>
+            <button class="btn small" type="button" data-tpl="example">مثال</button>
+            <button class="btn small" type="button" data-tpl="irab">إعراب</button>
+            <button class="btn small" type="button" data-tpl="summary">ملخص</button>
+            <button class="btn small" type="button" data-tpl="poem">بيت شعر</button>
           </div>
           <div class="card soft" id="lessonSummary">لسه مفيش درس. اكتب النص فوق وبعدين اضغط «اعمل الفيديو».</div>
         </section>
@@ -475,7 +518,26 @@ input[type=range]::-moz-range-track{background:#e8dfd0}
   </div>
 </div>
 
+<div class="fontPanel" id="stickerPanel" hidden>
+  <div class="fp-card" style="width:min(860px,100%)">
+    <div class="fp-head">
+      <div class="fp-tabs" id="stTabs">
+        <button class="fp-tab on" type="button" data-c="char">شخصيات</button>
+        <button class="fp-tab" type="button" data-c="icon">أيقونات</button>
+        <button class="fp-tab" type="button" data-c="arr">أسهم</button>
+        <button class="fp-tab" type="button" data-c="orn">زخارف</button>
+      </div>
+      <button class="fp-close" id="stClose" type="button" aria-label="إغلاق">✕</button>
+    </div>
+    <div style="padding:8px 12px 0">
+      <input class="inp" id="stSearch" placeholder="دوّر بالاسم… مثال: لمبة، كتاب، سهم" style="width:100%;padding:10px 12px;font-size:15px">
+    </div>
+    <div class="st-grid" id="stGrid"></div>
+  </div>
+</div>
+
 <script src="mp4-muxer.min.js"></script>
+<script src="stickers.js"></script>
 <script>
 /* ============================================================
    سبورة عربية — أداة فيديو سبورة بيضاء بكتابة يدوية عربية
@@ -555,9 +617,13 @@ const scratch = document.createElement('canvas');
 const sctx = scratch.getContext('2d');
 
 /* ---------- أدوات عامة ---------- */
+const CHALK_COLORS = { black:'#f4f7f5', blue:'#bfe3ff', red:'#ffb3ab', green:'#b6f0c4' };
 function colorOf(c){
+  const chalky = (state.boardStyle === 'chalk' || state.boardStyle === 'green');
+  const key = String(c == null ? 'black' : c).trim().toLowerCase();
+  if(chalky && CHALK_COLORS[key]) return CHALK_COLORS[key];
   if(!c) return COLORS.black;
-  const k = String(c).trim().toLowerCase();
+  const k = key;
   if(COLORS[k]) return COLORS[k];
   const ar = { 'أسود':COLORS.black,'ازرق':COLORS.blue,'أزرق':COLORS.blue,'احمر':COLORS.red,'أحمر':COLORS.red,'اخضر':COLORS.green,'أخضر':COLORS.green };
   if(ar[k]) return ar[k];
@@ -617,6 +683,7 @@ function elementHeight(el){
   if(t==='circle') return (el.r ? el.r*2 : (el.h||360));
   if(t==='stick')  return el.h || 420;
   if(t==='image')  return el.h || 300;
+  if(t==='sticker') return el.size || 220;
   if(t==='line'||t==='arrow'||t==='underline') return 60;
   return Math.abs(el.h || 220);
 }
@@ -632,11 +699,28 @@ function tableData(el){
 }
 
 /* ---------- كاش رسم النص (الشيبنج والوصل يتعمل في المتصفح مرة واحدة) ---------- */
+
+function hexToRgb(c){
+  const s2 = String(c || '#1b1b1b').trim();
+  if(s2[0] === '#'){
+    const h = s2.length === 4 ? s2.replace(/#(.)(.)(.)/, '#$1$1$2$2$3$3') : s2;
+    const n = parseInt(h.slice(1), 16);
+    return ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255);
+  }
+  const m = s2.match(/(\d+)\D+(\d+)\D+(\d+)/);
+  return m ? (m[1] + ',' + m[2] + ',' + m[3]) : '27,27,27';
+}
+
+function hashSeed(a, b, c){
+  let h = (a * 73856093) ^ (b * 19349663) ^ (c * 83492791);
+  h = (h ^ (h >>> 13)) >>> 0;
+  return h / 4294967295;
+}
 function textCache(el){
   if(el.__tc) return el.__tc;
   const m = measure(el);
   const size = m.size;
-  const pad = Math.ceil(size * 1.15);
+  const pad = Math.ceil(size * 1.35);
   const blockW = Math.max(m.w, 10);
   const cw = Math.ceil(blockW + pad*2);
   const ch = Math.ceil(m.lines.length*m.lineH + pad*2);
@@ -647,11 +731,58 @@ function textCache(el){
   g.textAlign = 'right';
   g.textBaseline = 'middle';
   g.font = fontStr(size, el.weight, el.font);
-  g.fillStyle = colorOf(el.color);
-  m.lines.forEach(function(ln, i){
-    g.fillText(ln, cw - pad, pad + i*m.lineH + m.lineH/2);
+
+  // قياس المسافة بين الكلمات في نفس الخط
+  g.save(); g.font = fontStr(size, el.weight, el.font);
+  const spaceW = g.measureText('\u00A0').width || size*0.26;
+  g.restore();
+
+  const keyBase = (String(el.content||'').length * 131) + Math.round(size);
+  const lineWidths = [];
+  m.lines.forEach(function(ln, li){
+    const words = String(ln).split(/\s+/).filter(function(w){ return w.length; });
+    let x = cw - pad;
+    const lineY = pad + li*m.lineH + m.lineH/2;
+    words.forEach(function(w, wi){
+      const ww = g.measureText(w).width;
+      const r1 = hashSeed(keyBase + li*17, wi*7, 3);
+      const r2 = hashSeed(keyBase + li*23, wi*11, 5);
+      const r3 = hashSeed(keyBase + li*29, wi*13, 7);
+      const r4 = hashSeed(keyBase + li*31, wi*17, 11);
+      const rot = (r1 - 0.5) * 0.105;                    // ±3°
+      const scl = 1 + (r2 - 0.5) * 0.05;                 // ±2.5%
+      const dy  = (r3 - 0.5) * 3.4 + (li % 2 ? 1.1 : -0.9);
+      const alpha = 0.93 + r4 * 0.05;                    // 93–98%
+      g.save();
+      g.globalAlpha = alpha;
+      g.translate(x - ww/2, lineY + dy);
+      g.rotate(rot);
+      g.scale(scl, scl);
+      const col = colorOf(el.color);
+      if(ww > 24){
+        const gr = g.createLinearGradient(-ww/2, 0, ww/2, 0);
+        const base = hexToRgb(col);
+        const t = Math.min(0.18, 10/ww);
+        gr.addColorStop(0, 'rgba(' + base + ',0.62)');
+        gr.addColorStop(t, 'rgba(' + base + ',1)');
+        gr.addColorStop(1 - t, 'rgba(' + base + ',1)');
+        gr.addColorStop(1, 'rgba(' + base + ',0.62)');
+        g.fillStyle = gr;
+      } else {
+        g.fillStyle = col;
+      }
+      g.fillText(w, ww/2, 0);
+      // حبر مبلول: نسخة خفيفة منزاحة قليلًا
+      g.globalAlpha = alpha * 0.22;
+      g.fillText(w, ww/2 + 0.7, 0.7);
+      g.restore();
+      const gap = spaceW * (0.84 + r1 * 0.42);
+      x -= (ww * scl + gap);
+    });
+    lineWidths.push(Math.max(10, cw - pad - x));
   });
-  // حدود الكلمات (للكشف كلمة كلمة)
+
+  const widths = lineWidths;
   const words = m.lines.map(function(ln){
     const out = [];
     const re = /\S+/g; let mm;
@@ -662,7 +793,7 @@ function textCache(el){
     return out;
   });
   el.__tc = { canvas:c, cw:cw, ch:ch, pad:pad, lineH:m.lineH, size:size,
-              widths:m.widths, lines:m.lines, words:words };
+              widths:widths, lines:m.lines, words:words };
   return el.__tc;
 }
 
@@ -869,20 +1000,60 @@ function drawImageEl(ctx, el, p){
 }
 
 /* ---------- خلفية السبورة: صفحة كراسة مسطرة ---------- */
-function drawBoardBg(g){
-  g.fillStyle = '#ffffff';
-  g.fillRect(0, 0, W, H);
-  if(state.boardStyle === 'plain') return;
-  g.save();
-  g.strokeStyle = '#e6edf6';
-  g.lineWidth = 2;
-  const top = 150, step = 108;
-  for(let y = top; y < H - 40; y += step){
-    g.beginPath(); g.moveTo(70, y); g.lineTo(W - 70, y); g.stroke();
+
+let grainTile = null;
+function paperGrain(g){
+  if(!grainTile){
+    const t = document.createElement('canvas'); t.width = t.height = 128;
+    const tg = t.getContext('2d');
+    const img = tg.createImageData(128,128);
+    for(let i=0;i<img.data.length;i+=4){
+      const v = 120 + Math.random()*120;
+      img.data[i] = img.data[i+1] = img.data[i+2] = v;
+      img.data[i+3] = Math.random() < 0.5 ? 10 : 0;
+    }
+    tg.putImageData(img,0,0);
+    grainTile = t;
   }
-  g.strokeStyle = '#f2d6d6';
-  g.lineWidth = 2.5;
-  g.beginPath(); g.moveTo(W - 70, 70); g.lineTo(W - 70, H - 50); g.stroke();
+  const pat = g.createPattern(grainTile, 'repeat');
+  if(!pat) return;
+  g.save(); g.globalAlpha = 0.5; g.fillStyle = pat; g.fillRect(0,0,W,H); g.restore();
+}
+
+function drawBoardBg(g){
+  const st = state.boardStyle || 'ruled';
+  const inkDark = (st === 'chalk' || st === 'green');
+  g.fillStyle = st === 'chalk' || st === 'green' ? '#1f4636'
+               : st === 'paper' ? '#fbf7ee'
+               : st === 'graph' ? '#fbfdff' : '#ffffff';
+  g.fillRect(0, 0, W, H);
+  paperGrain(g);
+  g.save();
+  if(st === 'plain' || st === 'chalk'){ g.restore(); return; }
+  if(st === 'grid' || st === 'graph'){
+    g.strokeStyle = st === 'graph' ? '#dbe8f5' : '#e8eef6';
+    g.lineWidth = st === 'graph' ? 1.4 : 1.8;
+    const step = st === 'graph' ? 48 : 64;
+    for(let x = 60; x < W - 40; x += step){ g.beginPath(); g.moveTo(x, 60); g.lineTo(x, H - 40); g.stroke(); }
+    for(let y = 60; y < H - 40; y += step){ g.beginPath(); g.moveTo(60, y); g.lineTo(W - 40, y); g.stroke(); }
+    if(st === 'graph'){
+      g.strokeStyle = '#c9dcef'; g.lineWidth = 2.4;
+      for(let x = 60; x < W - 40; x += step*5){ g.beginPath(); g.moveTo(x, 60); g.lineTo(x, H - 40); g.stroke(); }
+      for(let y = 60; y < H - 40; y += step*5){ g.beginPath(); g.moveTo(60, y); g.lineTo(W - 40, y); g.stroke(); }
+    }
+  } else {
+    g.strokeStyle = st === 'paper' ? '#e8dfcc' : '#e6edf6';
+    g.lineWidth = 2;
+    const top = 150, step = 108;
+    for(let y = top; y < H - 40; y += step){
+      g.beginPath(); g.moveTo(70, y); g.lineTo(W - 70, y); g.stroke();
+    }
+    if(st === 'ruled' || st === 'paper'){
+      g.strokeStyle = st === 'paper' ? '#e6cfcf' : '#f2d6d6';
+      g.lineWidth = 2.5;
+      g.beginPath(); g.moveTo(W - 70, 70); g.lineTo(W - 70, H - 50); g.stroke();
+    }
+  }
   g.restore();
 }
 
@@ -890,6 +1061,7 @@ function drawBoardBg(g){
 function drawElement(ctx, el, p, idx){
   const t = el.type || 'text';
   if(t === 'text')  return drawText(ctx, el, p);
+  if(t === 'sticker' && window.SABOURA_STICKERS) return window.SABOURA_STICKERS.drawStickerEl(ctx, el, p);
   if(t === 'image') return drawImageEl(ctx, el, p);
   if(t === 'table') return { tip: drawTable(ctx, el, p, idx+1) };
   const strokes = shapeStrokes(el, idx+1);
@@ -2060,7 +2232,7 @@ document.getElementById('btnExport').addEventListener('click', function(){
   if(mp4){
     openModal('تصدير فيديو MP4',
       'التصدير بيتم أسرع من الوقت الحقيقي وبصيغة MP4 اللي بتتفتح في واتساب وفي أي مشغل. الملف بينزل في التحميلات.',
-      '<div class="note">الصيغة: <span style="direction:ltr;display:inline-block">MP4 (H.264' + (audioSegments().length ? ' + AAC صوت' : '') + ')</span> · 30 إطار/ثانية · 1920×1080</div>',
+      '<div class="note">الصيغة: <span style="direction:ltr;display:inline-block">MP4 (H.264' + (audioSegments().length ? ' + AAC صوت' : '') + ')</span> · 30 إطار/ثانية · <span style="direction:ltr;display:inline-block">1920×1080</span></div>',
       'ابدأ التصدير',
       async function(){
         document.getElementById('mSub').textContent = 'بيتصدّر دلوقتي — استنى شوية.';
@@ -2159,11 +2331,14 @@ function init(){
   el.json.value = JSON.stringify(DEFAULT_SCENES, null, 2);
   setHandImage(HAND_DEFAULT);
   buildHandPresets();
-  if(HANDS && HANDS.length){ HANDS.forEach(function(hd){ hd.scale = 0.42; hd.dy = 62; }); state.hand.id = HANDS[0].id; state.hand.tip = {x:HANDS[0].tip.x, y:HANDS[0].tip.y};
+  if(HANDS && HANDS.length){ HANDS.forEach(function(hd){ hd.scale = 0.35; hd.dy = 96; }); state.hand.id = HANDS[0].id; state.hand.tip = {x:HANDS[0].tip.x, y:HANDS[0].tip.y};
     state.hand.scale = HANDS[0].scale; state.hand.dx = HANDS[0].dx; state.hand.dy = HANDS[0].dy;
     setHandImage(HANDS[0].src, false); markActiveHand(); }
   buildFontPicker();
+  if(window.SABOURA_STICKERS && window.SABOURA_STICKERS.setColorResolver) window.SABOURA_STICKERS.setColorResolver(colorOf);
+  buildStickerPanel();
   bindLesson();
+  bindBoardAndSpeeds();
   state.font = el.fontSel.value || 'Cairo';
   applyJSON();
   renderAudioList();
@@ -2257,8 +2432,9 @@ function pickFont(f){
    ============================================================ */
 const LESSON_FONT = 'Noto Naskh Arabic';
 const RIGHT = 1840;          // هامش ٨٠ بكسل من اليمين
-const TITLE_FONT = 'Noto Naskh Arabic';
+const TITLE_FONT = 'Aref Ruqaa';
 const BODY_FONT = 'Noto Naskh Arabic';
+let BODY_FONT_CUR = localStorage.getItem('saboura.bodyFont') || 'Noto Naskh Arabic';
 
 function lessonLines(text){
   return String(text || '').split(/\n+/).map(function(l){ return l.trim(); }).filter(function(l){ return l.length; });
@@ -2283,7 +2459,7 @@ function wrapLine(txt, size, maxW){
 
 function classifyLine(line, isFirst){
   const t = line.trim();
-  if(isFirst) return { kind:'title', color:'black', size:76 };
+  if(isFirst) return { kind:'title', color:'black', size:88 };
   if(/^←/.test(t) || /^(سهم|حط سهم)/.test(t)) return { kind:'arrow', color:'red', size:56 };
   if(t.indexOf('|') > -1) return { kind:'table', color:'black', size:44 };
   if(/^(غلط|غلطة|خطأ|خطا)/.test(t)) return { kind:'mistake', color:'red', size:50 };
@@ -2293,11 +2469,11 @@ function classifyLine(line, isFirst){
   return { kind:'body', color:'blue', size:50 };
 }
 
-function buildScene(lines){
+function buildScene(lines, allowTitle){
   const els = [];
   let y = 96;
   lines.forEach(function(ln, i){
-    const c = classifyLine(ln.text, i === 0 && ln.text.indexOf('|') === -1);
+    const c = classifyLine(ln.text, i === 0 && allowTitle !== false && ln.text.indexOf('|') === -1);
     if(c.kind === 'arrow'){
       const from = els.length ? els[els.length-1] : null;
       const baseY = from ? from.y + elementHeight(from) + 30 : y;
@@ -2314,10 +2490,19 @@ function buildScene(lines){
       y += (t.h || 220) + 40;
       return;
     }
-    const wrapped = wrapLine(ln.text, c.size, 1440).join('\n');
+    let src = ln.text;
+    if(c.kind === 'title') src = src.replace(/[\u064B-\u0652\u0670]/g, '');   // العنوان من غير تشكيل
+    const wrapped = wrapLine(src, c.size, 1440).join('\n');
     const el = { type:'text', content: wrapped, x: RIGHT, y: y, size: c.size, color: c.color, weight: '700',
-                 font: state.userPickedFont ? state.font : (c.kind === 'title' ? TITLE_FONT : BODY_FONT) };
+                 font: state.userPickedFont ? state.font : (c.kind === 'title' ? TITLE_FONT : BODY_FONT_CUR) };
     els.push(el);
+    if(c.kind !== 'title' && window.SABOURA_STICKERS && !el.__iconDone){
+      const icon = window.SABOURA_STICKERS.iconForText(ln.text);
+      if(icon){
+        els.push({ type:'sticker', content: icon, x: RIGHT - 640, y: y, size: 130, color: c.color, lw: 5,
+                   font: BODY_FONT, weight:'700' });
+      }
+    }
     if(c.kind === 'title'){
       const w = Math.min(1640, measure(el).widths[0] + 24);
       els.push({ type:'underline', x: RIGHT, y: y + elementHeight(el) + 12, w: w, color:'blue', lw:5 });
@@ -2347,15 +2532,14 @@ function parseLesson(text){
   const scenes = [];
   let cur = [];
   lines.forEach(function(raw){
-    const special = /\|/.test(raw) || /^(غلط|غلطة|خطأ|خطا|الصواب|الصح|مثال|أمثلة|امثلة|القاعدة|قاعدة|تعريف|←)/.test(raw);
-    const isTitle = !special && (/^(#|درس\s|عنوان)/.test(raw) || (raw.length <= 42 && !/[.،؛]$/.test(raw) && cur.length >= 3));
+    const isTitle = /^#/.test(raw);
     if(isTitle && cur.length) { scenes.push(cur); cur = []; }
     cur.push({ text: raw.replace(/^#\s*/, '') });
     if(cur.length >= 5){ scenes.push(cur); cur = []; }
   });
   if(cur.length) scenes.push(cur);
   return scenes.map(function(group, i){
-    const els = buildScene(group);
+    const els = buildScene(group, i === 0);
     let t = 0;
     const PEN_PX_PER_SEC = 430;
     els.forEach(function(el){
@@ -2464,6 +2648,139 @@ function bindLesson(){
   });
 }
 
+/* ---------- مكتبة الستيكرز ---------- */
+function addSticker(id){
+  const S = window.SABOURA_STICKERS;
+  if(!S || !state.scenes.length){ toast('اعمل مشهد الأول، وبعدها ضيف الستيكر.'); return; }
+  const sc = state.scenes[state.activeScene] || state.scenes[0];
+  const last = sc.elements.length ? sc.elements[sc.elements.length - 1] : null;
+  const size = 200;
+  let x = RIGHT, y = 120;
+  if(last){
+    y = last.y + (last.type === 'text' ? elementHeight(last) : 40) + 30;
+    if(y > H - size - 40) y = H - size - 40;
+    x = RIGHT - 520;
+  }
+  let t0 = 0;
+  sc.elements.forEach(function(e){ t0 = Math.max(t0, (e.start||0) + (e.duration||1)); });
+  sc.elements.push({ type:'sticker', content:id, x:x, y:y, size:size, color:'black', lw:6,
+                     start: Math.round(t0*10)/10, duration: 1.6 });
+  scenesToJSON();
+  toast('اتضاف: ' + (S.STICKERS[id] ? S.STICKERS[id].n : id));
+}
+function buildStickerPanel(){
+  const S = window.SABOURA_STICKERS;
+  if(!S) return;
+  const grid = document.getElementById('stGrid');
+  const search = document.getElementById('stSearch');
+  const tabs = Array.prototype.slice.call(document.querySelectorAll('#stTabs .fp-tab'));
+  let cat = 'char';
+  function paint(){
+    const q = (search.value || '').trim();
+    grid.innerHTML = '';
+    Object.keys(S.STICKERS).forEach(function(id){
+      const it = S.STICKERS[id];
+      if(q){ if((it.n + ' ' + id).indexOf(q) === -1) return; }
+      else if(it.c !== cat) return;
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'st-cell'; b.title = it.n;
+      b.innerHTML = '<svg viewBox="0 0 24 24"><path d="' + it.d + '" fill="none" stroke="#16202e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>' + it.n + '</span>';
+      b.addEventListener('click', function(){
+        addSticker(id);
+        document.getElementById('stickerPanel').hidden = true;
+      });
+      grid.appendChild(b);
+    });
+  }
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){
+      tabs.forEach(function(x){ x.classList.remove('on'); });
+      t.classList.add('on'); cat = t.getAttribute('data-c'); search.value = ''; paint();
+    });
+  });
+  search.addEventListener('input', paint);
+  document.getElementById('stickerBtn').addEventListener('click', function(){
+    document.getElementById('stickerPanel').hidden = false;
+    paint();
+  });
+  document.getElementById('stClose').addEventListener('click', function(){
+    document.getElementById('stickerPanel').hidden = true;
+  });
+  document.getElementById('stickerPanel').addEventListener('click', function(e){
+    if(e.target && e.target.id === 'stickerPanel') this.hidden = true;
+  });
+  paint();
+}
+
+/* ---------- شكل الصفحة + السرعات + القوالب ---------- */
+const TPL = {
+  lesson:  'عنوان الدرس\nالقاعدة: \nمثال: \nغلطة شائعة: \nالصواب: ',
+  rule:    'القاعدة: ',
+  example: 'مثال: ',
+  irab:    'إعراب: الكلمة|الإعراب|العلامة\n| | ',
+  summary: 'ملخص: \nأهم نقطة: ',
+  poem:    'البيت الأول\nالبيت الثاني'
+};
+function insertTemplate(k){
+  const ta = document.getElementById('lessonText');
+  if(!ta) return;
+  const txt = TPL[k] || '';
+  ta.value = ta.value ? (ta.value.replace(/\s*$/, '') + '\n' + txt) : txt;
+  ta.focus();
+  ta.selectionStart = ta.selectionEnd = ta.value.length;
+  const n = lessonLines(ta.value).length;
+  const box = document.getElementById('lessonSummary');
+  if(box) box.textContent = n + ' سطر جاهز. كمّل اللي بعد العلامات واضغط «اعمل الفيديو».';
+}
+function bindBoardAndSpeeds(){
+  const bs = document.getElementById('boardSel');
+  if(bs){
+    bs.value = state.boardStyle || 'ruled';
+    bs.addEventListener('change', function(){
+      state.boardStyle = bs.value;
+      state.dirty = true;
+      render(state.t);
+    });
+  }
+  const bf = document.getElementById('bodyFontSel');
+  if(bf){
+    bf.value = BODY_FONT_CUR;
+    bf.addEventListener('change', function(){
+      BODY_FONT_CUR = bf.value;
+      try { localStorage.setItem('saboura.bodyFont', BODY_FONT_CUR); } catch(_){}
+      loadFonts(BODY_FONT_CUR).then(function(){
+        if(state.scenes.length){ makeVideoFromLesson(); }
+        toast('خط المحتوى: ' + BODY_FONT_CUR);
+      });
+    });
+  }
+  const ws = document.getElementById('writeSpeed');
+  if(ws) ws.addEventListener('change', function(){
+    const k = 1 / (parseFloat(ws.value) || 1);      // أسرع = مدة أقل
+    const sc = state.scenes;
+    if(!sc.length) return;
+    sc.forEach(function(s){ s.elements.forEach(function(e){ e.duration = Math.max(0.3, e.duration * k); }); });
+    scenesToJSON();
+    toast('سرعة الكتابة: ' + ws.value + '×');
+  });
+  const as = document.getElementById('audioSpeed');
+  if(as) as.addEventListener('change', function(){
+    const k = parseFloat(as.value) || 1;
+    const list = audioSegments();
+    if(!list.length){ toast('مفيش صوت متعلّق، ارفع ملف من تاب الصوت الأول.'); return; }
+    const target = list[0].buffer.duration * k;
+    const sum = state.scenes.reduce(function(a,s){ return a + s.elements.reduce(function(b,e){ return b + e.duration; },0); }, 0);
+    if(!sum) return;
+    const f = target / sum;
+    state.scenes.forEach(function(s){ s.elements.forEach(function(e){ e.start *= f; e.duration *= f; }); });
+    scenesToJSON();
+    toast('مزامنة الصوت: ' + as.value + '×');
+  });
+  document.querySelectorAll('#tplRow button[data-tpl]').forEach(function(b){
+    b.addEventListener('click', function(){ insertTemplate(b.getAttribute('data-tpl')); });
+  });
+}
+
 /* ---------- واجهة اختبار/أتمتة (بتستخدم في تجربة البراوزر) ---------- */
 window.__wb = {
   state: state,
@@ -2473,6 +2790,7 @@ window.__wb = {
   renderAt: function(t){ state.t = clamp(t, 0, state.total); state.dirty = true; updateProgressUI(); render(state.t); },
   play: play, pause: pause,
   exportVideo: exportVideo, exportFrames: exportFrames, exportMP4: exportMP4, canMp4: canExportMp4,
+  addSticker: function(id){ addSticker(id); },
   setAudioBuffer: function(b){ state.singleBuffer = b; state.audioMode = "single"; buildTimeline(); renderAudioList(); state.dirty = true; return state.total; },
   scenes: function(){ return state.scenes; },
   font: function(f){ el.fontSel.value = f; el.fontSel.dispatchEvent(new Event("change", {bubbles:true})); },
@@ -2496,7 +2814,6 @@ init();
 (function(){
   try{
     var id = new URLSearchParams(location.search).get('ex');
-    if(window.__wb && window.__wb.font){ try{ window.__wb.font('Noto Naskh Arabic'); }catch(e){} }
     if(!id || !window.WB_EXAMPLES || !window.__wb) return;
     var ex = null;
     for(var i=0;i<window.WB_EXAMPLES.length;i++){ if(window.WB_EXAMPLES[i].id === id){ ex = window.WB_EXAMPLES[i]; break; } }
