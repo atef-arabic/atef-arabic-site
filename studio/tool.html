@@ -312,6 +312,7 @@ input[type=range]::-moz-range-track{background:#e8dfd0}
     <div class="tgroup grow">
       <label class="lab" style="font-size:12.5px;color:var(--muted);font-weight:800">الخط</label>
       <button class="btn" id="stickerBtn" type="button" title="مكتبة الستيكرز">🧩 ستيكرز</button>
+      <button class="btn" id="shapeBtn" type="button" title="الأشكال">✏️ أشكال</button>
       <button class="btn fontbtn" id="fontBtn" type="button" title="مكتبة الخطوط">
         <span class="fb-lab">الخط</span><span id="fontBtnName" class="fb-name">Cairo</span>
       </button>
@@ -387,7 +388,6 @@ input[type=range]::-moz-range-track{background:#e8dfd0}
           </div>
           <button class="btn primary big-cta" id="btnMakeVideo" type="button">اعمل الفيديو</button>
           <div class="row" style="gap:10px;margin:6px 0 10px;flex-wrap:wrap">
-            <span class="lab" style="font-size:13px;font-weight:800;color:var(--muted)">شكل الصفحة</span>
             <span class="lab" style="font-size:13px;font-weight:800;color:var(--muted)">خط المحتوى</span>
             <select class="inp" id="bodyFontSel" style="flex:1;min-width:150px">
               <option value="Noto Naskh Arabic">Naskh — أوضح للقراءة</option>
@@ -403,13 +403,15 @@ input[type=range]::-moz-range-track{background:#e8dfd0}
               <option value="chalk">سبورة خضرا</option>
             </select>
           </div>
-          <div class="row" style="gap:12px;margin:6px 0 10px;flex-wrap:wrap">
-            <label style="flex:1;min-width:140px;font-size:12.5px;font-weight:800;color:var(--muted)">سرعة الكتابة
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:10px 0 14px">
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <span style="font-size:13px;font-weight:800;color:var(--muted)">سرعة الكتابة</span>
               <input type="range" id="writeSpeed" min="0.5" max="2" step="0.1" value="1" style="width:100%">
-            </label>
-            <label style="flex:1;min-width:140px;font-size:12.5px;font-weight:800;color:var(--muted)">سرعة الصوت
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <span style="font-size:13px;font-weight:800;color:var(--muted)">سرعة الصوت</span>
               <input type="range" id="audioSpeed" min="0.5" max="2" step="0.1" value="1" style="width:100%">
-            </label>
+            </div>
           </div>
           <div class="quick">
             <button class="btn qbtn" id="qArrow" type="button">حط سهم</button>
@@ -533,6 +535,16 @@ input[type=range]::-moz-range-track{background:#e8dfd0}
       <input class="inp" id="stSearch" placeholder="دوّر بالاسم… مثال: لمبة، كتاب، سهم" style="width:100%;padding:10px 12px;font-size:15px">
     </div>
     <div class="st-grid" id="stGrid"></div>
+  </div>
+</div>
+
+<div class="fontPanel" id="shapePanel" hidden>
+  <div class="fp-card" style="width:min(620px,100%)">
+    <div class="fp-head">
+      <div class="fp-tabs"><button class="fp-tab on" type="button">أشكال كبيرة</button></div>
+      <button class="fp-close" id="shClose" type="button" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="st-grid" id="shGrid" style="grid-template-columns:repeat(auto-fill,minmax(110px,1fr))"></div>
   </div>
 </div>
 
@@ -682,6 +694,9 @@ function elementHeight(el){
   if(t==='table') return el.h || 110*tableRows(el);
   if(t==='circle') return (el.r ? el.r*2 : (el.h||360));
   if(t==='stick')  return el.h || 420;
+  if(t==='star')   return (el.r ? el.r*2 : 260);
+  if(t==='bracket'||t==='arc') return el.h || 300;
+  if(t==='tick'||t==='crossmark') return el.h || 160;
   if(t==='image')  return el.h || 300;
   if(t==='sticker') return el.size || 220;
   if(t==='line'||t==='arrow'||t==='underline') return 60;
@@ -868,6 +883,40 @@ function shapeStrokes(el, seed){
   if(t === 'underline'){
     const w = el.w != null ? el.w : 620;
     return [ jitterLine(x, y, x - w, y, 0.8, rnd, 4) ];
+  }
+  if(t === 'tick' || t === 'crossmark'){
+    const w = el.w != null ? el.w : 220, h = el.h != null ? el.h : 160;
+    if(t === 'tick'){
+      return [ [ {x:x, y:y + h*0.55}, {x:x - w*0.34, y:y + h*0.95}, {x:x - w, y:y + h*0.1} ] ];
+    }
+    return [ [ {x:x, y:y}, {x:x - w, y:y + h} ], [ {x:x - w, y:y}, {x:x, y:y + h} ] ];
+  }
+  if(t === 'star'){
+    const r = el.r || (el.w ? el.w/2 : 130);
+    const pts = [];
+    for(let i=0;i<=10;i++){
+      const ang = -Math.PI/2 + i*Math.PI/5;
+      const rr = (i % 2 === 0) ? r : r*0.42;
+      pts.push({ x: x - Math.cos(ang)*rr, y: y + r + Math.sin(ang)*rr });
+    }
+    return [ pts ];
+  }
+  if(t === 'bracket'){
+    const w = el.w != null ? el.w : 60, h = el.h != null ? el.h : 320;
+    const right = [
+      {x: x, y: y}, {x: x - w*0.6, y: y + h*0.12}, {x: x - w*0.6, y: y + h*0.88}, {x: x, y: y + h}
+    ];
+    const left = right.map(function(pt){ return { x: pt.x - (el.gap || 520), y: pt.y }; });
+    return el.single ? [ right ] : [ right, left ];
+  }
+  if(t === 'arc'){
+    const w = el.w != null ? el.w : 420, h = el.h != null ? el.h : 220;
+    const pts = [];
+    for(let i=0;i<=24;i++){
+      const k = i/24;
+      pts.push({ x: x - w*k, y: y + Math.sin(Math.PI*k) * -h });
+    }
+    return [ pts ];
   }
   if(t === 'stick'){
     const h = el.h || 420, r = h*0.13;
@@ -2337,6 +2386,7 @@ function init(){
   buildFontPicker();
   if(window.SABOURA_STICKERS && window.SABOURA_STICKERS.setColorResolver) window.SABOURA_STICKERS.setColorResolver(colorOf);
   buildStickerPanel();
+  buildShapePanel();
   bindLesson();
   bindBoardAndSpeeds();
   state.font = el.fontSel.value || 'Cairo';
@@ -2499,8 +2549,12 @@ function buildScene(lines, allowTitle){
     if(c.kind !== 'title' && window.SABOURA_STICKERS && !el.__iconDone){
       const icon = window.SABOURA_STICKERS.iconForText(ln.text);
       if(icon){
-        els.push({ type:'sticker', content: icon, x: RIGHT - 640, y: y, size: 130, color: c.color, lw: 5,
-                   font: BODY_FONT, weight:'700' });
+        const wpx = (measure(el).widths[0] || 400);
+        const isize = 120;
+        els.push({ type:'sticker', content: icon,
+                   x: Math.max(90, RIGHT - wpx - 24 - isize),
+                   y: el.y + Math.max(0, (elementHeight(el) - isize) / 2),
+                   size: isize, color: c.color, lw: 5, font: BODY_FONT, weight:'700', __anchor: el });
       }
     }
     if(c.kind === 'title'){
@@ -2512,15 +2566,29 @@ function buildScene(lines, allowTitle){
   // توزيع الكتلة على ارتفاع السبورة من 120 لـ800
   if(els.length){
     const TOP = 120, BOTTOM = 800;
-    const hs = els.map(function(e){ return (e.type === 'underline') ? 8 : elementHeight(e); });
+    const flow = els.filter(function(e){ return e.type !== 'sticker'; });
+    const hs = flow.map(function(e){ return (e.type === 'underline') ? 8 : elementHeight(e); });
     const sumH = hs.reduce(function(a,b){ return a+b; }, 0);
-    const gaps = Math.max(0, els.length - 1);
+    const gaps = Math.max(0, flow.length - 1);
     let gap = gaps ? (BOTTOM - TOP - sumH) / gaps : 0;
     gap = Math.max(24, Math.min(96, gap));
     let y = TOP;
-    els.forEach(function(e, i){
+    flow.forEach(function(e, i){
       e.y = Math.round(y);
       y += hs[i] + gap;
+    });
+    // الستيكرز بتتحرك مع السطر اللي جابها
+    els.forEach(function(e){
+      if(e.type !== 'sticker') return;
+      const a = e.__anchor;
+      const sz = e.size || 120;
+      if(a){
+        e.y = Math.round(a.y + Math.max(0, (elementHeight(a) - sz)/2));
+        const wpx = measure(a).widths[0] || 400;
+        e.x = Math.max(90, RIGHT - wpx - 24 - sz);
+      } else if(e.y > 780){
+        e.y = 780;
+      }
     });
   }
   return els;
@@ -2558,7 +2626,7 @@ function scenesToJSON(){
   // نشيل الكاشات قبل التحويل لـJSON لأنها بتخرّب الرسم بعد كده
   const clean = state.scenes.map(function(sc){
     return { narration: sc.narration || '', audio: sc.audio || '', elements: (sc.elements || []).map(function(e){
-      const o = {}; Object.keys(e).forEach(function(k){ if(k !== '__tc' && k !== '__img') o[k] = e[k]; }); return o;
+      const o = {}; Object.keys(e).forEach(function(k){ if(k !== '__tc' && k !== '__img' && k !== '__anchor') o[k] = e[k]; }); return o;
     }) };
   });
   el.json.value = JSON.stringify({ scenes: clean }, null, 2);
@@ -2778,6 +2846,60 @@ function bindBoardAndSpeeds(){
   });
   document.querySelectorAll('#tplRow button[data-tpl]').forEach(function(b){
     b.addEventListener('click', function(){ insertTemplate(b.getAttribute('data-tpl')); });
+  });
+}
+
+/* ---------- الأشكال الكبيرة ---------- */
+const SHAPES = [
+  { id:'tick',      n:'علامة صح',   o:{ type:'tick', w:230, h:170 } },
+  { id:'crossmark', n:'علامة غلط',  o:{ type:'crossmark', w:190, h:170 } },
+  { id:'star',      n:'نجمة',       o:{ type:'star', r:150 } },
+  { id:'bracket',   n:'قوس كبير',   o:{ type:'bracket', w:70, h:420, gap:640 } },
+  { id:'arc',       n:'قوس منحني',  o:{ type:'arc', w:520, h:220 } },
+  { id:'circle',    n:'دايرة',      o:{ type:'circle', r:180 } },
+  { id:'rect',      n:'مستطيل',     o:{ type:'rect', w:640, h:340 } },
+  { id:'arrow',     n:'سهم',        o:{ type:'arrow', w:-520, h:0 } },
+  { id:'stick',     n:'شخصية',      o:{ type:'stick', h:430 } },
+  { id:'underline', n:'خط تحت',     o:{ type:'underline', w:620 } }
+];
+function addShape(def){
+  if(!state.scenes.length){ toast('اعمل مشروع الأول، وبعدها ضيف الشكل.'); return; }
+  const sc = state.scenes[state.activeScene] || state.scenes[0];
+  const o = Object.assign({}, def.o);
+  o.x = RIGHT - 60;
+  o.y = 300;
+  o.color = 'red';
+  o.lw = 6;
+  let t0 = 0;
+  sc.elements.forEach(function(e){ t0 = Math.max(t0, (e.start||0) + (e.duration||1)); });
+  o.start = Math.round(t0*10)/10;
+  o.duration = 1.4;
+  sc.elements.push(o);
+  scenesToJSON();
+  toast('اتضاف: ' + def.n);
+}
+function buildShapePanel(){
+  const grid = document.getElementById('shGrid');
+  if(!grid) return;
+  grid.innerHTML = '';
+  SHAPES.forEach(function(def){
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'st-cell';
+    b.innerHTML = '<span style="font-size:26px">✏️</span><span>' + def.n + '</span>';
+    b.addEventListener('click', function(){
+      addShape(def);
+      document.getElementById('shapePanel').hidden = true;
+    });
+    grid.appendChild(b);
+  });
+  document.getElementById('shapeBtn').addEventListener('click', function(){
+    document.getElementById('shapePanel').hidden = false;
+  });
+  document.getElementById('shClose').addEventListener('click', function(){
+    document.getElementById('shapePanel').hidden = true;
+  });
+  document.getElementById('shapePanel').addEventListener('click', function(e){
+    if(e.target && e.target.id === 'shapePanel') this.hidden = true;
   });
 }
 
