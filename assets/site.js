@@ -350,8 +350,8 @@
 
   /* ---------------- exams ---------------- */
   function examsPage() {
-    function card(e) {
-      return '<div class="exam-item"><div class="meta"><span class="tag tag-red">امتحان</span><span>' + num((e.questions || []).length) + ' سؤال</span>' +
+    function card(e, tagText) {
+      return '<div class="exam-item"><div class="meta"><span class="tag tag-red">' + esc(tagText || 'امتحان') + '</span><span>' + num((e.questions || []).length) + ' سؤال</span>' +
         (e.pdf ? '<span>بنموذج إجابة PDF</span>' : '') + '</div><h3>' + esc(e.title) + '</h3>' +
         '<p class="mute" style="font-size:13.5px;margin:0">' + esc(e.description || '') + '</p>' +
         '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">' +
@@ -360,26 +360,41 @@
         '</div></div>';
     }
     var all = D.exams || [];
-    var general = all.filter(function (e) { return e.section !== 'booklet'; }).map(card).join('');
+    var isModel = function (e) { return /استرشادي|إسترشادي/.test(e.title || ''); };
+    var ORD = {'الأول': 1, 'الاول': 1, 'الثاني': 2, 'الثالث': 3, 'الرابع': 4, 'الخامس': 5, 'السادس': 6, 'السابع': 7, 'الثامن': 8};
+    var ordOf = function (t) { for (var k in ORD) { if ((t || '').indexOf(k) >= 0) return ORD[k]; } return 99; };
+    var models = all.filter(isModel).sort(function (a, b) { return ordOf(a.title) - ordOf(b.title); });
     var booklet = all.filter(function (e) { return e.section === 'booklet'; });
+    var others = all.filter(function (e) { return !isModel(e) && e.section !== 'booklet'; });
     function unitBlock(u, title) {
       var ex = booklet.filter(function (e) { return String(e.unit) === String(u); });
-      var inner = ex.length ? ex.map(card).join('') :
+      var inner = ex.length ? ex.map(function (e) { return card(e); }).join('') :
         '<div class="exam-item" style="opacity:.72"><div class="meta"><span class="tag">قريبًا</span></div><h3>' + esc(title) + '</h3>' +
         '<p class="mute" style="font-size:13.5px;margin:0">لسه ما وصلتش صفحات الوحدة دي.</p></div>';
       return '<div style="margin-top:18px"><div style="display:flex;align-items:center;gap:10px;margin:0 0 12px">' +
         '<span style="display:inline-block;width:6px;height:22px;border-radius:3px;background:#b3123a"></span>' +
         '<b style="font-size:18px">' + esc(title) + '</b></div><div class="grid g2">' + inner + '</div></div>';
     }
-    app.innerHTML = head('الامتحانات', 'نماذج استرشادية كاملة. الأسئلة الموضوعية بتتصحح فورًا، وبعد التسليم يظهر نموذج إجابة التعبير والخط.', 'الامتحانات') +
-      '<section class="sec"><div class="wrap"><div class="grid g2">' + general + '</div>' +
-      '<div class="strip" style="margin-top:22px">كل امتحان معاه نسخة PDF للطباعة، وبعد ما تسلّم بتشوف إجاباتك وسبب كل إجابة صح.</div></div></section>' +
-      '<section class="sec" style="padding-top:8px"><div class="wrap">' +
+    var html = head('الامتحانات', 'النماذج الاسترشادية في قسم لوحدها، وامتحانات البوكلت مرتبة على الوحدات. الأسئلة الموضوعية بتتصحح فورًا، وبعد التسليم يظهر نموذج إجابة التعبير والخط.', 'الامتحانات');
+    if (models.length) {
+      html += '<section class="sec bone" id="models"><div class="wrap">' +
+        '<div class="sec-head"><div><h2>النماذج الاسترشادية</h2>' +
+        '<p>' + num(models.length) + ' نماذج امتحانات استرشادية كاملة للصف الثالث الإعدادي — كل نموذج بأسئلته، بتصحيح فوري، ونموذج إجابة PDF للطباعة.</p></div></div>' +
+        '<div class="grid g2">' + models.map(function (e) { return card(e, 'نموذج استرشادي'); }).join('') + '</div></div></section>';
+    }
+    if (others.length) {
+      html += '<section class="sec" id="exams"><div class="wrap">' +
+        '<div class="sec-head"><div><h2>امتحانات أخرى</h2></div></div>' +
+        '<div class="grid g2">' + others.map(function (e) { return card(e); }).join('') + '</div></div></section>';
+    }
+    html += '<section class="sec" style="padding-top:8px"><div class="wrap">' +
       '<div style="margin:6px 0 6px"><span class="tag tag-red">قسم جديد</span>' +
       '<h2 style="font-size:26px;margin:10px 0 4px">امتحانات البوكلت</h2>' +
       '<p class="mute" style="margin:0">امتحانات مرتبة على وحدات بوكلت الصف الثالث الإعدادي، وكل امتحان بنموذج إجابة.</p></div>' +
       unitBlock('1', 'الوحدة الأولى') + unitBlock('2', 'الوحدة الثانية') + unitBlock('3', 'الوحدة الثالثة') +
-      '</div></section>';
+      '</div></section>' +
+      '<section class="sec tight"><div class="wrap"><div class="strip">كل امتحان معاه نسخة PDF للطباعة، وبعد ما تسلّم بتشوف إجاباتك وسبب كل إجابة صح.</div></div></section>';
+    app.innerHTML = html;
   }
 
   function examPage() {
