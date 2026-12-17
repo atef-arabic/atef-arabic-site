@@ -439,8 +439,11 @@ input[type=range]::-moz-range-track{background:#e8dfd0}
   <div class="card" style="margin:0 0 10px">
     <h4>المقدمة والنهاية (البراند)</h4>
     <p class="hint">أول وآخر حاجة في الفيديو: اسمك وشعارك. مدتها بتتزاد على مدة الفيديو وبتتصدّر معاه. لو غيّرت النص أو الصورة أو المدة، التصدير بيتغير على طول.</p>
-    <div class="ed-gaprow"><label><input type="checkbox" id="brInOn"> مقدمة</label>
+    <div class="ed-gaprow" id="rowBrIn"><label><input type="checkbox" id="brInOn"> مقدمة</label>
       <input type="number" id="brInDur" class="ed-in" min="0.5" max="6" step="0.5" style="width:74px"><span class="ed-sdt">ث</span></div>
+    <div class="ed-gaprow" id="rowBrIntro"><label><input type="checkbox" id="brIntroOn"> افتتاحية كارتونية</label>
+      <input type="number" id="brIntroDur" class="ed-in" min="1" max="4" step="0.5" style="width:74px"><span class="ed-sdt">ث</span></div>
+    <div class="hint" id="brInReplaced" style="display:none;color:#b45309;font-weight:800;margin:-2px 0 6px">المقدمة البسيطة مستبدلة بالافتتاحية الكارتونية — شيل العلامة لو عايزها ترجع.</div>
     <div class="ed-gaprow"><label><input type="checkbox" id="brOutOn"> نهاية</label>
       <input type="number" id="brOutDur" class="ed-in" min="0.5" max="6" step="0.5" style="width:74px"><span class="ed-sdt">ث</span></div>
     <div class="ed-gaprow"><label for="brTitle">الاسم</label><input type="text" id="brTitle" class="ed-txt"></div>
@@ -776,7 +779,7 @@ const state = {
   theme: 'classic',
   pip: { src:'', size:190, corner:'br', ring:'#1A237E', on:true },
   banner: { text:'إعداد أ. محمد عاطف', start:0.6, dur:3.0, on:true, color:'#1A237E' },
-  brand: { inOn:true, outOn:true, inDur:1.5, outDur:1.5, title:'العاطف',
+  brand: { inOn:true, outOn:true, inDur:1.5, outDur:1.5, introOn:true, introDur:2, title:'العاطف',
            sub:'إعداد أ. محمد عاطف', phone:'+201008807384', img:'', color:'#1A237E' },
   hand: { img: null, src: HAND_DEFAULT, scale: 1, dx: 0, dy: 0, alpha: 0 },
   audioMode: 'none',
@@ -2008,6 +2011,8 @@ function brandCfg(){
   b.title  = (b.title == null ? 'العاطف' : String(b.title));
   b.sub    = (b.sub == null ? 'إعداد أ. محمد عاطف' : String(b.sub));
   b.phone  = (b.phone == null ? '' : String(b.phone));
+  b.introOn = (b.introOn == null ? true : !!b.introOn);
+  b.introDur = clamp(+b.introDur || 2, 1, 4);
   if(b.orn === true) b.orn = 'c';
   if(b.orn !== 'a' && b.orn !== 'b' && b.orn !== 'c' && b.orn !== 'none') b.orn = 'c';
   return b;
@@ -2274,42 +2279,126 @@ function ipBoard(g){
   g.fillStyle = '#4E342E'; roundRectPath(g, bx + bw - 340, by + bh + 14, 210, 18, 9); g.fill();
   ipBubble(g, bx + 470, by + 240, 430, 190, bx + 590, by + 430);
 }
-function ipClass(g){
+function ipClass(g, p, b){
   const P = IPAL;
-  g.fillStyle = P.bg; g.fillRect(0, 0, W, H);
-  g.fillStyle = P.wall; g.fillRect(0, 0, W, 700);
-  g.fillStyle = P.wall2; g.fillRect(0, 700, W, 120);
-  g.fillStyle = P.floor2; g.fillRect(0, 820, W, H - 820);
-  g.fillStyle = '#BFD9E8'; roundRectPath(g, 120, 180, 300, 320, 12); g.fill();
-  g.strokeStyle = P.wood; g.lineWidth = 14; roundRectPath(g, 120, 180, 300, 320, 12); g.stroke();
-  g.beginPath(); g.moveTo(270, 180); g.lineTo(270, 500); g.moveTo(120, 340); g.lineTo(420, 340); g.stroke();
-  const bx = 620, by = 150, bw = 900, bh = 470;
-  g.fillStyle = P.wood; roundRectPath(g, bx - 22, by - 22, bw + 44, bh + 44, 18); g.fill();
-  g.fillStyle = P.board; roundRectPath(g, bx, by, bw, bh, 8); g.fill();
-  ipChalkLines(g, bx + bw - 80, by + 110, bw - 220, 3, 0.85);
-  const desk = function(x, y, w, h){
-    g.fillStyle = P.wood; roundRectPath(g, x, y, w, 26, 10); g.fill();
-    g.fillStyle = P.wood2;
-    g.fillRect(x + 26, y + 26, 20, h); g.fillRect(x + w - 46, y + 26, 20, h);
-    g.fillStyle = '#8FA6B8'; roundRectPath(g, x + 40, y - 34, w - 80, 34, 8); g.fill();
+  const vert = H > W;
+  const pIn = clamp(p == null ? 1 : p, 0, 1);
+  const durIn = Math.max(0.6, +((b && b.__dur) || 2));
+  const wr = 0.60;                                   // الكتابة تخلص عند ٦٠٪ من مدة الافتتاحية، والباقي وقفة قراءة
+  const q = clamp((pIn - 0.02) / Math.max(0.05, wr - 0.02), 0, 1);
+  const br = b || brandCfg();
+  // خلفية: حيطة + شريط + أرضية (بنِسب من الكادر)
+  const fY = Math.round(H * (vert ? 0.525 : 0.700));
+  g.fillStyle = P.wall; g.fillRect(0, 0, W, fY);
+  g.fillStyle = P.wall2; g.fillRect(0, Math.round(fY - H * 0.045), W, Math.round(H * 0.045));
+  g.fillStyle = P.floor2; g.fillRect(0, fY, W, H - fY);
+  // شباك
+  if(vert){
+    const wx = Math.round(W * 0.735), wy = Math.round(H * 0.012), ww = Math.round(W * 0.225), wh = Math.round(H * 0.068);
+    g.fillStyle = '#BFD9E8'; roundRectPath(g, wx, wy, ww, wh, 10); g.fill();
+    g.strokeStyle = P.wood; g.lineWidth = Math.max(8, Math.round(W * 0.011)); roundRectPath(g, wx, wy, ww, wh, 10); g.stroke();
+    g.beginPath(); g.moveTo(wx + ww/2, wy); g.lineTo(wx + ww/2, wy + wh); g.moveTo(wx, wy + wh/2); g.lineTo(wx + ww, wy + wh/2); g.stroke();
+  } else {
+    const wx = Math.round(W * 0.038), wy = Math.round(H * 0.150), ww = Math.round(W * 0.128), wh = Math.round(H * 0.285);
+    g.fillStyle = '#BFD9E8'; roundRectPath(g, wx, wy, ww, wh, 12); g.fill();
+    g.strokeStyle = P.wood; g.lineWidth = Math.round(W * 0.0075); roundRectPath(g, wx, wy, ww, wh, 12); g.stroke();
+    g.beginPath(); g.moveTo(wx + ww/2, wy); g.lineTo(wx + ww/2, wy + wh); g.moveTo(wx, wy + wh/2); g.lineTo(wx + ww, wy + wh/2); g.stroke();
+  }
+  // سبورة
+  const bx = Math.round(W * (vert ? 0.07 : 0.215));
+  const by = Math.round(H * (vert ? 0.135 : 0.125));
+  const bw = Math.round(W * (vert ? 0.86 : 0.57));
+  const bh = Math.round(H * (vert ? 0.255 : 0.40));
+  const fr = Math.round(Math.min(W, H) * 0.014);
+  g.fillStyle = P.wood; roundRectPath(g, bx - fr, by - fr, bw + fr*2, bh + fr*2, fr); g.fill();
+  g.fillStyle = P.board; roundRectPath(g, bx, by, bw, bh, Math.round(fr*0.5)); g.fill();
+  // كتابة الطباشير: الاسم + السطر التحتي
+  const fT = Math.round(bw * (vert ? 0.205 : 0.175));
+  const fS = Math.round(bw * (vert ? 0.072 : 0.062));
+  const cT = by + Math.round(bh * 0.40), cS = by + Math.round(bh * 0.68);
+  const chalk = 'rgba(248,250,246,0.97)';
+  const qT = clamp(q / 0.55, 0, 1);
+  const qS = clamp((q - 0.44) / 0.56, 0, 1);
+  const wipe = function(cx, cy, w, h, qq, font, txt, jitter){
+    if(qq <= 0.002 || !txt) return null;
+    const rw = Math.max(1, w * qq);
+    g.save();
+    g.beginPath(); g.rect(cx + w/2 - rw, cy - h/2, rw, h); g.clip();
+    g.font = font; g.fillStyle = chalk;
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.direction = 'rtl';
+    if(jitter){
+      const dy = Math.sin(qq * 26) * h * 0.012;
+      g.fillText(txt, cx, cy + dy);
+    } else {
+      g.fillText(txt, cx, cy);
+    }
+    g.restore();
+    return { x: cx + w/2 - rw, y: cy + h*0.20 };
   };
-  desk(200, 830, 420, 150);
-  desk(760, 830, 420, 150);
-  desk(1320, 830, 420, 150);
-  desk(480, 980, 500, 90);
-  desk(1060, 980, 500, 90);
-  g.fillStyle = '#8D6E63'; roundRectPath(g, 1740, 700, 120, 120, 12); g.fill();
+  g.save();
+  g.font = brandFont(fT, 'Aref Ruqaa');
+  const wT = g.measureText(br.title || '').width;
+  g.font = brandFont(fS, BODY_FONT_CUR || 'Noto Naskh Arabic');
+  const wS = g.measureText(br.sub || '').width;
+  g.restore();
+  let tip = null;
+  const t1 = wipe(W/2, cT, wT, fT * 1.25, qT, brandFont(fT, 'Aref Ruqaa'), br.title || '', false);
+  const t2 = wipe(W/2, cS, wS, fS * 1.5, qS, brandFont(fS, BODY_FONT_CUR || 'Noto Naskh Arabic'), br.sub || '', true);
+  tip = null;   // مفيش يد في الافتتاحية الكارتونية
+  // حرف السبورة
+  const trayH = Math.round(Math.min(W, H) * 0.035);
+  g.fillStyle = P.wood2; roundRectPath(g, bx - fr, by + bh + fr*0.5, bw + fr*2, trayH, Math.round(trayH*0.4)); g.fill();
+  g.fillStyle = '#FFFFFF'; roundRectPath(g, bx + Math.round(bw*0.06), by + bh + fr*0.5 + trayH*0.3, Math.round(bw*0.11), Math.round(trayH*0.4), 6); g.fill();
+  g.fillStyle = P.red; roundRectPath(g, bx + Math.round(bw*0.20), by + bh + fr*0.5 + trayH*0.3, Math.round(bw*0.09), Math.round(trayH*0.4), 6); g.fill();
+  // ديسكات
+  const desk = function(x, y, w, h){
+    const top = Math.max(14, Math.round(h * 0.17));
+    g.fillStyle = P.wood; roundRectPath(g, x, y, w, top, Math.round(top*0.4)); g.fill();
+    g.fillStyle = P.wood2;
+    const lw2 = Math.max(10, Math.round(w * 0.045));
+    g.fillRect(x + Math.round(w*0.08), y + top, lw2, h);
+    g.fillRect(x + w - Math.round(w*0.08) - lw2, y + top, lw2, h);
+    g.fillStyle = '#8FA6B8'; roundRectPath(g, x + Math.round(w*0.11), y - Math.round(h*0.22), w - Math.round(w*0.22), Math.round(h*0.22), 8); g.fill();
+  };
+  if(vert){
+    desk(Math.round(W*0.09), Math.round(H*0.545), Math.round(W*0.36), Math.round(H*0.070));
+    desk(Math.round(W*0.55), Math.round(H*0.545), Math.round(W*0.36), Math.round(H*0.070));
+    desk(Math.round(W*0.02), Math.round(H*0.660), Math.round(W*0.42), Math.round(H*0.082));
+    desk(Math.round(W*0.52), Math.round(H*0.660), Math.round(W*0.42), Math.round(H*0.082));
+    desk(Math.round(W*0.13), Math.round(H*0.780), Math.round(W*0.48), Math.round(H*0.098));
+    desk(Math.round(W*0.64), Math.round(H*0.780), Math.round(W*0.48), Math.round(H*0.098));
+    desk(Math.round(W*0.30), Math.round(H*0.905), Math.round(W*0.52), Math.round(H*0.115));
+  } else {
+    desk(Math.round(W*0.045), Math.round(H*0.715), Math.round(W*0.235), Math.round(H*0.070));
+    desk(Math.round(W*0.335), Math.round(H*0.715), Math.round(W*0.235), Math.round(H*0.070));
+    desk(Math.round(W*0.625), Math.round(H*0.715), Math.round(W*0.235), Math.round(H*0.070));
+    desk(Math.round(W*0.13), Math.round(H*0.820), Math.round(W*0.28), Math.round(H*0.090));
+    desk(Math.round(W*0.52), Math.round(H*0.820), Math.round(W*0.28), Math.round(H*0.090));
+    desk(Math.round(W*0.315), Math.round(H*0.930), Math.round(W*0.30), Math.round(H*0.100));
+  }
+  // نبتة
+  const px = Math.round(W * (vert ? 0.80 : 0.885));
+  const pw = Math.round(Math.min(W, H) * (vert ? 0.11 : 0.055));
+  const py = Math.round(fY - pw * 0.95);
+  g.fillStyle = '#8D6E63'; roundRectPath(g, px, py, pw, pw * 0.95, Math.round(pw*0.1)); g.fill();
   g.fillStyle = '#4E7A52';
-  g.beginPath(); g.arc(1800, 660, 70, 0, Math.PI*2); g.fill();
-  g.beginPath(); g.arc(1750, 690, 46, 0, Math.PI*2); g.fill();
-  g.beginPath(); g.arc(1852, 690, 46, 0, Math.PI*2); g.fill();
+  g.beginPath(); g.arc(px + pw*0.5, py - pw*0.22, pw*0.52, 0, Math.PI*2); g.fill();
+  g.beginPath(); g.arc(px + pw*0.2, py - pw*0.02, pw*0.34, 0, Math.PI*2); g.fill();
+  g.beginPath(); g.arc(px + pw*0.82, py - pw*0.02, pw*0.34, 0, Math.PI*2); g.fill();
+  return tip;
+}
+function drawIntroSegment(g, p, dur){
+  const b = brandCfg();
+  b.__dur = dur;
+  ipClass(g, p, b);
+  return null;
 }
 function drawIntroScene(g, variant){
   const v = String(variant || 'a').toLowerCase();
   g.save();
   g.setTransform(1,0,0,1,0,0);
   if(v === 'b') ipBoard(g);
-  else if(v === 'c') ipClass(g);
+  else if(v === 'c') ipClass(g, 1, brandCfg());
   else ipTeacher(g);
   g.restore();
 }
@@ -2330,7 +2419,10 @@ function buildTimeline(){
   state.segs = [];
   let t = 0;
   const br = brandCfg();
-  if(br.inOn){
+  if(br.introOn){
+    state.segs.push({ kind:'intro', start:t, dur:br.introDur });
+    t += br.introDur;
+  } else if(br.inOn){
     state.segs.push({ kind:'brand', which:'in', start:t, dur:br.inDur });
     t += br.inDur;
   }
@@ -2454,6 +2546,8 @@ function render(t, target){
   let tip = null;
   if(seg && seg.kind === 'brand'){
     drawBrandScreen(g, seg.which, clamp((t - seg.start) / Math.max(0.01, seg.dur), 0, 1));
+  } else if(seg && seg.kind === 'intro'){
+    tip = drawIntroSegment(g, clamp((t - seg.start) / Math.max(0.01, seg.dur), 0, 1), seg.dur);
   } else if(seg && seg.kind === 'clear'){
     drawWipe(g, finalCanvas(seg.scene - 1), clamp((t - seg.start)/seg.dur, 0, 1));
   } else if(seg){
@@ -2506,7 +2600,7 @@ function render(t, target){
   }
   if(tip){ state.hand.lx = tip.x; state.hand.ly = tip.y; }
   drawPip(g);
-  if(!(seg && seg.kind === 'brand')) drawBanner(g, t);
+  if(!(seg && (seg.kind === 'brand' || seg.kind === 'intro'))) drawBanner(g, t);
   g.restore();
 }
 
@@ -4991,17 +5085,28 @@ function edImportFile(file){
 }
 
 /* ---------- البراند ---------- */
+function edBrandRows(){
+  const intro = document.getElementById('brIntroOn');
+  const on = !!(intro && intro.checked);
+  const row = document.getElementById('rowBrIn');
+  const rep = document.getElementById('brInReplaced');
+  if(row) row.style.display = on ? 'none' : '';
+  if(rep) rep.style.display = on ? '' : 'none';
+}
+
 function edBrandFill(){
   const b = brandCfg();
   const set = function(id, v){ const e = document.getElementById(id); if(e) e.value = v; };
   const chk = function(id, v){ const e = document.getElementById(id); if(e) e.checked = !!v; };
-  chk('brInOn', b.inOn); chk('brOutOn', b.outOn);
+  chk('brInOn', b.inOn); chk('brOutOn', b.outOn); chk('brIntroOn', b.introOn);
+  set('brIntroDur', b.introDur);
   const ornSel = document.getElementById('brOrn');
   if(ornSel) ornSel.value = b.orn || 'none';
   set('brInDur', b.inDur); set('brOutDur', b.outDur);
   set('brTitle', b.title); set('brSub', b.sub); set('brPhone', b.phone);
   const st = document.getElementById('brImgState');
   if(st) st.textContent = b.img ? 'فيه صورة شعار' : 'مفيش صورة شعار';
+  edBrandRows();
 }
 
 function edBrandApply(rebuild){
@@ -5009,6 +5114,8 @@ function edBrandApply(rebuild){
   const v = function(id){ const e = document.getElementById(id); return e ? e.value : ''; };
   const c = function(id){ const e = document.getElementById(id); return e ? e.checked : false; };
   b.inOn = c('brInOn'); b.outOn = c('brOutOn');
+  b.introOn = c('brIntroOn');
+  b.introDur = clamp(+v('brIntroDur') || 2, 1, 4);
   const ornEl = document.getElementById('brOrn');
   if(ornEl) b.orn = ornEl.value || 'none';
   b.inDur = clamp(+v('brInDur') || 1.5, 0.5, 6);
@@ -5016,6 +5123,7 @@ function edBrandApply(rebuild){
   b.title = String(v('brTitle'));
   b.sub = String(v('brSub'));
   b.phone = String(v('brPhone'));
+  edBrandRows();
   if(rebuild !== false){
     buildTimeline();
     render(state.t);
@@ -5596,7 +5704,7 @@ function initEditor(){
   const opn = document.getElementById('edOpenFile');
   if(opn) opn.addEventListener('click', function(){ if(imp) imp.click(); });
   /* البراند */
-  ['brInOn','brOutOn','brInDur','brOutDur','brTitle','brSub','brPhone','brOrn'].forEach(function(id){
+  ['brInOn','brOutOn','brIntroOn','brIntroDur','brInDur','brOutDur','brTitle','brSub','brPhone','brOrn'].forEach(function(id){
     const e = document.getElementById(id);
     if(!e) return;
     e.addEventListener('input', function(){ edBrandApply(true); });
