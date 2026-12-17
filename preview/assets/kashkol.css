@@ -355,3 +355,8 @@ html,body{overflow-x:clip;max-width:100%}
   .hero-cover-side{order:1 !important;width:100%}
   .hero-cover-art{order:2 !important;width:100%;max-width:300px;margin-inline:auto}
 }
+
+/* عارض الـPDF على الموبايل: ارتفاع معقول */
+@media(max-width:880px){
+  .pdf-frame{height:min(62vh,520px) !important;width:100% !important}
+}
