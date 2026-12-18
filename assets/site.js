@@ -396,7 +396,8 @@
     var mine = all.filter(function (e) { return examGradeOf(e) === g; });
     var models = mine.filter(isModelExam).sort(function (a, b) { return ordOf(a.title) - ordOf(b.title); });
     var booklet = mine.filter(function (e) { return e.section === 'booklet'; });
-    var others = mine.filter(function (e) { return !isModelExam(e) && e.section !== 'booklet'; });
+    var review = mine.filter(function (e) { return e.section === 'review'; });
+    var others = mine.filter(function (e) { return !isModelExam(e) && e.section !== 'booklet' && e.section !== 'review'; });
     function ordOf(t) { var ORD = {'الأول': 1, 'الاول': 1, 'الثاني': 2, 'الثالث': 3, 'الرابع': 4, 'الخامس': 5, 'السادس': 6, 'السابع': 7, 'الثامن': 8}; var s = String(t || '').split('للصف')[0]; for (var k in ORD) { if (s.indexOf(k) >= 0) return ORD[k]; } return 99; }
     function unitBlock(u, title) {
       var ex = booklet.filter(function (e) { return String(e.unit) === String(u); });
@@ -423,6 +424,13 @@
         '<div class="sec-head"><div><h2>النماذج الاسترشادية</h2>' +
         '<p>' + num(models.length) + ' نماذج امتحانات استرشادية كاملة للصف ' + esc(GRADE[g] || g) + ' — كل نموذج بأسئلته، بتصحيح فوري، ونموذج إجابة PDF للطباعة.</p></div></div>' +
         '<div class="grid g2">' + models.map(function (e) { return card(e, 'نموذج استرشادي'); }).join('') + '</div></div></section>';
+    }
+    if (review.length) {
+      html += '<section class="sec" id="review"><div class="wrap">' +
+        '<div class="sec-head"><div><span class="tag tag-red">مراجعة نصف العام</span>' +
+        '<h2 style="font-size:26px;margin:10px 0 4px">المراجعة النهائية نصف العام</h2>' +
+        '<p class="mute" style="margin:0">مراجعة كاملة للترم الأول: بنك الأسئلة (نحو وإملاء)، والقطع النحوية، والتعبير، والتقييمان الأول والثاني بنصوص الاستماع. بتصحيح فوري ونموذج إجابة.</p></div></div>' +
+        '<div class="grid g2">' + review.map(function (e) { return card(e, 'مراجعة نصف العام'); }).join('') + '</div></div></section>';
     }
     if (others.length) {
       html += '<section class="sec" id="exams"><div class="wrap">' +
