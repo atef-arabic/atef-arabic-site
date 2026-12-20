@@ -151,7 +151,10 @@
       row.className = 'yt-row';
       row.innerHTML = '<a class="yt-pill" href="' + SUB_URL + '" target="_blank" rel="noopener"><span class="yt-tri">▶</span> اشترك في القناة على يوتيوب</a>' +
         '<span class="mute">الشرح الجديد بينزل على القناة الأول.</span>';
-      w.parentNode.insertBefore(row, w.nextSibling);
+      /* ينزل بعد صفوف المذكرات لو موجودة، عشان المذكرة تبقى أول حاجة تحت الفيديو */
+      var after = w.nextElementSibling;
+      while (after && after.classList && after.classList.contains('yt-res')) after = after.nextElementSibling;
+      w.parentNode.insertBefore(row, after);
     }
   }
 
