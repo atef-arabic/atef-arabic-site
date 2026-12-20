@@ -14,7 +14,33 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800&family=Reem+Kufi:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css?v=9">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/kashkol.css"><style>.sub-folder::before{display:none}</style></head>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/kashkol.css"><style>
+.sub-folder::before{display:none}
+/* --- يوتيوب: زر الاشتراك + أحدث الفيديوهات --- */
+.yt-sub{display:inline-flex;align-items:center;gap:9px;font-family:"Cairo",sans-serif;font-weight:700}
+.yt-sub .yt-tri{font-size:11px;line-height:1;transform:translateY(-1px)}
+#ytLatest .yt-head{display:flex;align-items:center;justify-content:flex-start;gap:18px;flex-wrap:wrap;margin-bottom:16px}
+#ytLatest h2{margin:8px 0 4px;font-size:25px;font-family:"Aref Ruqaa","Cairo",serif;font-weight:400;line-height:1.5}
+#ytLatest .yt-head p{margin:0;font-size:13.5px;max-width:60ch}
+.yt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.yt-card{display:flex;flex-direction:column;gap:9px;background:#fff;border:2px solid rgba(29,78,216,.22);border-radius:14px;padding:10px;color:var(--ink);transition:transform .15s,border-color .15s,box-shadow .15s}
+.yt-card:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:0 18px 32px -28px rgba(15,37,64,.9)}
+.yt-thumb{position:relative;display:block;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:linear-gradient(155deg,#1d4ed8,#12308f)}
+.yt-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.yt-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(15,37,64,0) 45%,rgba(15,37,64,.35))}
+.yt-play::before{content:"";width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.94);box-shadow:0 8px 20px -8px rgba(15,37,64,.9)}
+.yt-play::after{content:"";position:absolute;left:50%;top:50%;width:0;height:0;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #1d4ed8;transform:translate(calc(-50% + 3px),-50%)}
+.yt-title{font-family:"Cairo",sans-serif;font-size:14px;font-weight:700;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.yt-meta{font-family:"Cairo",sans-serif;font-size:11.5px;color:var(--mute)}
+.yt-more{margin-top:14px;text-align:center}
+.yt-more a{font-family:"Cairo",sans-serif;font-size:13px;font-weight:700;color:var(--blue);border-bottom:1px dashed var(--input)}
+.yt-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.yt-pill{display:inline-flex;align-items:center;gap:8px;font-family:"Cairo",sans-serif;font-size:12.5px;font-weight:700;color:var(--blue);background:var(--blue-soft);border:1px solid rgba(29,78,216,.3);border-radius:100px;padding:8px 16px}
+.yt-pill:hover{background:var(--blue);color:#fff}
+.yt-row .mute{font-size:12px}
+@media(max-width:980px){.yt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.yt-grid{grid-template-columns:1fr;gap:12px}#ytLatest h2{font-size:21px}.yt-play::before{width:38px;height:38px}}
+</style></head>
 <body data-page="videos"><aside class="side-tabs"><a class="t1" href="courses.html">كورسات</a><a class="t2" href="exams.html">امتحانات</a><a class="t3" href="bank.html">بنك الأسئلة</a><a class="t4" href="library.html">مذكرات</a><a class="t5" href="ask.html">اسأل عاطف</a></aside>
 <header class="site-header">
   <div class="wrap nav">
@@ -32,6 +58,22 @@
       <p class="mute" style="max-width:70ch">فيديوهات شرح وحل أسئلة، مرتبة على المراحل والصفوف. اختار المرحلة، بعدها الصف، وبعدها الفولدر اللي فيه الفيديوهات.</p>
     </div>
   </section>
+<section class="sec tight" id="ytLatest">
+  <div class="wrap">
+    <div class="yt-head">
+      <div>
+        <span class="tag tag-bone">يوتيوب</span>
+        <h2>أحدث الفيديوهات</h2>
+        <p class="mute">آخر اللي نزل على القناة. القسم بيتحدّث لوحده أول ما تنزل حاجة جديدة.</p>
+      </div>
+      <a class="btn btn-ink yt-sub btn-sm" href="https://www.youtube.com/@Al_aatef?sub_confirmation=1" target="_blank" rel="noopener"><span class="yt-tri">▶</span> اشترك في القناة</a>
+    </div>
+    <div class="yt-grid" id="ytGrid">
+      <a class="yt-card" href="https://www.youtube.com/watch?v=fGod-gm2tK4" target="_blank" rel="noopener"><span class="yt-thumb"><img src="https://i.ytimg.com/vi/fGod-gm2tK4/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play" aria-hidden="true"></span></span><b class="yt-title">التمييز: الملفوظ والملحوظ | نحو الصف الثاني الإعدادي / محمد عاطف</b><span class="yt-meta">20 ديسمبر 2026 · يوتيوب</span></a>
+    </div>
+    <div class="yt-more"><a href="https://www.youtube.com/@Al_aatef/videos" target="_blank" rel="noopener">كل الفيديوهات على يوتيوب ↗</a></div>
+  </div>
+</section>
 <section class="sec tight"><div class="wrap"><div class="v-crumb" id="vCrumb"></div><div class="v-view" data-view="stages"><div class="stage-grid"><button type="button" class="stage-folder" data-open="grades" data-stage="primary" aria-expanded="false"><b>المرحلة الابتدائية</b><span class="sf-grades">الخامس والسادس الابتدائي</span><span class="sf-foot"><span class="sf-soon">لسه مفيش فيديوهات</span></span></button><button type="button" class="stage-folder" data-open="grades" data-stage="prep" aria-expanded="false"><b>المرحلة الإعدادية</b><span class="sf-grades">الأول والثاني والثالث الإعدادي</span><span class="sf-foot"><span class="sf-count">8 فيديو</span></span></button><button type="button" class="stage-folder" data-open="grades" data-stage="secondary" aria-expanded="false"><b>المرحلة الثانوية</b><span class="sf-grades">الأول الثانوي</span><span class="sf-foot"><span class="sf-soon">لسه مفيش فيديوهات</span></span></button></div></div><div class="v-view" data-view="grades" data-stage="primary" hidden><div class="grid g3"><div class="card grade-book is-empty"><div class="book-cover is-ghost"><b>الخامس الابتدائي</b><i>إعداد أ. محمد عاطف</i><span class="bc-rule"></span><small>لسه مفيش فيديوهات</small></div><h3>الخامس الابتدائي</h3><p class="mute" style="font-size:13.5px;margin:0">فيديوهات الصف ده بتتضاف أول ما تخلص.</p></div><div class="card grade-book is-empty"><div class="book-cover is-ghost"><b>السادس الابتدائي</b><i>إعداد أ. محمد عاطف</i><span class="bc-rule"></span><small>لسه مفيش فيديوهات</small></div><h3>السادس الابتدائي</h3><p class="mute" style="font-size:13.5px;margin:0">فيديوهات الصف ده بتتضاف أول ما تخلص.</p></div></div></div><div class="v-view" data-view="grades" data-stage="prep" hidden><div class="grid g3"><div class="card grade-book is-empty"><div class="book-cover is-ghost"><b>الأول الإعدادي</b><i>إعداد أ. محمد عاطف</i><span class="bc-rule"></span><small>لسه مفيش فيديوهات</small></div><h3>الأول الإعدادي</h3><p class="mute" style="font-size:13.5px;margin:0">فيديوهات الصف ده بتتضاف أول ما تخلص.</p></div><a class="card grade-book" href="#" data-open="subs" data-stage="prep" data-grade="prep-2"><div class="book-cover" style="background:linear-gradient(155deg,#0f766e,#0b4f4a)"><b>الثاني الإعدادي</b><i>إعداد أ. محمد عاطف</i><span class="bc-rule"></span><small>فيديوهات نحو</small></div><h3>الثاني الإعدادي</h3><p class="mute" style="font-size:13.5px;margin:0 0 4px">شرح وحل — الترم الأول والترم الثاني</p><div class="foot"><span class="tag tag-bone">1 فيديو</span><span class="btn btn-ink btn-sm">افتح الفيديوهات</span></div></a><a class="card grade-book" href="#" data-open="subs" data-stage="prep" data-grade="prep-3"><div class="book-cover" style="background:linear-gradient(155deg,#1d4ed8,#12308f)"><b>الثالث الإعدادي</b><i>إعداد أ. محمد عاطف</i><span class="bc-rule"></span><small>فيديوهات نحو</small></div><h3>الثالث الإعدادي</h3><p class="mute" style="font-size:13.5px;margin:0 0 4px">حل أسئلة امتحانات سابقة على المشتقات</p><div class="foot"><span class="tag tag-bone">7 فيديو</span><span class="btn btn-ink btn-sm">افتح الفيديوهات</span></div></a></div></div><div class="v-view" data-view="grades" data-stage="secondary" hidden><div class="grid g3"><div class="card grade-book is-empty"><div class="book-cover is-ghost"><b>الأول الثانوي</b><i>إعداد أ. محمد عاطف</i><span class="bc-rule"></span><small>لسه مفيش فيديوهات</small></div><h3>الأول الثانوي</h3><p class="mute" style="font-size:13.5px;margin:0">فيديوهات الصف ده بتتضاف أول ما تخلص.</p></div></div></div><div class="v-view" data-view="subs" data-stage="prep" data-grade="prep-3" hidden><div class="grid g3"><button type="button" class="card sub-folder" data-open="videos" data-folder="prep-3-mushtaqqat" data-folder-name="أسئلة امتحانات سابقة في المشتقات"><span class="sf-play">▶</span><b>أسئلة امتحانات سابقة في المشتقات</b><span class="mute">7 فيديوهات · الصف الثالث الإعدادي</span><span class="btn btn-ink btn-sm">افتح الفيديوهات</span></button></div></div><div class="v-view" data-view="subs" data-stage="prep" data-grade="prep-2" hidden><div class="grid g3"><div class="card sub-folder" style="border-style:dashed;background:#fbfcff;box-shadow:none;cursor:default"><b>الترم الأول</b><span class="mute">لسه مفيش فيديوهات</span></div><button type="button" class="card sub-folder" data-open="videos" data-folder="prep-2-t2" data-folder-name="الترم الثاني"><span class="sf-play">▶</span><b>الترم الثاني</b><span class="mute">1 فيديو · الصف الثاني الإعدادي</span><span class="btn btn-ink btn-sm">افتح الفيديوهات</span></button></div></div><div class="v-view" data-view="videos" data-folder="prep-3-mushtaqqat" data-folder-name="أسئلة امتحانات سابقة في المشتقات" hidden><button type="button" class="v-back" data-open="subs">→ رجوع للفولدر</button><div class="v-note">أسئلة امتحانات سابقة في المشتقات — الصف الثالث الإعدادي · ٧ أجزاء بالترتيب.</div><section class="sec">
     <div class="wrap">
       <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px">
@@ -111,10 +153,10 @@
       <div>اللغة العربية لكل المراحل — إعداد أ. محمد عاطف.</div>
       <div style="margin-top:8px"><a href="https://wa.me/201008807384">واتساب 01008807384</a></div>
     </div>
-    <div class="links"><a href="index.html">الرئيسية</a><a href="videos.html">فيديوهات نحو</a><a href="download.html">التطبيق</a><a href="courses.html">الكورسات</a><a href="bank.html">بنك الأسئلة</a><a href="ask.html">اسأل عاطف</a><a href="exams.html">الامتحانات</a><a href="library.html">المذكرات</a></div>
+    <div class="links"><a href="index.html">الرئيسية</a><a href="videos.html">فيديوهات نحو</a><a href="download.html">التطبيق</a><a href="courses.html">الكورسات</a><a href="bank.html">بنك الأسئلة</a><a href="ask.html">اسأل عاطف</a><a href="exams.html">الامتحانات</a><a href="library.html">المذكرات</a><a class="yt-link" href="https://www.youtube.com/@Al_aatef?sub_confirmation=1" target="_blank" rel="noopener">يوتيوب</a></div>
   </div>
 </footer>
-<script src="assets/shim.js"></script><script src="assets/site.js?v=16"></script>
+<script src="assets/shim.js"></script><script src="assets/site.js?v=16"></script><script src="assets/youtube.js?v=1"></script>
 <script>
 (function () {
   var crumb = document.getElementById('vCrumb');
