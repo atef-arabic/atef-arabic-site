@@ -48,6 +48,7 @@
     <div>
       <h1>نشاط المنصة<i></i></h1>
       <div class="sub">متابعة مين فاتح المنصة دلوقتي — أ. محمد عاطف</div>
+      <div class="sub" style="margin-top:4px">الأسماء بتتمسح لوحدها بعد ٣٠ يوم من آخر زيارة.</div>
     </div>
     <div id="tools" style="display:none;gap:8px;align-items:center">
       <span class="live"><i></i> تحديث تلقائي</span>
@@ -91,6 +92,8 @@
   var IDT = 'https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=' + API_KEY;
   var TOK = 'https://securetoken.googleapis.com/v1/token?key=' + API_KEY;
   var LS = 'atf_admin_auth';
+  var ADMIN_EMAIL = 'mr.moaateff@gmail.com';
+  var KEEP_DAYS = 30;
 
   var $ = function (s) { return document.querySelector(s); };
   function getAuth() { try { return JSON.parse(localStorage.getItem(LS) || 'null'); } catch (e) { return null; } }
@@ -125,6 +128,7 @@
       throw new Error(m === 'INVALID_LOGIN_CREDENTIALS' || m === 'EMAIL_NOT_FOUND' || m === 'INVALID_PASSWORD' ? 'الإيميل أو الباسورد غلط' : m);
     }
     var a = { idToken: j.idToken, refreshToken: j.refreshToken, email: j.email, exp: Date.now() + (+j.expiresIn) * 1000 };
+    if (String(j.email || '').toLowerCase() !== ADMIN_EMAIL) { setAuth(null); throw new Error('اللوحة دي لأ. محمد بس'); }
     setAuth(a);
     return a;
   }
@@ -151,6 +155,69 @@
       var g = function (k) { var v = f[k] || {}; return v.stringValue != null ? v.stringValue : (v.integerValue != null ? +v.integerValue : ''); };
       return { ts: +g('ts'), vid: g('vid'), name: g('name'), grade: g('grade'), page: g('page'), item: g('item'), title: g('title') };
     });
+  }
+
+  async function queryStudents(token) {
+    var body = { structuredQuery: { from: [{ collectionId: 'students' }], limit: 500 } };
+    var r = await fetch(FS + ':runQuery?key=' + encodeURIComponent(API_KEY), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+      body: JSON.stringify(body)
+    });
+    if (r.status === 401 || r.status === 403) throw new Error('auth');
+    var j = await r.json();
+    if (!Array.isArray(j)) throw new Error('query');
+    var map = {};
+    j.filter(function (x) { return x.document; }).forEach(function (x) {
+      var f = x.document.fields || {};
+      var g = function (k) { var v = f[k] || {}; return v.stringValue != null ? v.stringValue : ''; };
+      if (f.erased && f.erased.booleanValue === true) return;
+      var vid = g('vid');
+      if (vid) map[vid] = { name: g('name'), grade: g('grade') };
+    });
+    return map;
+  }
+
+  function docId(name) { return String(name || '').split('/').pop(); }
+
+  async function delDoc(token, collection, id) {
+    var r = await fetch(FS + '/' + collection + '/' + encodeURIComponent(id) + '?key=' + encodeURIComponent(API_KEY), {
+      method: 'DELETE',
+      headers: { 'Authorization': 'Bearer ' + token }
+    });
+    return r.ok;
+  }
+
+  /* تنظيف دوري: أي مستند اسمه انتهت مدته (٣٠ يوم) بيتشال، وسجل الزيارات الأقدم من ٣٠ يوم كمان */
+  async function cleanup(token) {
+    var now = Date.now();
+    try {
+      var q1 = await fetch(FS + ':runQuery?key=' + encodeURIComponent(API_KEY), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+        body: JSON.stringify({ structuredQuery: { from: [{ collectionId: 'students' }], where: { fieldFilter: { field: { fieldPath: 'expiresAt' }, op: 'LESS_THAN_OR_EQUAL', value: { timestampValue: new Date(now).toISOString() } } }, limit: 300 } })
+      });
+      var j1 = await q1.json();
+      if (Array.isArray(j1)) {
+        for (var i = 0; i < j1.length; i++) {
+          if (j1[i].document) await delDoc(token, 'students', docId(j1[i].document.name));
+        }
+      }
+    } catch (e) { }
+    try {
+      var cutoff = now - KEEP_DAYS * 86400000;
+      var q2 = await fetch(FS + ':runQuery?key=' + encodeURIComponent(API_KEY), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+        body: JSON.stringify({ structuredQuery: { from: [{ collectionId: 'hits' }], where: { fieldFilter: { field: { fieldPath: 'ts' }, op: 'LESS_THAN', value: { integerValue: String(cutoff) } } }, limit: 300 } })
+      });
+      var j2 = await q2.json();
+      if (Array.isArray(j2)) {
+        for (var k = 0; k < j2.length; k++) {
+          if (j2[k].document) await delDoc(token, 'hits', docId(j2[k].document.name));
+        }
+      }
+    } catch (e) { }
   }
 
   function render(hits) {
@@ -228,11 +295,21 @@
     var midnight = new Date(); midnight.setHours(0, 0, 0, 0);
     try {
       var hits = await queryHits(a.idToken, midnight.getTime());
+      var students = await queryStudents(a.idToken);
+      hits.forEach(function (h) {
+        var s = students[h.vid];
+        if (!s) return;
+        if (!h.name && s.name) h.name = s.name;
+        if (!h.grade && s.grade) h.grade = s.grade;
+      });
       $('#loginCard').style.display = 'none';
       $('#dash').style.display = 'block';
       $('#tools').style.display = 'flex';
       render(hits);
-      if (!timer) timer = setInterval(load, 60000);
+      if (!timer) {
+        timer = setInterval(load, 60000);
+        cleanup(a.idToken);
+      }
     } catch (e) {
       if (e.message === 'auth') { setAuth(null); showLogin(); }
       else { $('#err').textContent = 'مش قادر أجيب البيانات: ' + e.message; }
