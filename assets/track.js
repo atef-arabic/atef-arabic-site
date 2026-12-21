@@ -56,10 +56,11 @@
     return { page: name, path: path, item: id, title: domTitle() };
   }
 
-  function write(path, fields, method) {
+  function write(path, fields, method, docId) {
     if (!API_KEY || API_KEY.indexOf('__') === 0) return Promise.resolve(false);
+    var url = BASE + path + (docId ? '?documentId=' + encodeURIComponent(docId) + '&key=' : '?key=') + encodeURIComponent(API_KEY);
     try {
-      return fetch(BASE + path + '?key=' + encodeURIComponent(API_KEY), {
+      return fetch(url, {
         method: method || 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ fields: fields }),
@@ -84,7 +85,7 @@
       title: str(p.title)
     };
     if (extra) for (var k in extra) fields[k] = extra[k];
-    write('/hits/' + encodeURIComponent(v + '_' + now.toString(36) + '_' + rnd(4)), fields, 'POST');
+    write('/hits', fields, 'POST', v + '_' + now.toString(36) + '_' + rnd(4));
   }
 
   /* الاسم والصف: مستند واحد لكل زائر، وبيتمسح لوحده بعد ٣٠ يوم من آخر زيارة */
