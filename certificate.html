@@ -32,8 +32,9 @@
   .pv-btn-ink:hover{background:#1533a0}
   .pv-btn-line{background:#fff;color:#1d4ed8;border-color:#1d4ed8}
   .pv-btn-line:hover{background:#eaf1ff}
-  .pv-stage{width:100%;display:flex;justify-content:center;padding:4px 0}
-  .pv-scaler{transform-origin:top center}
+  .pv-grid>*{min-width:0}
+  .pv-stage{width:100%;display:flex;justify-content:center;padding:4px 0;min-width:0;max-width:100%}
+  .pv-scaler{transform-origin:top center;max-width:100%}
 
   /* ================= الشهادة A4 ================= */
   .cert{
@@ -105,7 +106,7 @@
     .pv-wrap{padding:0;max-width:none}
     .pv-grid{display:block}
     .pv-stage{padding:0;display:block}
-    .pv-scaler{transform:none!important;height:auto!important}
+    .pv-scaler{transform:none!important;height:auto!important;zoom:1!important}
     .cert{box-shadow:none;page-break-after:avoid;break-after:avoid}
   }
 </style>
@@ -230,12 +231,13 @@
   render();
 
   function fit(){
-    var host = scaler.parentElement;
-    var avail = host.clientWidth - 2;
-    var w = cert.offsetWidth || 794;
-    var s = Math.min(1, avail / w);
-    scaler.style.transform = 'scale(' + s + ')';
-    scaler.style.height = (cert.offsetHeight * s) + 'px';
+    var avail = Math.min(window.innerWidth || 0, document.documentElement.clientWidth || 0) - 44;
+    if (!avail || avail < 120) avail = 320;
+    var s = Math.min(1, avail / 794);
+    if (s < 0.2) s = 0.2;
+    scaler.style.zoom = s;
+    scaler.style.transform = 'none';
+    scaler.style.height = 'auto';
   }
   window.addEventListener('resize', fit);
   fit(); setTimeout(fit, 100); setTimeout(fit, 800);
@@ -246,6 +248,8 @@
   document.getElementById('pngBtn').addEventListener('click', function(){
     var btn = this, old = btn.textContent;
     btn.disabled = true; btn.textContent = 'بنجهّز الصورة…';
+    var prevZoom = scaler.style.zoom;
+    scaler.style.zoom = '1';
     var w = cert.offsetWidth, h = cert.offsetHeight;
     htmlToImage.toPng(cert, {
       pixelRatio: Math.max(2, 2480 / w),
@@ -259,7 +263,7 @@
       document.body.appendChild(a); a.click(); a.remove();
     }).catch(function(){
       alert('تحميل الصورة مش ناجح دلوقتي — استخدم زر PDF، ونفس الشكل هيطلع.');
-    }).then(function(){ btn.disabled = false; btn.textContent = old; });
+    }).then(function(){ scaler.style.zoom = prevZoom; btn.disabled = false; btn.textContent = old; });
   });
 })();
 </script>
