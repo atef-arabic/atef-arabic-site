@@ -56,7 +56,9 @@
 .ask-note a{color:var(--crimson);font-weight:600}
 @media(min-width:760px){.ask-notes{grid-template-columns:1fr 1fr}}
 </style>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/kashkol.css"></head>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/kashkol.css"><script async src="https://www.googletagmanager.com/gtag/js?id=G-E0TT0H3KVH"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-E0TT0H3KVH');</script>
+</head>
 <body data-page="ask"><aside class="side-tabs"><a class="t1" href="courses.html">كورسات</a><a class="t2" href="exams.html">امتحانات</a><a class="t3" href="bank.html">بنك الأسئلة</a><a class="t4" href="library.html">مذكرات</a><a class="t5" href="ask.html">اسأل عاطف</a></aside>
 <header class="site-header">
   <div class="wrap nav">
@@ -174,5 +176,6 @@ document.getElementById('sugg').addEventListener('click', function(e){ if(e.targ
 clearBtn.addEventListener('click', function(){ msgs = []; save(); log.innerHTML = ''; greet(); qEl.focus(); });
 restore(); greet(); qEl.focus();
 </script>
+<script src="assets/track.js" defer></script>
 </body>
 </html>

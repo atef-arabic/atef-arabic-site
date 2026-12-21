@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>نشاط المنصة — أ. محمد عاطف</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--red:#b3121f;--bg:#0b0b0b;--card:#141414;--line:#262626;--mut:#a9a9a9}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:#fff;font:400 15px/1.7 "Noto Kufi Arabic",system-ui,sans-serif}
+  .wrap{max-width:1000px;margin:0 auto;padding:20px 16px 60px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+  h1{font-size:20px;margin:0}
+  h1 i{display:inline-block;width:6px;height:6px;background:var(--red);border-radius:50%;margin-inline-start:6px}
+  .sub{color:var(--mut);font-size:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .kpi{background:#101010;border:1px solid var(--line);border-radius:14px;padding:14px}
+  .kpi b{display:block;font-size:26px;line-height:1.2}
+  .kpi span{color:var(--mut);font-size:12px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--mut);font-weight:600;font-size:12px}
+  .bar{height:6px;background:var(--red);border-radius:99px;min-width:4px}
+  .barwrap{background:#1d1d1d;border-radius:99px;overflow:hidden}
+  .pill{display:inline-block;background:#1c1c1c;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12px;color:#ddd}
+  .live{display:inline-flex;align-items:center;gap:6px;color:#7ee08a;font-size:12px}
+  .live i{width:8px;height:8px;background:#7ee08a;border-radius:50%;display:inline-block;animation:p 1.4s infinite}
+  @keyframes p{0%{opacity:1}50%{opacity:.3}100%{opacity:1}}
+  input,button{font:inherit}
+  .login{max-width:380px;margin:40px auto}
+  .login input{width:100%;padding:11px 12px;margin-bottom:10px;border-radius:10px;border:1px solid var(--line);background:#0d0d0d;color:#fff}
+  .login button{width:100%;padding:11px;border:0;border-radius:10px;background:var(--red);color:#fff;font-weight:700;cursor:pointer}
+  .err{color:#ff8f8f;font-size:13px;min-height:20px}
+  .btn{background:#1c1c1c;border:1px solid var(--line);color:#fff;border-radius:10px;padding:8px 14px;cursor:pointer}
+  .muted{color:var(--mut)}
+  .empty{color:var(--mut);font-size:13px;padding:8px 0}
+  @media(max-width:520px){.wrap{padding:14px 12px 50px}.kpi b{font-size:22px}th,td{font-size:12px;padding:7px 4px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>نشاط المنصة<i></i></h1>
+      <div class="sub">متابعة مين فاتح المنصة دلوقتي — أ. محمد عاطف</div>
+    </div>
+    <div id="tools" style="display:none;gap:8px;align-items:center">
+      <span class="live"><i></i> تحديث تلقائي</span>
+      <button class="btn" id="refresh">تحديث</button>
+      <button class="btn" id="logout">خروج</button>
+    </div>
+  </header>
+
+  <div id="loginCard" class="card login">
+    <div style="margin-bottom:12px;font-weight:700">دخول لوحة المتابعة</div>
+    <input id="email" type="email" placeholder="الإيميل" autocomplete="username">
+    <input id="pass" type="password" placeholder="الباسورد" autocomplete="current-password">
+    <div class="err" id="err"></div>
+    <button id="loginBtn">دخول</button>
+  </div>
+
+  <div id="dash" style="display:none">
+    <div class="card">
+      <div class="grid" id="kpis"></div>
+    </div>
+    <div class="card">
+      <div style="font-weight:700;margin-bottom:10px">مين فاتح دلوقتي <span class="muted" style="font-weight:400;font-size:12px">(آخر ٣٠ دقيقة)</span></div>
+      <div id="live"></div>
+    </div>
+    <div class="card">
+      <div style="font-weight:700;margin-bottom:10px">أكتر الصفحات فتحًا النهاردة</div>
+      <div id="pages"></div>
+    </div>
+    <div class="card">
+      <div style="font-weight:700;margin-bottom:10px">الامتحانات والدروس</div>
+      <div id="items"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var API_KEY = 'AIzaSyBzmQRMMzolZ_SoBOT-F3_g6ARwWIp7GTs';
+  var PROJECT = 'atef-track';
+  var FS = 'https://firestore.googleapis.com/v1/projects/' + PROJECT + '/databases/(default)/documents';
+  var IDT = 'https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=' + API_KEY;
+  var TOK = 'https://securetoken.googleapis.com/v1/token?key=' + API_KEY;
+  var LS = 'atf_admin_auth';
+
+  var $ = function (s) { return document.querySelector(s); };
+  function getAuth() { try { return JSON.parse(localStorage.getItem(LS) || 'null'); } catch (e) { return null; } }
+  function setAuth(a) { try { if (a) localStorage.setItem(LS, JSON.stringify(a)); else localStorage.removeItem(LS); } catch (e) { } }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function ago(ms) {
+    var d = Math.max(0, Date.now() - ms), m = Math.floor(d / 60000);
+    if (m < 1) return 'دلوقتي';
+    if (m < 60) return 'من ' + m + ' دقيقة';
+    var h = Math.floor(m / 60);
+    if (h < 24) return 'من ' + h + ' ساعة';
+    return 'من ' + Math.floor(h / 24) + ' يوم';
+  }
+  function hhmm(ms) {
+    try { return new Date(ms).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; }
+  }
+
+  async function refreshToken(a) {
+    var r = await fetch(TOK, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(a.refreshToken) });
+    if (!r.ok) throw new Error('session');
+    var j = await r.json();
+    var n = { idToken: j.id_token, refreshToken: j.refresh_token, email: a.email, exp: Date.now() + (+j.expires_in) * 1000 };
+    setAuth(n);
+    return n;
+  }
+
+  async function login(email, pass) {
+    var r = await fetch(IDT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email, password: pass, returnSecureToken: true }) });
+    var j = await r.json();
+    if (!r.ok) {
+      var m = (j.error && j.error.message) || 'login_failed';
+      throw new Error(m === 'INVALID_LOGIN_CREDENTIALS' || m === 'EMAIL_NOT_FOUND' || m === 'INVALID_PASSWORD' ? 'الإيميل أو الباسورد غلط' : m);
+    }
+    var a = { idToken: j.idToken, refreshToken: j.refreshToken, email: j.email, exp: Date.now() + (+j.expiresIn) * 1000 };
+    setAuth(a);
+    return a;
+  }
+
+  async function queryHits(token, sinceMs) {
+    var body = {
+      structuredQuery: {
+        from: [{ collectionId: 'hits' }],
+        where: { fieldFilter: { field: { fieldPath: 'ts' }, op: 'GREATER_THAN_OR_EQUAL', value: { integerValue: String(sinceMs) } } },
+        orderBy: [{ field: { fieldPath: 'ts' }, direction: 'DESCENDING' }],
+        limit: 500
+      }
+    };
+    var r = await fetch(FS + ':runQuery?key=' + encodeURIComponent(API_KEY), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+      body: JSON.stringify(body)
+    });
+    if (r.status === 401 || r.status === 403) throw new Error('auth');
+    var j = await r.json();
+    if (!Array.isArray(j)) throw new Error('query');
+    return j.filter(function (x) { return x.document; }).map(function (x) {
+      var f = x.document.fields || {};
+      var g = function (k) { var v = f[k] || {}; return v.stringValue != null ? v.stringValue : (v.integerValue != null ? +v.integerValue : ''); };
+      return { ts: +g('ts'), vid: g('vid'), name: g('name'), grade: g('grade'), page: g('page'), item: g('item'), title: g('title') };
+    });
+  }
+
+  function render(hits) {
+    var now = Date.now(), midnight = new Date(); midnight.setHours(0, 0, 0, 0);
+    var today = hits.filter(function (h) { return h.ts >= midnight.getTime(); });
+    var live = today.filter(function (h) { return now - h.ts < 30 * 60 * 1000; });
+    var byVid = {};
+    today.forEach(function (h) { if (!byVid[h.vid] || byVid[h.vid].ts < h.ts) byVid[h.vid] = h; });
+    var uniq = Object.keys(byVid).length;
+    var named = Object.keys(byVid).filter(function (k) { return byVid[k].name; }).length;
+
+    $('#kpis').innerHTML =
+      kpi(live.length, 'نشطين دلوقتي') +
+      kpi(today.length, 'فتحات النهاردة') +
+      kpi(uniq, 'طلاب مختلفين النهاردة') +
+      kpi(named, 'منهم معرّفين بالاسم');
+
+    /* live list */
+    var lv = {}, order = [];
+    live.slice().sort(function (a, b) { return b.ts - a.ts; }).forEach(function (h) {
+      if (!lv[h.vid]) { lv[h.vid] = h; order.push(h.vid); }
+    });
+    if (!order.length) $('#live').innerHTML = '<div class="empty">مفيش حد فاتح دلوقتي.</div>';
+    else {
+      var rows = order.slice(0, 40).map(function (v) {
+        var h = lv[v];
+        return '<tr><td>' + (h.name ? esc(h.name) : '<span class="muted">بدون اسم</span>') + '</td><td>' + esc(h.grade || '—') + '</td><td>' + esc(h.page) + (h.title ? ' <span class="muted">— ' + esc(h.title).slice(0, 40) + '</span>' : '') + '</td><td>' + hhmm(h.ts) + '</td><td>' + ago(h.ts) + '</td></tr>';
+      }).join('');
+      $('#live').innerHTML = '<table><thead><tr><th>الاسم</th><th>الصف</th><th>الصفحة</th><th>الوقت</th><th>آخر نشاط</th></tr></thead><tbody>' + rows + '</tbody></table>';
+    }
+
+    /* pages */
+    var pc = {};
+    today.forEach(function (h) { pc[h.page] = (pc[h.page] || 0) + 1; });
+    var parr = Object.keys(pc).map(function (k) { return [k, pc[k]]; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 8);
+    var max = parr.length ? parr[0][1] : 1;
+    $('#pages').innerHTML = parr.length ? '<table><tbody>' + parr.map(function (p) {
+      return '<tr><td style="width:120px">' + esc(p[0]) + '</td><td style="width:60px" class="muted">' + p[1] + '</td><td><div class="barwrap"><div class="bar" style="width:' + Math.round(p[1] / max * 100) + '%"></div></div></td></tr>';
+    }).join('') + '</tbody></table>' : '<div class="empty">لسه مفيش بيانات النهاردة.</div>';
+
+    /* items (exam / lesson titles) */
+    var ic = {};
+    today.forEach(function (h) {
+      if (!h.title) return;
+      var k = h.page + ' — ' + h.title;
+      ic[k] = (ic[k] || 0) + 1;
+    });
+    var iarr = Object.keys(ic).map(function (k) { return [k, ic[k]]; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 8);
+    $('#items').innerHTML = iarr.length ? '<table><tbody>' + iarr.map(function (p) {
+      return '<tr><td>' + esc(p[0]) + '</td><td class="muted" style="width:60px">' + p[1] + '</td></tr>';
+    }).join('') + '</tbody></table>' : '<div class="empty">لسه مفيش امتحانات أو دروس اتفتحت النهاردة.</div>';
+  }
+
+  function kpi(n, label) { return '<div class="kpi"><b>' + n + '</b><span>' + label + '</span></div>'; }
+
+  var timer = null;
+  async function load() {
+    var a = getAuth();
+    if (!a) { showLogin(); return; }
+    if (!a.exp || a.exp < Date.now() + 60000) {
+      try { a = await refreshToken(a); } catch (e) { setAuth(null); showLogin(); return; }
+    }
+    var midnight = new Date(); midnight.setHours(0, 0, 0, 0);
+    try {
+      var hits = await queryHits(a.idToken, midnight.getTime());
+      $('#loginCard').style.display = 'none';
+      $('#dash').style.display = 'block';
+      $('#tools').style.display = 'flex';
+      render(hits);
+      if (!timer) timer = setInterval(load, 60000);
+    } catch (e) {
+      if (e.message === 'auth') { setAuth(null); showLogin(); }
+      else { $('#err').textContent = 'مش قادر أجيب البيانات: ' + e.message; }
+    }
+  }
+
+  function showLogin() {
+    $('#loginCard').style.display = 'block';
+    $('#dash').style.display = 'none';
+    $('#tools').style.display = 'none';
+  }
+
+  $('#loginBtn').addEventListener('click', async function () {
+    $('#err').textContent = '';
+    try {
+      await login(($('#email').value || '').trim(), $('#pass').value || '');
+      $('#pass').value = '';
+      load();
+    } catch (e) { $('#err').textContent = e.message; }
+  });
+  $('#refresh').addEventListener('click', load);
+  $('#logout').addEventListener('click', function () { setAuth(null); if (timer) { clearInterval(timer); timer = null; } showLogin(); });
+
+  var a0 = getAuth();
+  if (a0 && a0.email) $('#email').value = a0.email; else $('#email').value = 'mr.moaateff@gmail.com';
+  load();
+})();
+</script>
+</body>
+</html>
