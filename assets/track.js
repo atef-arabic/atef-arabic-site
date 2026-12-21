@@ -27,13 +27,21 @@
     'ask.html': 'اسأل عاطف', 'download.html': 'التطبيق', 'qr.html': 'مولّد QR',
     'certificate.html': 'شهادة'
   };
+  var GENERIC = { 'الدرس':1, 'الامتحان':1, 'الكورس':1, 'الرئيسية':1, 'منصة العاطف':1, 'المنصة':1 };
+  function domTitle() {
+    var els = document.querySelectorAll('#app h1, main h1, h1, .lesson-title');
+    for (var i = 0; i < els.length; i++) {
+      var t = (els[i].innerText || '').replace(/\s+/g, ' ').trim();
+      if (t && t.length >= 3 && t.length <= 90 && !GENERIC[t]) return t;
+    }
+    return '';
+  }
   function pageInfo() {
     var path = location.pathname.split('/').pop() || 'index.html';
     var params = new URLSearchParams(location.search);
     var id = params.get('id') || '';
     var name = PAGE_NAMES[path] || path;
-    var title = (document.title || '').split('|')[0].trim();
-    return { page: name, path: path, item: id, title: title };
+    return { page: name, path: path, item: id, title: domTitle() };
   }
 
   function write(path, fields) {
@@ -110,7 +118,8 @@
       '#atf-id-box input,#atf-id-box select{width:100%;box-sizing:border-box;margin:0 0 8px;padding:9px 10px;border-radius:9px;border:1px solid #333;background:#0d0d0d;color:#fff;font:inherit}',
       '#atf-id-box .row{display:flex;gap:8px}',
       '#atf-id-box .save{flex:1;background:#b3121f;color:#fff;border:0;border-radius:9px;padding:9px;font:600 14px/1 "Noto Kufi Arabic",system-ui;cursor:pointer}',
-      '#atf-id-box .skip{background:#222;color:#cfcfcf;border:0;border-radius:9px;padding:9px 12px;font:600 14px/1 "Noto Kufi Arabic",system-ui;cursor:pointer}'
+      '#atf-id-box .skip{background:#222;color:#cfcfcf;border:0;border-radius:9px;padding:9px 12px;font:600 14px/1 "Noto Kufi Arabic",system-ui;cursor:pointer}',
+      '@media(max-width:520px){#atf-id-btn{padding:7px 11px;font-size:11.5px;max-width:52vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;bottom:12px;inset-inline-start:10px}#atf-id-box{bottom:52px;inset-inline-start:10px;padding:12px}}'
     ].join('\n');
     document.head.appendChild(s);
   }
@@ -150,8 +159,12 @@
   }
 
   function start() {
-    if (shouldSend()) sendHit();
     buildBox();
+    var tries = 0;
+    (function waitTitle() {
+      if (domTitle() || tries >= 10) { if (shouldSend()) sendHit(); }
+      else { tries++; setTimeout(waitTitle, 400); }
+    })();
     setInterval(function () {
       if (document.visibilityState === 'visible') sendHit();
     }, 5 * 60 * 1000);

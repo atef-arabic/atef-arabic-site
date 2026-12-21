@@ -69,7 +69,7 @@
       <div class="grid" id="kpis"></div>
     </div>
     <div class="card">
-      <div style="font-weight:700;margin-bottom:10px">مين فاتح دلوقتي <span class="muted" style="font-weight:400;font-size:12px">(آخر ٣٠ دقيقة)</span></div>
+      <div style="font-weight:700;margin-bottom:10px">مين فاتح دلوقتي <span class="muted" style="font-weight:400;font-size:12px">(خلال ٣٠ دقيقة الأخيرة)</span></div>
       <div id="live"></div>
     </div>
     <div class="card">
@@ -177,7 +177,8 @@
     else {
       var rows = order.slice(0, 40).map(function (v) {
         var h = lv[v];
-        return '<tr><td>' + (h.name ? esc(h.name) : '<span class="muted">بدون اسم</span>') + '</td><td>' + esc(h.grade || '—') + '</td><td>' + esc(h.page) + (h.title ? ' <span class="muted">— ' + esc(h.title).slice(0, 40) + '</span>' : '') + '</td><td>' + hhmm(h.ts) + '</td><td>' + ago(h.ts) + '</td></tr>';
+        var lbl = (h.title && h.title !== h.page) ? (esc(h.page) + ' <span class="muted">— ' + esc(h.title).slice(0, 45) + '</span>') : esc(h.page);
+        return '<tr><td>' + (h.name ? esc(h.name) : '<span class="muted">بدون اسم</span>') + '</td><td>' + esc(h.grade || '—') + '</td><td>' + lbl + '</td><td>' + hhmm(h.ts) + '</td><td>' + ago(h.ts) + '</td></tr>';
       }).join('');
       $('#live').innerHTML = '<table><thead><tr><th>الاسم</th><th>الصف</th><th>الصفحة</th><th>الوقت</th><th>آخر نشاط</th></tr></thead><tbody>' + rows + '</tbody></table>';
     }
@@ -195,7 +196,7 @@
     var ic = {};
     today.forEach(function (h) {
       if (!h.title) return;
-      var k = h.page + ' — ' + h.title;
+      var k = h.title;
       ic[k] = (ic[k] || 0) + 1;
     });
     var iarr = Object.keys(ic).map(function (k) { return [k, ic[k]]; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 8);
