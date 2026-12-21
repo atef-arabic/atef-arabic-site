@@ -163,10 +163,10 @@
     var named = Object.keys(byVid).filter(function (k) { return byVid[k].name; }).length;
 
     $('#kpis').innerHTML =
-      kpi(live.length, 'نشطين دلوقتي') +
-      kpi(today.length, 'فتحات النهاردة') +
-      kpi(uniq, 'طلاب مختلفين النهاردة') +
-      kpi(named, 'منهم معرّفين بالاسم');
+      kpi(live.length, { zero: '٠ نشط', one: 'نشط واحد', two: 'نشطان', few: 'نشطين', many: 'نشيطًا', plain: 'نشط' }, 'دلوقتي') +
+      kpi(today.length, { zero: '٠ فتحة', one: 'فتحة واحدة', two: 'فتحتان', few: 'فتحات', many: 'فتحة', plain: 'فتحة' }, 'النهاردة') +
+      kpi(uniq, { zero: '٠ طالب', one: 'طالب واحد', two: 'طالبان', few: 'طلاب', many: 'طالبًا', plain: 'طالب' }, 'النهاردة') +
+      kpi(named, { zero: '٠ بالاسم', one: 'واحد بالاسم', two: 'اثنان بالاسم', few: 'بالاسم', many: 'بالاسم', plain: 'بالاسم' }, 'النهاردة');
 
     /* live list */
     var lv = {}, order = [];
@@ -205,7 +205,18 @@
     }).join('') + '</tbody></table>' : '<div class="empty">لسه مفيش امتحانات أو دروس اتفتحت النهاردة.</div>';
   }
 
-  function kpi(n, label) { return '<div class="kpi"><b>' + n + '</b><span>' + label + '</span></div>'; }
+  function phrase(n, f) {
+    if (n === 0) return f.zero;
+    if (n === 1) return f.one;
+    if (n === 2) return f.two;
+    if (n >= 3 && n <= 10) return n + ' ' + f.few;
+    if (n >= 11 && n <= 99) return n + ' ' + f.many;
+    return n + ' ' + f.plain;
+  }
+  function kpi(n, f, cap) {
+    var t = phrase(n, f);
+    return '<div class="kpi"><b>' + t + '</b><span>' + cap + '</span></div>';
+  }
 
   var timer = null;
   async function load() {
