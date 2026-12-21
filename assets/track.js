@@ -162,7 +162,7 @@
       '#atf-id-box .wipe{display:block;width:100%;margin-top:10px;background:none;border:0;color:#ff9d9d;text-decoration:underline;font:600 12.5px/1.4 "Noto Kufi Arabic",system-ui;cursor:pointer;padding:4px 0}',
       '#atf-id-box .done{margin:8px 0 0;font-size:12.5px;color:#7ee08a;display:none}',
       '#atf-id-box .done.show{display:block}',
-      '@media(max-width:520px){#atf-id-btn{padding:7px 11px;font-size:11.5px;max-width:52vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;bottom:12px;inset-inline-start:10px}#atf-id-box{bottom:52px;inset-inline-start:10px;padding:12px}}'
+      '@media(max-width:520px){#atf-id-btn{padding:7px 11px;font-size:11.5px;max-width:52vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;bottom:12px;inset-inline-start:10px}#atf-id-box{bottom:52px;inset-inline-start:6%;width:88%;padding:12px}}'
     ].join('\n');
     document.head.appendChild(s);
   }
@@ -177,7 +177,7 @@
     var box = document.createElement('div');
     box.id = 'atf-id-box';
     box.innerHTML = '<h4>مين معانا؟</h4>' +
-      '<p>المنصة بتسجّل زياراتك بشكل مجهول: آخر زيارة والصفحة اللي فتحتها. لو كتبت اسمك وصفك بيتسجلو معاك علشان أ. محمد يعرف مين بيتابع. البيانات دي بتتمسح لوحدها بعد ٣٠ يوم، وتقدر تمسحها في أي وقت من الزرار اللي تحت. ده اختياري ومش بيقفل أي حاجة في المنصة.</p>' +
+      '<p>المنصة بتسجل زياراتك بشكل مجهول. لو كتبت اسمك وصفك بيتسجلو علشان أ. محمد يعرف مين بيتابع، وبيتمسحوا بعد ٣٠ يوم. تقدر تمسحهم في أي وقت من تحت. اختياري ومش بيقفل أي حاجة.</p>' +
       '<p style="margin:0 0 10px">وفيها إحصائيات جوجل المجهولة. <a href="privacy.html" target="_blank" rel="noopener" style="color:#ff9d9d;text-decoration:underline">التفاصيل</a></p>' +
       '<input id="atf-n" type="text" placeholder="اسمك" maxlength="40">' +
       '<select id="atf-g"><option value="">اختار صفك (اختياري)</option>' +
