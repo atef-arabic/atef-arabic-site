@@ -177,7 +177,7 @@
     var box = document.createElement('div');
     box.id = 'atf-id-box';
     box.innerHTML = '<h4>مين معانا؟</h4>' +
-      '<p>المنصة بتسجل زياراتك بشكل مجهول. لو كتبت اسمك وصفك بيتسجلو علشان أ. محمد يعرف مين بيتابع، وبيتمسحوا بعد ٣٠ يوم. تقدر تمسحهم في أي وقت من تحت. اختياري ومش بيقفل أي حاجة.</p>' +
+      '<p>المنصة بتسجل زياراتك بشكل مجهول. لو كتبت اسمك وصفك بيتسجلو علشان أ. محمد يعرف مين بيتابع، وبيتمسحوا بعد ٣٠ يوم (التنظيف بيتم لما لوحة المتابعة تتفتح). تقدر تمسحهم في أي وقت من تحت. اختياري ومش بيقفل أي حاجة.</p>' +
       '<p style="margin:0 0 10px">وفيها إحصائيات جوجل المجهولة. <a href="privacy.html" target="_blank" rel="noopener" style="color:#ff9d9d;text-decoration:underline">التفاصيل</a></p>' +
       '<input id="atf-n" type="text" placeholder="اسمك" maxlength="40">' +
       '<select id="atf-g"><option value="">اختار صفك (اختياري)</option>' +
