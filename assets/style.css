@@ -295,3 +295,5 @@ textarea.field{min-height:120px;resize:vertical;line-height:1.9}
   .hero-cover .hero-actions{justify-content:center;gap:10px}
   .hero-cover .btn{padding:13px 18px;font-size:15.5px}
 }
+
+@media (max-width:520px){.exam-item h3{line-height:1.9}}
