@@ -368,6 +368,13 @@
         if (done === session.length && session.length) barTxt.innerHTML = 'خلصت! راجع إجاباتك مع نموذج الإجابة.';
         return;
       }
+      if (obj < session.length) {
+        barTxt.innerHTML = 'جاوبت <b>' + num(done) + '</b> من <b>' + num(session.length) + '</b> · <b>' + num(score) + '</b> صح من <b>' + num(obj) + '</b> موضوعي';
+        if (done === session.length && session.length) {
+          barTxt.innerHTML = 'خلصت! <b>' + num(score) + '</b> صح من <b>' + num(obj) + '</b> موضوعي — وراجع إجاباتك المقالية مع نموذج الإجابة.';
+        }
+        return;
+      }
       barTxt.innerHTML = '<b>' + num(score) + '</b> صح من <b>' + num(done) + '</b> اتجاوب من ' + num(session.length);
       if (done === session.length && session.length) {
         barTxt.innerHTML = 'خلصت! نتيجتك <b>' + num(score) + '</b> من <b>' + num(session.length) + '</b> (' + num(Math.round(score * 100 / session.length)) + '٪)';
