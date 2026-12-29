@@ -533,7 +533,8 @@
         }
       });
       var pct = auto ? Math.round(right * 100 / auto) : 0;
-      result.innerHTML = '<div class="panel bone"><div class="score"><b>' + num(right) + '</b><span>من ' + num(auto) + ' في الأسئلة الموضوعية (' + num(pct) + '٪)</span></div>' +
+      result.innerHTML = e.noScore ? '<div class="panel bone"><p class="mute" style="margin:0">تم تسليم إجاباتك. راجع إجاباتك مع المدرس.</p></div>' :
+        '<div class="panel bone"><div class="score"><b>' + num(right) + '</b><span>من ' + num(auto) + ' في الأسئلة الموضوعية (' + num(pct) + '٪)</span></div>' +
         '<p class="mute" style="margin:10px 0 0">' + num(qs.length - auto) + ' سؤال مقالي/خط ظهرلهم نموذج الإجابة فوق، راجعهم بنفسك مع تصحيح المدرس.</p></div>';
       bar.style.display = 'none';
       window.scrollTo({top: result.offsetTop - 120, behavior: 'smooth'});
