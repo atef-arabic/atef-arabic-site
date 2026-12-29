@@ -306,14 +306,38 @@
       session = shuffle(p.slice()).slice(0, c); answered = {}; score = 0;
       if (!session.length) { list.innerHTML = '<div class="empty"><b>مفيش أسئلة بالاختيار ده</b><p>جرّب تغيّر الصف أو الفرع أو الترم.</p></div>'; bar.style.display = 'none'; return; }
       list.innerHTML = session.map(function (q, idx) {
+        var meta = '<div class="meta">سؤال ' + num(idx + 1) + ' من ' + num(session.length) +
+          (q.topic ? ' · ' + esc(q.topic) : '') + (q.type === 'tf' ? ' · صح/خطأ' : (q.type === 'written' ? ' · مقالي' : '')) + '</div>';
+        if (q.type === 'written') {
+          return '<div class="qcard" id="q-' + q.id + '">' + meta +
+            '<div class="qbody">' + esc(q.text) + '</div>' +
+            '<textarea class="field" data-wq="' + q.id + '" placeholder="اكتب إجابتك هنا (للتدريب فقط، مش هتتصحح تلقائيًا)"></textarea>' +
+            '<div style="margin-top:10px"><button class="btn btn-line btn-sm" data-show="' + q.id + '">أظهر نموذج الإجابة</button></div>' +
+            '<div class="fb"></div></div>';
+        }
         var opts = (q.options || []).map(function (o, oi) {
           return '<button class="opt" data-q="' + q.id + '" data-o="' + oi + '">' + esc(o) + '</button>';
         }).join('');
-        return '<div class="qcard" id="q-' + q.id + '"><div class="meta">سؤال ' + num(idx + 1) + ' من ' + num(session.length) +
-          (q.topic ? ' · ' + esc(q.topic) : '') + (q.type === 'tf' ? ' · صح/خطأ' : '') + '</div>' +
+        return '<div class="qcard" id="q-' + q.id + '">' + meta +
           '<div class="qbody">' + esc(q.text) + '</div><div style="margin-top:12px">' + opts + '</div><div class="fb"></div></div>';
       }).join('');
       Array.prototype.forEach.call(list.querySelectorAll('.opt'), function (b) { b.addEventListener('click', function () { pick(b); }); });
+      Array.prototype.forEach.call(list.querySelectorAll('textarea[data-wq]'), function (t) {
+        t.addEventListener('input', function () { if (t.value) answered[t.dataset.wq] = 1; else delete answered[t.dataset.wq]; updateBar(); });
+      });
+      Array.prototype.forEach.call(list.querySelectorAll('[data-show]'), function (b) {
+        b.addEventListener('click', function () {
+          var qid = b.dataset.show, card = document.getElementById('q-' + qid);
+          var q = session.filter(function (x) { return String(x.id) === String(qid); })[0];
+          if (!q) return;
+          b.disabled = true; b.style.opacity = '0.6';
+          answered[qid] = 1; updateBar();
+          expOf(q).then(function (x) {
+            var fb = card.querySelector('.fb');
+            fb.innerHTML = '<div class="model"><b>نموذج الإجابة:</b>\n' + esc(x || 'مش متاح دلوقتي.') + '</div>';
+          });
+        });
+      });
       bar.style.display = 'flex'; updateBar();
       window.scrollTo({top: list.offsetTop - 90, behavior: 'smooth'});
     }
@@ -338,6 +362,12 @@
     }
     function updateBar() {
       var done = Object.keys(answered).length;
+      var obj = session.filter(function (q) { return q.type === 'mcq' || q.type === 'tf'; }).length;
+      if (!obj) {
+        barTxt.innerHTML = 'جاوبت <b>' + num(done) + '</b> من <b>' + num(session.length) + '</b>';
+        if (done === session.length && session.length) barTxt.innerHTML = 'خلصت! راجع إجاباتك مع نموذج الإجابة.';
+        return;
+      }
       barTxt.innerHTML = '<b>' + num(score) + '</b> صح من <b>' + num(done) + '</b> اتجاوب من ' + num(session.length);
       if (done === session.length && session.length) {
         barTxt.innerHTML = 'خلصت! نتيجتك <b>' + num(score) + '</b> من <b>' + num(session.length) + '</b> (' + num(Math.round(score * 100 / session.length)) + '٪)';
