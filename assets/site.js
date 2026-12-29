@@ -459,7 +459,7 @@
       '<section class="sec tight"><div class="wrap">' +
       crumb([{t: 'الرئيسية', href: 'index.html'}, {t: 'الامتحانات', href: 'exams.html'}, {t: GRADE[examGradeOf(e)] || '', href: 'exams.html?grade=' + examGradeOf(e)}, {t: e.title}]) +
       '<div class="strip" style="margin-bottom:18px"><b>' + num(qs.length) + ' سؤال</b><span>·</span>' +
-      ' الأسئلة الموضوعية بتتصحح تلقائيًا، والتعبير والخط بيتقارنوا بنموذج الإجابة بعد التسليم.' +
+      (e.noScore ? ' امتحان مقالي — إجاباتك بتتسلم للمدرس.' : ' الأسئلة الموضوعية بتتصحح تلقائيًا، والتعبير والخط بيتقارنوا بنموذج الإجابة بعد التسليم.') +
       (e.pdf ? '<a class="btn btn-line btn-sm" style="margin-inline-start:auto" href="' + esc(e.pdf) + '" target="_blank" rel="noopener">نسخة PDF للطباعة</a>' : '') + '</div>' +
       '<div id="exam"></div>' +
       '<div id="bar" class="bar" style="display:none"><div class="grow" id="bar-txt"></div><button id="submit" class="btn btn-crimson">سلّم الامتحان</button></div>' +
@@ -533,8 +533,7 @@
         }
       });
       var pct = auto ? Math.round(right * 100 / auto) : 0;
-      result.innerHTML = e.noScore ? '<div class="panel bone"><p class="mute" style="margin:0">تم تسليم إجاباتك. راجع إجاباتك مع المدرس.</p></div>' :
-        '<div class="panel bone"><div class="score"><b>' + num(right) + '</b><span>من ' + num(auto) + ' في الأسئلة الموضوعية (' + num(pct) + '٪)</span></div>' +
+      result.innerHTML = '<div class="panel bone"><div class="score"><b>' + num(right) + '</b><span>من ' + num(auto) + ' في الأسئلة الموضوعية (' + num(pct) + '٪)</span></div>' +
         '<p class="mute" style="margin:10px 0 0">' + num(qs.length - auto) + ' سؤال مقالي/خط ظهرلهم نموذج الإجابة فوق، راجعهم بنفسك مع تصحيح المدرس.</p></div>';
       bar.style.display = 'none';
       window.scrollTo({top: result.offsetTop - 120, behavior: 'smooth'});
