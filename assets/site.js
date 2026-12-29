@@ -264,7 +264,7 @@
 
   /* ---------------- bank ---------------- */
   function bankPage() {
-    var bank = D.bank || [];
+    var bank = (D.bank || []).filter(function (q) { return !q.draft; });
     var grades = {}; bank.forEach(function (q) { if (q.stage && q.grade) grades[q.stage + '-' + q.grade] = 1; });
     var gk = Object.keys(grades).sort(function (a, b) { return (a.indexOf('primary') === 0 ? 0 : 1) - (b.indexOf('primary') === 0 ? 0 : 1) || (parseInt(a.split('-')[1]) - parseInt(b.split('-')[1])); });
     var branches = unique(bank, 'branch').sort();
