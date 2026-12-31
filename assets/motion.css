@@ -1,6 +1,6 @@
 /* ============================================================
    منصة العاطف — طبقة الحركة (motion.css)
-   ملف إضافي فوق style.css + kashkol.css: بيضيف إحساس حركة بس،
+   ملف إضافي فوق style.css + kashkol.css: بيضيف إحساس حركة واضح بس،
    مابيغيّرش أي محتوى ولا لون هوية ولا ترتيب.
    كل القواعد مربوطة بـ html.mo — لو الجافاسكريبت ماشتغلش،
    أو المستخدم طالب تقليل الحركة، الموقع بيفضل زي ما هو بالظبط.
@@ -8,70 +8,105 @@
 
 /* ---------- شريط تقدّم القراءة ---------- */
 .mo-progress{
-  position:fixed;top:0;inset-inline:0;height:3px;z-index:80;pointer-events:none;
-  background:linear-gradient(270deg,var(--blue),#5b90f5);
+  position:fixed;top:0;inset-inline:0;height:4px;z-index:80;pointer-events:none;
+  background:linear-gradient(270deg,var(--blue),#6ea0f8);
+  box-shadow:0 1px 6px -1px rgba(29,78,216,.55);
   transform:scaleX(0);transform-origin:right center;
   transition:transform .1s linear;will-change:transform;
 }
-html.mo body[data-page] .mo-progress{opacity:.95}
+html.mo body[data-page] .mo-progress{opacity:1}
 
 /* ---------- الهيدر: زجاج + ظل عند النزول ---------- */
 html.mo .site-header{transition:box-shadow .35s cubic-bezier(.22,1,.36,1),background-color .35s ease}
-html.mo .site-header.mo-stuck{box-shadow:0 14px 34px -24px rgba(15,37,64,.6)}
+html.mo .site-header.mo-stuck{box-shadow:0 16px 38px -22px rgba(15,37,64,.7)}
 @supports ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
-  html.mo .site-header.mo-stuck{backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4)}
+  html.mo .site-header.mo-stuck{backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5)}
 }
 
-/* ---------- ظهور الأقسام وإنت بتنزل ---------- */
-html.mo .mo-r{opacity:0;transform:translate3d(0,18px,0)}
-html.mo .mo-r.mo-in{
+/* ---------- دخول الهيرو: عنوان ← وصف ← أزرار ← صورة ---------- */
+html.mo .mo-h{opacity:0;transform:translate3d(0,32px,0)}
+html.mo .mo-h.mo-hin{
   opacity:1;transform:none;
-  transition:opacity .62s cubic-bezier(.22,1,.36,1),transform .62s cubic-bezier(.22,1,.36,1);
+  transition:opacity .7s cubic-bezier(.2,.9,.2,1),transform .7s cubic-bezier(.2,.9,.2,1);
   transition-delay:var(--mo-d,0ms);
 }
+html.mo .hero-cover-art.mo-h{transform:translate3d(0,32px,0) scale(.92)}
+html.mo .hero-cover-art.mo-h.mo-hin{transform:none}
+
+/* ---------- ظهور الأقسام وإنت بتنزل ---------- */
+html.mo .mo-r{opacity:0;transform:translate3d(0,32px,0)}
+html.mo .mo-r.mo-in{
+  opacity:1;transform:none;
+  transition:opacity .7s cubic-bezier(.2,.9,.2,1),transform .7s cubic-bezier(.2,.9,.2,1);
+  transition-delay:var(--mo-d,0ms);
+}
+/* دوائر الصفوف: لفة خفيفة مع الظهور */
+html.mo .stage.mo-r{transform:translate3d(0,32px,0) rotate(-5deg) scale(.94)}
+html.mo .stage.mo-r.mo-in{transform:none}
 
 /* ---------- دخول الصفحة ---------- */
-@keyframes moPageIn{from{opacity:0;transform:translate3d(0,8px,0)}to{opacity:1;transform:none}}
-html.mo main.mo-page{animation:moPageIn .42s cubic-bezier(.22,1,.36,1) both}
+@keyframes moPageIn{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
+html.mo main.mo-page{animation:moPageIn .45s cubic-bezier(.22,1,.36,1) both}
 
-/* ---------- أزرار: ضغطة ناعمة ---------- */
-html.mo .btn{transition:background .18s ease,color .18s ease,border-color .18s ease,transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease}
-html.mo .btn:active{transform:translateY(1px) scale(.988)}
+/* ---------- لينكات النافبار: خط سفلي بيتحرك من اليمين للشمال ---------- */
+@media (min-width:901px){
+  html.mo .nav-links a{position:relative}
+  html.mo .nav-links a::after{
+    content:"";position:absolute;bottom:3px;inset-inline-start:10px;height:2.5px;width:0;
+    background:currentColor;border-radius:2px;opacity:1;
+    transition:width .3s cubic-bezier(.22,1,.36,1);
+  }
+  html.mo .nav-links a:hover::after,html.mo .nav-links a[aria-current="page"]::after{width:calc(100% - 20px)}
+}
+
+/* ---------- أزرار: ضغطة + لمعان ---------- */
+html.mo .btn{
+  position:relative;overflow:hidden;
+  transition:background .18s ease,color .18s ease,border-color .18s ease,transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease;
+}
+html.mo .btn:active{transform:translateY(1px) scale(.97)}
 html.mo .btn:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+html.mo .btn::after{
+  content:"";position:absolute;top:-70%;bottom:-70%;left:-60%;width:36%;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);
+  transform:skewX(-16deg);opacity:0;
+}
+@keyframes moShine{from{left:120%;opacity:.85}to{left:-60%;opacity:0}}
+html.mo .btn:hover::after{animation:moShine .75s ease}
 
 /* ---------- كروت ودواير ---------- */
 html.mo .card,html.mo .stage,html.mo .panel{
-  transition:transform .38s cubic-bezier(.22,1,.36,1),box-shadow .38s ease,border-color .22s ease,background .22s ease;
+  transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s ease,border-color .22s ease,background .22s ease;
 }
-html.mo .card:hover{transform:translateY(-4px)}
-html.mo .stage:hover{transform:translateY(-4px)}
-html.mo .card img{transition:transform .6s cubic-bezier(.22,1,.36,1)}
-html.mo .card:hover img{transform:scale(1.03)}
+html.mo .card:hover{transform:translateY(-8px);box-shadow:0 26px 46px -28px rgba(15,37,64,.6)}
+html.mo .stage:hover{transform:translateY(-8px)}
+html.mo .panel:hover{box-shadow:0 22px 40px -30px rgba(15,37,64,.5)}
+html.mo .card img{transition:transform .65s cubic-bezier(.22,1,.36,1)}
+html.mo .card:hover img{transform:scale(1.06)}
 html.mo .hero-cover-art img{transition:transform .8s cubic-bezier(.22,1,.36,1)}
-html.mo .hero-cover-art:hover img{transform:scale(1.012)}
+html.mo .hero-cover-art:hover img{transform:scale(1.03)}
 
 /* ---------- سطور القوايم (المكتبة / المتجر) ---------- */
 html.mo .tile,html.mo .row{transition:background .2s ease,box-shadow .25s ease}
 html.mo .tile .go,html.mo .row .go{transition:transform .28s cubic-bezier(.22,1,.36,1)}
-html.mo .tile:hover .go,html.mo .row:hover .go{transform:translateX(-4px)}
+html.mo .tile:hover .go,html.mo .row:hover .go{transform:translateX(-5px)}
 
 /* ---------- أرقام ثابتة العرض عشان العدّ ما يهزّش الكارت ---------- */
 html.mo .stat b,html.mo .stats b{font-variant-numeric:tabular-nums}
 
 /* ---------- احترام تقليل الحركة ---------- */
 @media (prefers-reduced-motion:reduce){
-  html.mo{scroll-behavior:auto}
   html.mo *,html.mo *::before,html.mo *::after{
     animation-duration:.001ms !important;animation-delay:0ms !important;
     transition-duration:.001ms !important;transition-delay:0ms !important;
   }
-  html.mo .mo-r{opacity:1 !important;transform:none !important}
+  html.mo .mo-r,html.mo .mo-h{opacity:1 !important;transform:none !important}
   html.mo .mo-progress{display:none}
 }
 
 /* ---------- الطباعة: كل حاجة ظاهرة ---------- */
 @media print{
   html.mo main{animation:none !important}
-  html.mo .mo-r{opacity:1 !important;transform:none !important}
+  html.mo .mo-r,html.mo .mo-h{opacity:1 !important;transform:none !important}
   .mo-progress{display:none !important}
 }

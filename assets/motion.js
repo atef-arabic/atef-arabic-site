@@ -1,8 +1,9 @@
 /* ============================================================
    منصة العاطف — motion.js
    طبقة حركة خفيفة، بدون أي مكتبة خارجية وبدون build step:
-   - أرقام الإحصائيات بتعدّ لحد قيمتها
-   - الأقسام بتظهر وإنت بتنزل
+   - دخول الهيرو: عنوان ← وصف ← أزرار ← صورة (كل واحد ورا التاني)
+   - أرقام الإحصائيات بتعدّ أول ما القسم يبان
+   - الأقسام والكروت بتظهر وإنت بتنزل (رفعة 32px + تتابع)
    - شريط تقدّم القراءة + هيدر زجاجي عند النزول
    - بتوقف تمامًا لو الجهاز طالب تقليل الحركة (prefers-reduced-motion)
    مابيغيّرش أي نص أو محتوى أو ترتيب؛ بيلفّ على العناصر الموجودة.
@@ -16,32 +17,55 @@
 
   root.classList.add('mo');
 
-  /* ---------- أدوات ---------- */
   var raf = window.requestAnimationFrame || function (f) { return setTimeout(f, 16); };
-  var easeOut = function (t) { return 1 - Math.pow(2, -10 * t); };
+  var COUNT_MS = 1400;          /* مدة عدّ الأرقام */
+  var STAGGER = 80;             /* تتابع ظهور الكروت */
+  var HERO_STEP = 110;          /* تتابع دخول الهيرو */
   var TARGETS = '.sec-head,.stat,.tile,.card,.stage,.stage-folder,.panel,.strip,.bundle,.pdf-row,.v-view,.row,.hero-cover-art,.hero-cover-side,.page-head>.wrap>*';
   var seen = new WeakSet();
+  var pending = [];
+  var counted = new WeakSet();
 
   /* ---------- 1) عدّ الأرقام ---------- */
   function countUp(el) {
+    if (counted.has(el)) return;
+    counted.add(el);
     var raw = (el.textContent || '').trim();
     if (!/^\d{1,7}$/.test(raw)) return;
     var target = parseInt(raw, 10);
-    if (target < 3) return;
-    var start = 0, dur = 900, t0 = 0;
+    if (target < 2) return;
+    var t0 = 0;
     el.textContent = '0';
     function step(ts) {
       if (!t0) t0 = ts;
-      var p = Math.min(1, (ts - t0) / dur);
+      var p = Math.min(1, (ts - t0) / COUNT_MS);
       if (p >= 1) { el.textContent = raw; return; }
-      el.textContent = String(Math.round(target * easeOut(p)));
+      el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3.4))));
       raf(step);
     }
     raf(step);
   }
+  function countIn(scope) {
+    var b = (scope || doc).querySelectorAll('.stat b,.stats b');
+    for (var i = 0; i < b.length; i++) countUp(b[i]);
+  }
+  var watched = new WeakSet();
+  function watchStats(scope) {
+    var g = (scope || doc).querySelectorAll('.stats');
+    var found = 0;
+    for (var i = 0; i < g.length; i++) {
+      if (watched.has(g[i])) { found++; continue; }
+      watched.add(g[i]); statsIO.observe(g[i]); found++;
+    }
+    return found;
+  }
+  var statsIO = new IntersectionObserver(function (en) {
+    for (var i = 0; i < en.length; i++) {
+      if (en[i].isIntersecting) { countIn(en[i].target); statsIO.unobserve(en[i].target); }
+    }
+  }, { threshold: 0.25 });
 
   /* ---------- 2) ظهور عند النزول ---------- */
-  var pending = [];
   function show(el) {
     el.classList.add('mo-in');
     io.unobserve(el);
@@ -60,7 +84,7 @@
     var vh = window.innerHeight || 800;
     for (var i = pending.length - 1; i >= 0; i--) {
       var r = pending[i].getBoundingClientRect();
-      if (r.bottom > -40 && r.top < vh + 40) show(pending[i]);
+      if (r.bottom > -60 && r.top < vh + 60) show(pending[i]);
     }
   }
 
@@ -70,28 +94,49 @@
     var vh = window.innerHeight || 800;
     for (var i = 0; i < list.length; i++) {
       var el = list[i];
-      if (seen.has(el)) continue;
+      if (seen.has(el) || el.classList.contains('mo-h')) continue;
       seen.add(el);
       var r = el.getBoundingClientRect();
-      if (r.width === 0 && r.height === 0) continue;          // مخفي دلوقتي؛ هيتشاف لما يظهر
-      if (r.top < vh * 0.94) continue;                         // فوق الشاشة: يظهر عادي من غير حركة
+      if (r.width === 0 && r.height === 0) continue;      // مخفي دلوقتي؛ هيتشاف لما يظهر
+      if (r.top < vh * 0.94) continue;                     // فوق الشاشة: يظهر عادي (الهيرو ليه حركته)
       var sibs = el.parentNode ? el.parentNode.children : null, idx = 0;
-      if (sibs) { for (var j = 0; j < sibs.length && j < 8; j++) { if (sibs[j] !== el && seen.has(sibs[j])) idx++; } }
-      el.style.setProperty('--mo-d', Math.min(idx, 5) * 70 + 'ms');
+      if (sibs) { for (var j = 0; j < sibs.length && j < 10; j++) { if (sibs[j] !== el && seen.has(sibs[j])) idx++; } }
+      el.style.setProperty('--mo-d', Math.min(idx, 7) * STAGGER + 'ms');
       el.classList.add('mo-r');
       io.observe(el);
       pending.push(el);
     }
   }
 
-  /* ---------- 3) دخول محتوى الصفحة ---------- */
+  /* ---------- 3) دخول الهيرو ---------- */
+  var HERO = '.hero-cover-side>*,.hero-cover-art,.page-head>.wrap>*,.hero-store .wrap>*,.ask-hero .wrap>*';
+  function heroIn(scope) {
+    var list;
+    try { list = (scope || doc).querySelectorAll(HERO); } catch (err) { return; }
+    if (!list.length) return;
+    var n = 0;
+    for (var i = 0; i < list.length; i++) {
+      var el = list[i];
+      if (el.classList.contains('mo-h')) continue;
+      el.style.setProperty('--mo-d', Math.min(n++, 6) * HERO_STEP + 'ms');
+      el.classList.add('mo-h');
+    }
+    raf(function () {
+      raf(function () {
+        for (var i = 0; i < list.length; i++) list[i].classList.add('mo-hin');
+      });
+    });
+  }
+
+  /* ---------- 4) دخول محتوى الصفحة ---------- */
   var main = doc.querySelector('main');
   function pageIn() {
     if (!main || main.classList.contains('mo-page')) return;
     main.classList.add('mo-page');
   }
   if (main && main.children.length) pageIn();
-  /* ---------- 4) شريط التقدّم + الهيدر ---------- */
+
+  /* ---------- 5) شريط التقدّم + الهيدر ---------- */
   var bar = doc.createElement('div');
   bar.className = 'mo-progress';
   bar.setAttribute('aria-hidden', 'true');
@@ -115,12 +160,19 @@
   window.addEventListener('resize', onScroll, { passive: true });
   onScroll();
 
-  /* ---------- 5) تشغيل ---------- */
+  /* ---------- 6) تشغيل ---------- */
   try {
+    heroIn(doc);
     scan(doc);
-    var nums = doc.querySelectorAll('.stat b,.stats b');
-    for (var k = 0; k < nums.length; k++) countUp(nums[k]);
+    if (!watchStats(doc)) countIn(doc);
   } catch (err) { root.classList.remove('mo'); }
+
+  /* شبكة أمان دورية: مفيش عنصر بيفضل مخفي في الشاشة */
+  var guard = 0;
+  var guardTimer = setInterval(function () {
+    sweep();
+    if (++guard > 20) clearInterval(guardTimer);
+  }, 700);
 
   /* محتوى بيتحط بعدين (الصفحات بترسم من data/site.json) */
   var scanQueued = false;
@@ -130,10 +182,7 @@
     raf(function () {
       scanQueued = false;
       scan(doc);
-      var n2 = doc.querySelectorAll('.stat b,.stats b');
-      for (var q = 0; q < n2.length; q++) {
-        if (!seen.has(n2[q])) { seen.add(n2[q]); countUp(n2[q]); }
-      }
+      if (!watchStats(doc)) countIn(doc);
     });
   }
   var mo = new MutationObserver(function (muts) {
@@ -144,7 +193,7 @@
         if (main && muts[i].target === main) firstApp = true;
       }
     }
-    if (firstApp) pageIn();
+    if (firstApp) { pageIn(); heroIn(main); }
     if (added) queueScan();
   });
   try { mo.observe(doc.body, { childList: true, subtree: true }); } catch (err) {}
@@ -154,8 +203,8 @@
     mq.addEventListener('change', function (e) {
       if (!e.matches) return;
       root.classList.remove('mo');
-      var all = doc.querySelectorAll('.mo-r');
-      for (var i = 0; i < all.length; i++) all[i].classList.add('mo-in');
+      var all = doc.querySelectorAll('.mo-r,.mo-h');
+      for (var i = 0; i < all.length; i++) all[i].classList.add('mo-in', 'mo-hin');
     });
   }
 })();
