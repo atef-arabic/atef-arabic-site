@@ -1,0 +1,62 @@
+/* ============================================================
+   استوديو العاطف — حركة واجهة الأداة (tool-motion.css)
+   طبقة عرض بس: مابتلمسش الكانفس ولا التوقيت ولا التصدير ولا أي
+   حساب مقاسات. كل القواعد مربوطة بـ html.smo، وبتتشال خالص لو
+   الجهاز طالب تقليل الحركة.
+   ============================================================ */
+
+/* ---------- دخول الواجهة ---------- */
+html.smo .smo-panel{opacity:0;transform:translate3d(0,14px,0)}
+html.smo .smo-panel.smo-in{
+  opacity:1;transform:none;
+  transition:opacity .55s cubic-bezier(.2,.9,.2,1),transform .55s cubic-bezier(.2,.9,.2,1);
+  transition-delay:var(--smo-d,0ms);
+}
+
+/* ---------- كروت اللوحة الجانبية ---------- */
+html.smo .card{transition:opacity .5s ease,transform .5s cubic-bezier(.2,.9,.2,1),box-shadow .3s ease,border-color .25s ease}
+html.smo .card.smo-c{opacity:0;transform:translate3d(0,16px,0)}
+html.smo .card.smo-c.smo-cin{opacity:1;transform:none;transition-delay:var(--smo-d,0ms)}
+
+/* ---------- أزرار: ضغطة واضحة ---------- */
+html.smo .btn{transition:background .16s ease,border-color .16s ease,color .16s ease,transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease}
+html.smo .btn:hover{box-shadow:0 8px 18px -14px rgba(16,32,46,.7)}
+html.smo .btn:active{transform:translateY(1px) scale(.955)}
+html.smo .btn.primary:hover{box-shadow:0 10px 22px -12px rgba(15,118,110,.75)}
+
+/* ---------- التابات ---------- */
+html.smo .tab{transition:color .18s ease,background .18s ease,border-color .18s ease,transform .18s ease}
+html.smo .tab:active{transform:scale(.97)}
+
+/* ---------- الشرائح (chips) ---------- */
+html.smo .chip{transition:border-color .18s ease,background .18s ease,box-shadow .2s ease}
+html.smo .chip:hover{box-shadow:0 6px 14px -10px rgba(16,32,46,.55)}
+
+/* ---------- المودال ---------- */
+@keyframes smoBackdrop{from{opacity:0}to{opacity:1}}
+@keyframes smoBoxIn{from{opacity:0;transform:translateY(16px) scale(.965)}to{opacity:1;transform:none}}
+html.smo .modal.show{animation:smoBackdrop .22s ease both}
+html.smo .modal.show .box{animation:smoBoxIn .3s cubic-bezier(.2,.9,.2,1) both}
+
+/* ---------- لوحات الخطوط والستيكرز والأشكال ---------- */
+html.smo .fontPanel:not([hidden]){animation:smoBackdrop .2s ease both}
+html.smo .fontPanel:not([hidden]) .fp-card{animation:smoBoxIn .32s cubic-bezier(.2,.9,.2,1) both}
+html.smo .fp-tab{transition:background .16s ease,color .16s ease}
+html.smo .st-grid > *{transition:transform .22s cubic-bezier(.2,.9,.2,1),box-shadow .22s ease}
+html.smo .st-grid > *:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 10px 18px -12px rgba(16,32,46,.6)}
+
+/* ---------- شريط التقدّم داخل التصدير ---------- */
+html.smo .bar i{transition:width .2s linear}
+
+/* ---------- احترام تقليل الحركة ---------- */
+@media (prefers-reduced-motion:reduce){
+  html.smo *,html.smo *::before,html.smo *::after{
+    animation-duration:.001ms !important;animation-delay:0ms !important;
+    transition-duration:.001ms !important;transition-delay:0ms !important;
+  }
+  html.smo .smo-panel,html.smo .card.smo-c{opacity:1 !important;transform:none !important}
+}
+
+@media print{
+  html.smo .smo-panel,html.smo .card.smo-c{opacity:1 !important;transform:none !important}
+}
