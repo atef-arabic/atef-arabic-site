@@ -12,6 +12,8 @@
   var doc = document, root = doc.documentElement;
   if (!root || !doc.body) return;
   if (!('IntersectionObserver' in window) || !('MutationObserver' in window)) return;
+  root.classList.add('gl');   /* الزجاج السائل بيشتغل مع أو من غير الحركة */
+
   var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   if (mq && mq.matches) return;
 

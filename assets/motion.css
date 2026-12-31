@@ -110,3 +110,62 @@ html.mo .stat b,html.mo .stats b{font-variant-numeric:tabular-nums}
   html.mo .mo-r,html.mo .mo-h{opacity:1 !important;transform:none !important}
   .mo-progress{display:none !important}
 }
+
+/* ============================================================
+   زجاج سائل — الهيدر والكروت
+   (html.gl بينضاف من motion.js، وبيشتغل حتى لو الحركة متقفلة)
+   ============================================================ */
+html.gl .site-header{
+  background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(255,255,255,.64));
+  border-bottom:1px solid rgba(29,78,216,.20);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 12px 34px -26px rgba(15,37,64,.55);
+  backdrop-filter:blur(20px) saturate(1.7);
+  -webkit-backdrop-filter:blur(20px) saturate(1.7);
+}
+html.gl .site-header::after{
+  content:"";position:absolute;inset-inline:0;bottom:-1px;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(29,78,216,.55),transparent);
+}
+html.gl .nav-links a[aria-current="page"]{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 18px -12px rgba(29,78,216,.9)}
+
+/* كروت زجاجية */
+html.gl .card,html.gl .panel,html.gl .stat{
+  background:linear-gradient(155deg,rgba(255,255,255,.66),rgba(232,241,255,.46) 58%,rgba(255,255,255,.72));
+  border-color:rgba(255,255,255,.95);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,1),inset 0 -18px 30px -26px rgba(29,78,216,.35),0 22px 46px -32px rgba(15,37,64,.65);
+  backdrop-filter:blur(16px) saturate(1.8);
+  -webkit-backdrop-filter:blur(16px) saturate(1.8);
+}
+html.gl .stage{
+  background:linear-gradient(155deg,rgba(255,255,255,.68),rgba(232,241,255,.44) 58%,rgba(255,255,255,.74));
+  box-shadow:inset 0 2px 0 rgba(255,255,255,1),inset 0 -20px 34px -28px rgba(29,78,216,.4),0 26px 50px -32px rgba(15,37,64,.75);
+  backdrop-filter:blur(16px) saturate(1.8);
+  -webkit-backdrop-filter:blur(16px) saturate(1.8);
+}
+html.gl .tile{background:linear-gradient(155deg,rgba(255,255,255,.86),rgba(255,255,255,.66))}
+html.gl .tile:hover{background:linear-gradient(160deg,#fff,var(--blue-soft))}
+html.gl .strip{
+  background:linear-gradient(160deg,rgba(234,241,255,.92),rgba(255,255,255,.72));
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
+}
+/* على الموبايل: زجاج أخف عشان الأداء */
+@media (max-width:700px){
+  html.gl .site-header{backdrop-filter:blur(14px) saturate(1.5);-webkit-backdrop-filter:blur(14px) saturate(1.5)}
+  html.gl .card,html.gl .panel,html.gl .stat,html.gl .stage,html.gl .strip{
+    backdrop-filter:none;-webkit-backdrop-filter:none;
+  }
+}
+/* لو المتصفح مش داعم للبلور: خلفية أكتر شفافية شوية بس */
+@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
+  html.gl .site-header{background:rgba(255,255,255,.97)}
+  html.gl .card,html.gl .panel,html.gl .stat,html.gl .stage{background:linear-gradient(160deg,#fff,#f7fbff)}
+}
+
+/* لمعة الزجاج */
+html.gl .card,html.gl .panel{position:relative;overflow:hidden}
+html.gl .card::before,html.gl .panel::before{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(125deg,rgba(255,255,255,.9),rgba(255,255,255,0) 38%);
+  opacity:.75;
+}
